@@ -161,8 +161,8 @@ struct NumberFacts {
             var rows = [Row(label: say("区号 ", "Area code ") + area, value: say(far.0, far.1), times: "")]
             let mine = complaints.reports(digits, self.today), near = complaints.numbers(String(digits.prefix(7)), self.today), month = near.month - (mine.month > 0 ? 1 : 0), year = near.year - (mine.year > 0 ? 1 : 0)
             if Self.oneRing.contains(area) { rows.append(Row(label: say("美国 FTC 警告", "FTC warning"), value: say("常见响一声骗回拨", "One-ring call-back trick"), times: "")) }
-            if mine.year > 0 { rows.append(Row(label: say("这个号码被投诉", "Complaints, this number"), value: say("一年 \(mine.year) 次", "\(mine.year) this year"), times: "")) }
-            rows.append(Row(label: say("同号段投诉", "Complaints next door"), value: month > 0 ? say("30 天 \(month) 个", "\(month) in 30 days") : year > 0 ? say("一年 \(year) 个", "\(year) this year") : say("一年内没有", "None this year"), times: ""))
+            if mine.year > 0 { rows.append(Row(label: say("这个号码被投诉", "This number reported"), value: say("一年 \(mine.year) 次", "\(mine.year) this year"), times: "")) }
+            rows.append(Row(label: say("同号段投诉", "Similar numbers reported"), value: month > 0 ? say("30 天 \(month) 个", "\(month) in 30 days") : year > 0 ? say("一年 \(year) 个", "\(year) this year") : say("一年内没有", "None this year"), times: ""))
             return special(say(far.0 + "的号码", "From " + far.1), say("回拨按国际长途收费", "Calling back costs international rates"), shown, rows, say("国外号码数据太少，不猜", "Too little data abroad, so no guess"), label, calls, today)
         }
 
@@ -194,19 +194,19 @@ struct NumberFacts {
             switch online {
             case .web(let t):
                 looked = t.sites > 0
-                var found = t.sites == 0 ? say("没有网页写它是谁", "Nobody names it") : say("\(t.host ?? "") 上有它", "\(t.host ?? "") lists it")
+                var found = t.sites == 0 ? say("没有网页写它是谁", "No owner found") : say("\(t.host ?? "") 上有它", "\(t.host ?? "") lists it")
                 if let name = t.name, let host = t.host {
                     switch lent(name, t) {
                     case nil:
                         owner = (name, name, t.own ? say("它的网站印着这个号码：", "Printed on its website: ") + host : say("网上这样写：", "As written on ") + host)
                         site = host
-                        found = say("\(t.sites) 个网站写着它", t.sites == 1 ? "1 site names it" : "\(t.sites) sites name it")
+                        found = say("\(t.sites) 个网站写着它", t.sites == 1 ? "Named on 1 site" : "Named on \(t.sites) sites")
                     case true?:
-                        owner = (name, name, say("骗子常冒用这类号码", "Scammers often copy numbers like this"))
+                        owner = (name, name, say("骗子常冒用这类号码", "Scammers often spoof numbers like this"))
                         imitated = true
                     case false?:
                         looked = nil
-                        owner = (name, say("有人写它是 ", "Someone calls it ") + name, say("不像它自己的网站，别当真", "Not its usual website; may be fake"))
+                        owner = (name, say("有人写它是 ", "Claims to be ") + name, say("不像它自己的网站，别当真", "Not its usual website; may be fake"))
                     }
                 }
                 lookUp = [row(found)]
@@ -214,10 +214,10 @@ struct NumberFacts {
             case .map(let name):
                 looked = true
                 imitated = lent(name, WebTrace()) != nil
-                owner = (name, name, imitated ? say("苹果地图这样登记，骗子常冒用", "On Apple Maps, often copied by scammers") : say("苹果地图这样登记", "As listed on Apple Maps"))
+                owner = (name, name, imitated ? say("苹果地图这样登记，骗子常冒用", "On Apple Maps, often spoofed by scammers") : say("苹果地图这样登记", "As listed on Apple Maps"))
                 lookUp = [row(say("苹果地图上有它", "Apple Maps lists it"))]
             case .failed: lookUp = [row(say("没连上", "No connection"))]
-            case .asking: lookUp = [row(say("正在查", "Looking"))]
+            case .asking: lookUp = [row(say("正在查", "Searching"))]
             }
         }
 
@@ -267,13 +267,13 @@ struct NumberFacts {
             switch official.kind {
             case .fake: note = say("它公开说，这是骗子的号码", "It says this is a scammer's number")
             case .never: note = say("它说从不用这个号码打给人", "It says it never calls from this number")
-            case .copied: note = say("它警告过，骗子在冒用", "It warns that scammers copy it")
+            case .copied: note = say("它警告过，骗子在冒用", "It warns that scammers spoof it")
             case .calls: note = say("它自己说会用这个号码打", "It says it calls from this number")
-            case .line: note = say("官网上的电话，来电可能是冒用", "On its website; a caller may be copying it")
+            case .line: note = say("官网上的电话，来电可能是冒用", "On its website; a caller may be spoofing it")
             }
         }
-        else if missing { headline = say("这个号段没人在用", "Nobody has this number"); note = say("没分给任何电话公司，多半是伪造的", "Not given to any phone company; likely faked") }
-        else if pager { headline = say("寻呼机的号码", "The number of a pager"); note = say("寻呼机打不出电话，可能是伪造的", "Pagers cannot call; it may be faked") }
+        else if missing { headline = say("这个号段没人在用", "Number not in use"); note = say("没分给任何电话公司，多半是伪造的", "Not assigned to a carrier; likely faked") }
+        else if pager { headline = say("寻呼机的号码", "Pager number"); note = say("寻呼机打不出电话，可能是伪造的", "Pagers cannot call; it may be faked") }
         else if mine.month >= 3 { headline = say("这个号码 30 天被投诉 \(mine.month) 次", "\(mine.month) complaints in 30 days"); note = owner.map { say("网上写的主人：", "Named online: ") + $0.name } ?? "" }
         else if let listed {
             headline = listed.name
@@ -281,15 +281,15 @@ struct NumberFacts {
             case .map: note = doubted ? doubt : listed.page ? say("地图和 Facebook 主页都这样写", "On the map and its Facebook page") : say("地图资料这样登记", "As listed on the map")
             case .register: note = doubted ? doubt : say("政府名单这样登记", "As listed in a public register")
             case .site, .seen: note = doubted ? doubt : say("它的网站印着这个号码：", "Printed on its website: ") + listed.site
-            case .mapCopied: note = say("骗子常冒用这类号码", "Scammers often copy numbers like this")
+            case .mapCopied: note = say("骗子常冒用这类号码", "Scammers often spoof numbers like this")
             case .directory: note = say("政府电话簿这样登记，骗子常冒用", "Government line, often faked by scammers")
             }
         }
         else if let owner { headline = owner.headline; note = doubted ? doubt : owner.note }
         else if blamed.times >= 3 { headline = say("网上有 \(blamed.times) 次举报", "\(blamed.times) reports online"); note = say("记在 ", "Listed on ") + blamed.host }
-        // For toll-free numbers "nobody names it" alone lifts many an honest company over one half, so the word comes a little later there.
-        else if top == 0, p[0] >= (tollFree && looked != nil ? 0.6 : 0.5) { headline = t[0] < 7 ? say("可能是骚扰推销", "Could be telemarketing") : say(Self.share(p[0], t[0]) + "像骚扰推销", "Likely telemarketing"); note = "" }
-        else if t[top] < 5 || top == 0 || (tollFree && t[top] == 5) { headline = tollFree ? say("推销或客服，各一半", "Telemarketing or support") : say("三种都有可能", "Could be any of these"); note = "" }
+        // For toll-free numbers "no owner found" alone lifts many an honest company over one half, so the word comes a little later there.
+        else if top == 0, p[0] >= (tollFree && looked != nil ? 0.6 : 0.5) { headline = t[0] < 7 ? say("可能是骚扰推销", "Could be spam") : say(Self.share(p[0], t[0]) + "像骚扰推销", "Likely spam"); note = "" }
+        else if t[top] < 5 || top == 0 || (tollFree && t[top] == 5) { headline = tollFree ? say("推销或客服，各一半", "Spam or customer service") : say("三种都有可能", "Could be any of these"); note = "" }
         else { headline = say(Self.share(p[top], t[top]) + "像" + (tollFree ? "公司客服" : top == 1 ? "店家或公司" : "私人电话"), top == 1 ? "Likely a business" : "Likely a person"); note = top == 1 && onMap == true ? say("公开地图上有这个号码", "On the public map of businesses") : "" }
 
         var place = ""
@@ -299,32 +299,32 @@ struct NumberFacts {
         var rows: [Row] = []
         if missing, official == nil {
             rows = [Row(label: say("区号 ", "Area code ") + area, value: known == nil ? say("没有这个区号", "No such area code") : say(Self.provinces[known!.place]!, known!.place), times: "")]
-            if known != nil { rows.append(Row(label: say("号段 ", "Prefix ") + "\(area)-\(digits.dropFirst(3).prefix(3))", value: say("没分给电话公司", "Not given out"), times: times(14))) }
+            if known != nil { rows.append(Row(label: say("号段 ", "Prefix ") + "\(area)-\(digits.dropFirst(3).prefix(3))", value: say("没分给电话公司", "Not assigned"), times: times(14))) }
         } else {
             let line = tollFree ? say("免费电话 ", "Toll-free ") + area : b.map { say($0.holder.line + "，", (Self.lines[$0.holder.line] ?? "") + ", ") + $0.holder.brand } ?? say("没分给电话公司", "Not assigned")
             let kindTimes = m.times["kind"]?[kind], both = m.times["kind|shops"]?[kind + "|" + shopBin], hot = month > 0 || year > 0
-            let nearRow = Row(label: say("同号段投诉", "Complaints next door"), value: month > 0 ? say("30 天 \(month) 个", "\(month) in 30 days") : year > 0 ? say("一年 \(year) 个", "\(year) this year") : say("一年内没有", "None this year"),
+            let nearRow = Row(label: say("同号段投诉", "Similar numbers reported"), value: month > 0 ? say("30 天 \(month) 个", "\(month) in 30 days") : year > 0 ? say("一年 \(year) 个", "\(year) this year") : say("一年内没有", "None this year"),
                               times: times(month > 0 ? m.times["heat"]?[heatBin] : year > 0 ? m.times["year"]?[yearBin] : m.times["heat"]?["0"]))
-            if mine.year > 0, mine.month < 3 || pager || official != nil { rows.append(Row(label: say("这个号码被投诉", "Complaints, this number"), value: say("一年 \(mine.year) 次", "\(mine.year) this year"), times: times(mine.year == 1 ? 55 : 200))) }
+            if mine.year > 0, mine.month < 3 || pager || official != nil { rows.append(Row(label: say("这个号码被投诉", "This number reported"), value: say("一年 \(mine.year) 次", "\(mine.year) this year"), times: times(mine.year == 1 ? 55 : 200))) }
             if hot { rows.append(nearRow) }
-            rows.append(Row(label: say("号段", "Number block"), value: line, times: times(kindTimes)))
-            let nobody = region != .ca || opened == 1 ? say("没有", "None") : opened == 0 ? say("没有（老号段）", "None (old block)") : say("没有（新号段）", "None (new block)")
+            rows.append(Row(label: say("号段", "Line type"), value: line, times: times(kindTimes)))
+            let nobody = region != .ca || opened == 1 ? say("没有", "None") : opened == 0 ? say("没有（老号段）", "None (old range)") : say("没有（新号段）", "None (new range)")
             let rare = ordinary(Self.mapped.shop, Self.mapped.person), mapTimes = onMap.map { $0 ? Self.mapped.spam / rare : (1 - Self.mapped.spam) / (1 - rare) } ?? 1
             let itself = onMap == nil ? "" : onMap! ? say("，也有它", ", and this one") : say("，没有它", ", not this one")
-            rows.append(Row(label: region == .ca ? say("同号段有主的", "Known owners next door") : say("同号段店家", "Businesses next door"),
+            rows.append(Row(label: region == .ca ? say("同号段有主的", "Similar numbers listed") : say("同号段店家", "Similar numbers listed"),
                             value: stores == 0 ? (onMap == true ? say("只有它", "Only this one") : nobody) : region == .ca ? say("\(stores) 个", "\(stores)") : say("约 \(stores) 家", "about \(stores)") + itself,
                             times: times(both != nil && kindTimes != nil ? both! * mapTimes / kindTimes! : nil)))
             if !hot, mine.year == 0 { rows.append(nearRow) }
             if top == 0, t[0] >= 7 {        // what complainers heard; says nothing when spam is only a maybe
                 let r = recording(near, region, b), pct = Self.percent(r >= 0.5 ? r : 1 - r)
-                rows.append(Row(label: say("接起来多半是", "If you pick up"), value: r >= 0.5 ? say("录音（\(pct)）", "a recording (\(pct))") : say("真人推销（\(pct)）", "a live seller (\(pct))"), times: ""))
+                rows.append(Row(label: say("接起来多半是", "If you pick up"), value: r >= 0.5 ? say("录音（\(pct)）", "likely a recording (\(pct))") : say("真人推销（\(pct)）", "likely a live seller (\(pct))"), times: ""))
             }
-            if pager { rows = rows.filter { $0.label == say("这个号码被投诉", "Complaints, this number") } + [Row(label: say("号段", "Number block"), value: line, times: ""), nearRow] }
-            let lineRow = Row(label: say("号段", "Number block"), value: line, times: times(kindTimes))
+            if pager { rows = rows.filter { $0.label == say("这个号码被投诉", "This number reported") } + [Row(label: say("号段", "Line type"), value: line, times: ""), nearRow] }
+            let lineRow = Row(label: say("号段", "Line type"), value: line, times: times(kindTimes))
             if listed?.source.copied == true || imitated { rows = [nearRow, lineRow] }
             if let official {
                 let y = official.month.prefix(4), m = Int(official.month.dropFirst(5)), when = y.isEmpty ? "" : m == nil ? say("，\(y) 年", ", \(y)") : say("，\(y) 年 \(m!) 月", ", \(official.month)")
-                rows = [Row(label: say("出处", "Source"), value: official.site + when, times: "")] + rows.filter { $0.label == say("这个号码被投诉", "Complaints, this number") } + [nearRow, lineRow]
+                rows = [Row(label: say("出处", "Source"), value: official.site + when, times: "")] + rows.filter { $0.label == say("这个号码被投诉", "This number reported") } + [nearRow, lineRow]
             }
             if !place.isEmpty {
                 let far = pager || listed?.source.copied == true || imitated || !(official == nil || vouched) ? nil : outside, l = Self.local, usual = ordinary(l.shop, l.person)
@@ -332,13 +332,13 @@ struct NumberFacts {
             }
             if let listed, listed.source == .site, top == 0, official == nil, mine.month < 3 { rows.insert(Row(label: say("它的网站", "Its website"), value: listed.site, times: ""), at: 0) }
         }
-        // "Nobody names it" says nothing new, or the contrary, where the map or one of our own pages has the number.
+        // "No owner found" says nothing new, or the contrary, where the map or one of our own pages has the number.
         if looked == false, printer != nil || onMap == true { lookUp.removeFirst() }
         if !missing, !pager { rows.insert(contentsOf: lookUp, at: 0) }
         if let printer, owner == nil, !missing, !pager { rows.insert(Row(label: say("网页上", "On the web"), value: printer.isEmpty ? say("有网页印着它", "a page lists it") : say("\(printer) 上有它", "\(printer) lists it"), times: times(Self.printed.spam / ordinary(Self.printed.shop, Self.printed.person))), at: 0) }
         if let label { rows.insert(label, at: 0) }
         if calls > 1 { rows = Array(rows.prefix(label == nil ? 4 : 5)) + [called(calls, today)] }
-        let names = tollFree ? [say("骚扰推销", "Telemarketing"), say("公司客服", "Support")] : [say("骚扰推销", "Telemarketing"), say("店家公司", "Business"), say("个人", "Person")]
+        let names = tollFree ? [say("骚扰推销", "Spam"), say("公司客服", "Support")] : [say("骚扰推销", "Spam"), say("店家公司", "Business"), say("个人", "Person")]
         // Fake: nobody can hold the number, or its owner says it never calls from it. Named: an organisation says in public that it is a scammer's. Nine squares; one stays blank as always.
         // Real, but often copied: the number is genuine, the caller may not be, so there are no shares.
         let fake = (missing && official == nil) || official?.kind == .never, copied = !fake && (listed?.source.copied == true && official == nil || official?.kind == .copied || imitated), named = official?.kind == .fake

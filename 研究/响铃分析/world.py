@@ -15,7 +15,7 @@ def clock(t,en):        # local time in words
     part='凌晨' if h<6 else '早上' if h<9 else '上午' if h<12 else '中午' if h<13 else '下午' if h<18 else '晚上'; return f"周{'一二三四五六日'[t.weekday()]}{part} {h%12 or 12}:{m:02d}"
 def world(text,now,en=0):       # now = aware datetime
     L=lambda zh,e: e if en else zh; s=clean(text); d=re.sub('[^0-9]','',s); cc=next((int(d[:k]) for k in (1,2,3) if d[:k] and int(d[:k])!=1 and not d.startswith('0') and int(d[:k]) in pn.COUNTRY_CODE_TO_REGION_CODE),None); foot=L('国外号码没有投诉数据，不猜','No complaint data abroad, so no guess')
-    if cc is None: return dict(num=s,head=L('没有这个国家代码','No such country code'),sub=L('国际上没分配过，多半是伪造的','Never handed out; likely faked'),foot='',rows=[])
+    if cc is None: return dict(num=s,head=L('没有这个国家代码','No such country code'),sub=L('国际上没分配过，多半是伪造的','Never assigned; likely faked'),foot='',rows=[])
     nsn=d[len(str(cc)):]; regs=pn.COUNTRY_CODE_TO_REGION_CODE[cc]; n=pn.PhoneNumber(country_code=cc,national_number=int(nsn or 0),italian_leading_zero=nsn.startswith('0') and len(nsn)>1 or None); z=len(nsn)-len(nsn.lstrip('0'))
     if z>1 and int(nsn or 0): n.number_of_leading_zeros=z
     ok=pn.is_valid_number(n)
@@ -29,14 +29,14 @@ def world(text,now,en=0):       # now = aware datetime
     if not ok:
         L0=pn.PhoneMetadata.metadata_for_region(regs[0],None) if regs[0]!='001' else pn.PhoneMetadata.metadata_for_nongeo_region(cc,None); pl=sorted(x for x in L0.general_desc.possible_length if x>0); good=len(nsn) in pl
         R=[[L('国家代码 ','Country code ')+code,L(*c),''],[L('位数','Digits'),L(f'{code} 后面 {len(nsn)} 位，'+('对得上' if good else f'应为 {pl[0]} 位' if len(pl)==1 else f'应为 {pl[0]} 到 {pl[-1]} 位'),f'{len(nsn)} after {code}; '+('fits' if good else f'should be {pl[0]}' if len(pl)==1 else f'should be {pl[0]} to {pl[-1]}')),'']]
-        if good: R.append([L('号段','Number block'),L('公开的编号规则里没有','Not in the public numbering plan'),''])
+        if good: R.append([L('号段','Number range'),L('公开的编号规则里没有','Not in the public numbering plan'),''])
         return dict(num=s,head=L(c[0]+'没有这种号码' if regs[0]!='001' else '没有这种号码','No such number in '+c[1] if regs[0]!='001' else 'No such number'),sub=L('对不上编号规则，可能是伪造的','Does not fit the numbering plan; may be faked'),foot=foot,rows=R)
     if ty is None: head,sub=L(*c),L('不属于任何国家','Belongs to no country'); R=[[L('国家代码 ','Country code ')+code,L(*c),'']]
     else:
         kz,ke=KIND[ty]; head=L(c[0]+'的'+(kz if ty!=K.FIXED_LINE_OR_MOBILE else '号码'),(ke if ty!=K.FIXED_LINE_OR_MOBILE else 'Number')+', '+c[1]); sub=L('回拨会另外收费','Calling back costs extra') if ty==K.PREMIUM_RATE else L('回拨按国际长途收费','Calling back costs international rates')
         geo=pn.phonenumberutil.is_number_type_geographical(ty,cc); names=(geocoder._prefix_description_for_number(geocoder.GEOCODE_DATA,geocoder.GEOCODE_LONGEST_PREFIX,n,'zh' if not en and cc in (86,886) else 'en',None,None) or geocoder._prefix_description_for_number(geocoder.GEOCODE_DATA,geocoder.GEOCODE_LONGEST_PREFIX,n,'en',None,None)) if geo else ''
         com=(carrier.name_for_number(n,'zh') if not en else '') or carrier.name_for_number(n,'en')
-        R=[[L('号段','Number block'),L(kz,ke)+(L('，',', ')+com if com else ''),'']]+([[L('归属地','From'),names,'']] if names and names not in c else [])+[[L('号码规则','Numbering plan'),L('位数和号段都对得上','Length and block both fit'),'']]
+        R=[[L('号段','Line type'),L(kz,ke)+(L('，',', ')+com if com else ''),'']]+([[L('归属地','From'),names,'']] if names and names not in c else [])+[[L('号码规则','Numbering plan'),L('位数和号段都对得上','Length and range both fit'),'']]
     if cc==222: R.append([L('美国 FCC 警告','FCC warning'),L('常见响一声骗回拨','One-ring call-back trick'),''])
     zs=[x for x in timezone.time_zones_for_number(n) if x!='Etc/Unknown']; ts=[]
     for x in zs:

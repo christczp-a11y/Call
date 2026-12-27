@@ -3,7 +3,7 @@ import SwiftUI
 /// What to do on the home-made screen:
 ///   check            the app's own check, unchanged: compares 1,600 cards with the reference program, measures them, draws the sample cards
 ///   ring TEXT…       a call with this number rings: draws the system's card for each, in English when ENGLISH is set
-///   home STEP…       opens the app; a step is type=NUMBER, press=WORD, wait=SECONDS or picture=NAME
+///   home STEP…       opens the app, in English; a step is type=NUMBER, press=WORD, wait=SECONDS or picture=NAME
 @main struct Run {
     static let folder = URL.documentsDirectory.appending(path: "cards")
     @MainActor static func save(_ i: UIImage?, _ name: String) throws {
@@ -13,7 +13,7 @@ import SwiftUI
     }
     @MainActor static func main() async throws {
         let a = Array(CommandLine.arguments.dropFirst())
-        if ProcessInfo.processInfo.environment["ENGLISH"] != nil { Language.english = true }
+        Language.english = a.first == "home" || ProcessInfo.processInfo.environment["ENGLISH"] != nil
         switch a.first {
         case "check":
             await SelfCheck.run()

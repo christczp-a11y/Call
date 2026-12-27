@@ -81,16 +81,16 @@ final class SystemCardTests: XCTestCase {
         guard tap("Search", in: shortcuts) else { return false }
         passWelcome(shortcuts)
         // A phone that has just been set up finds nothing at first: ask again.
-        let hit = shortcuts.cells.matching(NSPredicate(format: "label CONTAINS %@", "显示来电是谁")).firstMatch
+        let hit = shortcuts.cells.matching(NSPredicate(format: "label CONTAINS %@", "Show who is calling")).firstMatch
         for _ in 0..<5 {
-            shortcuts.typeText("显示来电")
+            shortcuts.typeText("Show who")
             if hit.waitForExistence(timeout: 10) { break }
             shoot("nothing-found", shortcuts)
             shortcuts.buttons["Clear text"].firstMatch.tap()
             sleep(2)
         }
         shoot("search", shortcuts)
-        guard tap("显示来电是谁", in: shortcuts) else { return false }
+        guard tap("Show who is calling", in: shortcuts) else { return false }
         shoot("action", shortcuts)
         return true
     }
@@ -120,11 +120,11 @@ final class SystemCardTests: XCTestCase {
         program.tap()
         sleep(3)
         shoot("programs", shortcuts)
-        if let search = reach("Search", in: shortcuts, wait: 3) { search.tap(); shortcuts.typeText("来电测试"); sleep(2) }
-        guard tap("来电测试", in: shortcuts) else { return XCTFail("the test app is not in the list") }
+        if let search = reach("Search", in: shortcuts, wait: 3) { search.tap(); shortcuts.typeText("Caller Facts"); sleep(2) }
+        guard tap("Caller Facts", in: shortcuts) else { return XCTFail("the test app is not in the list") }
         shoot("chosen", shortcuts)
         passWelcome(shortcuts)
-        guard addAction(), tap("来电号码", in: shortcuts), tap("Select Variable", in: shortcuts) else { return XCTFail("the action could not be added") }
+        guard addAction(), tap("Caller's number", in: shortcuts), tap("Select Variable", in: shortcuts) else { return XCTFail("the action could not be added") }
         shoot("variables", shortcuts)
         guard tap("Notification", in: shortcuts) else { return XCTFail("the notice cannot be chosen") }
         shoot("built", shortcuts)
@@ -254,7 +254,7 @@ final class SystemCardTests: XCTestCase {
         var found: [String] = []
         func walk(_ e: XCUIElementSnapshot) {
             if e.elementType == .button, ["Done", "关闭", "留着", "Cancel", "Continue", "OK"].contains(e.label) { found.append(e.label) }
-            if e.elementType == .staticText, e.label.count < 90, ["来电成分表", "刚才没接", "(604)", "(236)", "(217)", "(833)", "+44", "hortcut", "utomation", "rror", "problem"].contains(where: { e.label.contains($0) }) { found.append(e.label) }
+            if e.elementType == .staticText, e.label.count < 90, ["Caller Facts", "Missed call", "(604)", "(236)", "(217)", "(833)", "+44", "hortcut", "utomation", "rror", "problem"].contains(where: { e.label.contains($0) }) { found.append(e.label) }
             e.children.forEach(walk)
         }
         walk(root)

@@ -1,17 +1,17 @@
 import AppIntents
 import SwiftUI
 
-/// Runs when the phone rings. The shortcut on the phone refers to this type, its title and its parameter: they must not change.
+/// Runs when the phone rings. A saved shortcut finds this action by the name of the type and of its parameter: those must never change. The words shown to people may.
 struct ShowCallerIntent: AppIntent {
-    static let title: LocalizedStringResource = "显示来电是谁"
-    static let description = IntentDescription("分析来电号码的成分，并显示出来。")
+    static let title: LocalizedStringResource = "Show who is calling"
+    static let description = IntentDescription("Shows what a number says about the caller, while the phone rings.")
     static let openAppWhenRun = false
     static let authenticationPolicy: IntentAuthenticationPolicy = .alwaysAllowed
 
-    @Parameter(title: "来电号码")
+    @Parameter(title: "Caller's number")
     var number: String
 
-    static var parameterSummary: some ParameterSummary { Summary("显示 \(\.$number) 是谁") }
+    static var parameterSummary: some ParameterSummary { Summary("Show who \(\.$number) is") }
 
     @MainActor
     func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog & ShowsSnippetView {
@@ -30,9 +30,9 @@ enum Quiet {
 
 struct CallerShortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
-        AppShortcut(intent: ShowCallerIntent(), phrases: ["用\(.applicationName)查来电"], shortTitle: "显示来电是谁", systemImageName: "phone.badge.waveform")
+        AppShortcut(intent: ShowCallerIntent(), phrases: ["Check a caller with \(.applicationName)"], shortTitle: "Show who is calling", systemImageName: "phone.badge.waveform")
         #if targetEnvironment(simulator)
-        AppShortcut(intent: SampleCallIntent(), phrases: ["用\(.applicationName)看样卡"], shortTitle: "样卡", systemImageName: "phone")
+        AppShortcut(intent: SampleCallIntent(), phrases: ["Show a sample from \(.applicationName)"], shortTitle: "Sample card", systemImageName: "phone")
         #endif
     }
 }
@@ -40,7 +40,7 @@ struct CallerShortcuts: AppShortcutsProvider {
 #if targetEnvironment(simulator)
 /// On the build machine only: the same card without having to type a number, to see how the system draws it.
 struct SampleCallIntent: AppIntent {
-    static let title: LocalizedStringResource = "样卡"
+    static let title: LocalizedStringResource = "Sample card"
     static let openAppWhenRun = false
 
     @MainActor
@@ -76,20 +76,20 @@ enum Ringing {
         var card = try Analyst(english: english).card(reading, now: now, calls: count.calls, today: count.today, online: looked?.online)
         let others = log.neighbours(ring)
         if others > 0 {
-            let row = NumberFacts.Row(label: english ? "Same block called you" : "同号段打过你", value: english ? "\(others) other number\(others == 1 ? "" : "s")" : "另外 \(others) 个号码", times: "")
+            let row = NumberFacts.Row(label: english ? "Similar numbers called" : "同号段打过你", value: english ? "\(others) other number\(others == 1 ? "" : "s")" : "另外 \(others) 个号码", times: "")
             card.rows.insert(row, at: reading.label == nil ? 0 : 1)
         }
         if ring.took == nil { log.took((ContinuousClock.now - start) / .seconds(1) + (looked?.seconds ?? 0), ring, looked?.online.look) }
         let name = reading.missed ? (english ? "Missed call" : "刚才没接的电话") : (english ? "Caller Facts" : "来电成分表")
-        return Shown(title: card.number.isEmpty ? name : name + "　" + card.number, card: card, english: english, map: looked?.map)
+        return Shown(title: card.number.isEmpty ? name : name + (english ? " · " : "　") + card.number, card: card, english: english, map: looked?.map)
     }
 }
 
 enum Language {
-    private static let key = "english"
-    /// The language of the card. Chinese unless switched.
+    private static let key = "chinese"
+    /// The language of the app and of the card. English unless switched.
     static var english: Bool {
-        get { UserDefaults.standard.bool(forKey: key) }
-        set { UserDefaults.standard.set(newValue, forKey: key) }
+        get { !UserDefaults.standard.bool(forKey: key) }
+        set { UserDefaults.standard.set(!newValue, forKey: key) }
     }
 }

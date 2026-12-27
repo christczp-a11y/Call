@@ -1,8 +1,7 @@
 name: testflight
-# Runs only when a commit message says [testflight]: every upload is one more update on the tester's phone.
+# Started by hand only, and only after Chris has said yes to this one upload: it uses paid time on an Apple computer.
+# It is the only job here that does. An upload takes about 4 minutes and is cut off after 10. Everything else is tested in tools/屏幕, which costs nothing.
 on:
-  push:
-    paths: ["测试应用/**", ".github/workflows/**"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -14,7 +13,6 @@ env:
   ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
 jobs:
   prepare:
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[testflight]')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
@@ -35,7 +33,7 @@ jobs:
     needs: prepare
     if: needs.prepare.outputs.team != ''
     runs-on: macos-26
-    timeout-minutes: 25
+    timeout-minutes: 10
     env:
       TEAM_ID: ${{ needs.prepare.outputs.team }}
       # Without an app record only signing is tried, nothing is uploaded.

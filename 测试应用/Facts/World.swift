@@ -79,7 +79,7 @@ struct World {
         func say(_ zh: String, _ en: String) -> String { english ? en : zh }
         let d = text.filter { $0.isASCII && $0.isNumber }, foot = say("国外号码没有投诉数据，不猜", "No complaint data abroad, so no guess")
         guard let code = [1, 2, 3].map({ String(d.prefix($0)) }).first(where: { plans[$0] != nil }), let plan = plans[code] else {
-            return Finding(headline: say("没有这个国家代码", "No such country code"), note: say("国际上没分配过，多半是伪造的", "Never handed out; likely faked"), foot: "", rows: [])
+            return Finding(headline: say("没有这个国家代码", "No such country code"), note: say("国际上没分配过，多半是伪造的", "Never assigned; likely faked"), foot: "", rows: [])
         }
         var n = String(d.dropFirst(code.count)), found = place(n, plan)
         if found == nil, n.hasPrefix("0"), !n.hasPrefix("00"), let again = place(String(n.dropFirst()), plan) { n = String(n.dropFirst()); found = again }      // the domestic 0 left in front by mistake
@@ -89,16 +89,16 @@ struct World {
             let home = plan.shared.map { ($0[0], $0[1]) } ?? main, lengths = first.all?.lengths ?? [], good = lengths.contains(n.count), few = lengths.first ?? 0, many = lengths.last ?? 0
             let zhWant = lengths.count == 1 ? "应为 \(few) 位" : "应为 \(few) 到 \(many) 位", enWant = lengths.count == 1 ? "should be \(few)" : "should be \(few) to \(many)"
             var rows = [(say("国家代码 ", "Country code ") + "+" + code, say(home.0, home.1)), (say("位数", "Digits"), say("+\(code) 后面 \(n.count) 位，" + (good ? "对得上" : zhWant), "\(n.count) after +\(code); " + (good ? "fits" : enWant)))]
-            if good { rows.append((say("号段", "Number block"), say("公开的编号规则里没有", "Not in the public numbering plan"))) }
+            if good { rows.append((say("号段", "Number range"), say("公开的编号规则里没有", "Not in the public numbering plan"))) }
             return Finding(headline: plan.nowhere ? say("没有这种号码", "No such number") : say(home.0 + "没有这种号码", "No such number in " + home.1), note: say("对不上编号规则，可能是伪造的", "Does not fit the numbering plan; may be faked"), foot: foot, rows: rows)
         }
         if plan.nowhere { return Finding(headline: say(p.zh, p.en), note: say("不属于任何国家", "Belongs to no country"), foot: foot, rows: [(say("国家代码 ", "Country code ") + "+" + code, say(p.zh, p.en))]) }
 
         let word = Self.words[kind]!, geographic = kind == "fixed" || kind == "either" || (kind == "mobile" && plan.geoMobile), whole = code + n, column = english ? 1 : 0
         let company = ["mobile", "either", "pager"].contains(kind) ? companies.find(whole)?[column] ?? "" : "", area = geographic ? areas.find(whole)?[column] ?? "" : ""
-        var rows = [(say("号段", "Number block"), say(word.0, word.1) + (company.isEmpty ? "" : say("，", ", ") + company))]
+        var rows = [(say("号段", "Line type"), say(word.0, word.1) + (company.isEmpty ? "" : say("，", ", ") + company))]
         if !area.isEmpty, area != p.zh, area != p.en { rows.append((say("归属地", "From"), area)) }
-        rows.append((say("号码规则", "Numbering plan"), say("位数和号段都对得上", "Length and block both fit")))
+        rows.append((say("号码规则", "Numbering plan"), say("位数和号段都对得上", "Length and range both fit")))
         if code == "222" { rows.append((say("美国 FCC 警告", "FCC warning"), say("常见响一声骗回拨", "One-ring call-back trick"))) }
         let names = (geographic ? zones.find(whole) : zones.find(code))?[0].split(separator: "&").map(String.init) ?? [], there = names.compactMap(TimeZone.init(identifier:))
         if let zone = there.first, Set(there.map { $0.secondsFromGMT(for: now) }).count == 1 { rows.append((say("那边现在", "Local time there"), Self.clock(now, zone, english))) }

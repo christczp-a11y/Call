@@ -38,7 +38,7 @@ def plain(kind,text,label,now,calls,today,en):
     def card(head,sub,num,rows,foot): return dict(num=num,head=head,sub=sub,rows=mark+rows+called(calls,today,L),foot=foot)
     if kind=='abroad': d=world(text,now,en); return card(d['head'],d['sub'],text,d['rows'],d['foot'])
     if kind=='odd': n=len(re.sub('[^0-9]','',text)); return card(L('位数不对的号码','Wrong number of digits'),L('北美的电话是 10 位','North American numbers have 10'),text,[[L('这个号码','This number'),L(f'{n} 位',f'{n} digits'),'']],L('位数不对，没法比较','Nothing to compare it with'))
-    if kind=='hidden': return card(L('对方藏了号码','Hidden number'),L('是对方自己关掉的','The caller switched it off'),'',[[L('会这样打的','Who calls this way'),L('部分医院和警察局','Some hospitals and police'),''],[L('正规推销','Lawful telemarketers'),L('按规定要显示号码','Must show a number'),'']],no)
-    if kind=='missing': return card(L('没收到号码','No number received'),L('线路没把号码传过来','The network passed none on'),'',[[L('跟藏号码不同','Not the same as hidden'),L('不一定是对方故意的','May not be on purpose'),'']],no)
+    if kind=='hidden': return card(L('对方藏了号码','Hidden number'),L('是对方自己关掉的','Blocked by the caller'),'',[[L('会这样打的','Who calls this way'),L('部分医院和警察局','Some hospitals and police'),''],[L('正规推销','Lawful telemarketers'),L('按规定要显示号码','Must show a number'),'']],no)
+    if kind=='missing': return card(L('没收到号码','No number received'),L('线路没把号码传过来','The network did not send one'),'',[[L('跟藏号码不同','Not the same as hidden'),L('不一定是对方故意的','May not be on purpose'),'']],no)
     if not label: return None
     return card(L('通知里没有号码','No number in the notice'),'','' if text==label else text,[],no)

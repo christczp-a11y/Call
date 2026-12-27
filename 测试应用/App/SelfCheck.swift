@@ -25,7 +25,8 @@ enum SelfCheck {
 
     /// The notices of a few calls, in the order in which a phone sends them.
     private static func ringing() throws {
-        UserDefaults.standard.removeObject(forKey: "english")
+        Language.english = false
+        defer { Language.english = true }
         var empty = CallLog()
         empty.clear(); empty.save()
         let start = Date(timeIntervalSince1970: 1_798_480_800)       // 28 December 2026, 10:00 in Vancouver

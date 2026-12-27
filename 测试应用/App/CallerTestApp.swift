@@ -73,7 +73,7 @@ final class HomeModel: ObservableObject {
     }
 
     func headline(_ ring: CallLog.Ring) -> String {
-        guard ring.key != nil else { return english ? "Had a name, no card" : "有名字，没弹卡" }
+        guard ring.key != nil else { return english ? "In your contacts, no card" : "有名字，没弹卡" }
         // The name itself is not kept, so the list cannot repeat what the card said.
         if ring.look == .found { return english ? "Owner found online, tap to see" : "网上查到主人，点开看" }
         return analyst?.card(Caller.read(ring.text)).headline ?? ""
@@ -83,7 +83,7 @@ final class HomeModel: ObservableObject {
         guard force || Updater.due, !updating else { return }
         updating = true
         problem = nil
-        do { try await Updater.shared.run() } catch { problem = english ? "Update failed. The list on this phone still works." : "这次没更新到。手机里已有的资料照常能用。" }
+        do { try await Updater.shared.run() } catch { problem = english ? "The update failed. The list on this phone still works." : "这次没更新到。手机里已有的资料照常能用。" }
         updating = false
         reload()
     }
@@ -148,7 +148,6 @@ struct HomeView: View {
         HStack(alignment: .firstTextBaseline) {
             Text(say("来电成分表", "Caller Facts")).font(.system(size: 32, weight: .black))
             Spacer()
-            Button(model.english ? "中文" : "English") { model.english.toggle() }.font(.system(size: 16, weight: .bold)).underline()
         }
     }
 
@@ -163,17 +162,17 @@ struct HomeView: View {
     /// Numbers of institutions, numbers reserved for examples, and numbers from public complaints. None belongs to a private person.
     private struct Example: Identifiable { let zh: String, en: String, number: String; var id: String { number } }
     private static let examples = [
-        Example(zh: "加拿大被投诉过的号码", en: "Reported, Canada", number: "(236) 709-0043"), Example(zh: "被投诉多次的号码", en: "Reported many times", number: "(217) 863-7204"),
-        Example(zh: "警察局，号码被冒用", en: "Police, being copied", number: "(604) 646-9999"), Example(zh: "警察局，从不用它打出", en: "Police, never calls from it", number: "(604) 717-3321"),
-        Example(zh: "政府机构", en: "Government", number: "(833) 977-8287"), Example(zh: "没人在用的号码", en: "Not in use", number: "(604) 555-0142"),
+        Example(zh: "加拿大被投诉过的号码", en: "Reported number, Canada", number: "(236) 709-0043"), Example(zh: "被投诉多次的号码", en: "Reported many times", number: "(217) 863-7204"),
+        Example(zh: "警察局，号码被冒用", en: "Police number, often spoofed", number: "(604) 646-9999"), Example(zh: "警察局，从不用它打出", en: "Police line, never calls out", number: "(604) 717-3321"),
+        Example(zh: "政府机构", en: "Government", number: "(833) 977-8287"), Example(zh: "没人在用的号码", en: "Number not in use", number: "(604) 555-0142"),
         Example(zh: "英国", en: "United Kingdom", number: "+44 20 7946 0958"), Example(zh: "藏起来的号码", en: "Hidden number", number: "No Caller ID")
     ]
 
     @ViewBuilder private var calls: some View {
         VStack(alignment: .leading, spacing: 0) {
-            title(say("打来过的电话", "Calls so far"))
+            title(say("打来过的电话", "Recent calls"))
             if model.rings.isEmpty {
-                Text(say("还没有。下一个电话响的时候，这里会多一行。", "None yet. The next ringing call adds a line here.")).font(.system(size: 15)).padding(.vertical, 10)
+                Text(say("还没有。下一个电话响的时候，这里会多一行。", "None yet. The next call adds a line here.")).font(.system(size: 15)).padding(.vertical, 10)
             }
             ForEach(model.rings.prefix(30)) { r in
                 let number = r.key == nil ? "" : Caller.clean(r.text).components(separatedBy: "\n")[0]
@@ -190,21 +189,22 @@ struct HomeView: View {
         guard let look = r.look, let took = r.took else { return "" }
         let time = String(format: "%.1f", took)
         return switch look {
-        case .found: say("　上网查了 \(time) 秒", "  \(time) s online")
-        case .nothing: say("　上网查了 \(time) 秒，没有主人", "  \(time) s online, nobody")
-        case .failed: say("　等了 \(time) 秒，没连上网", "  \(time) s, no connection")
+        case .found: say("　上网查了 \(time) 秒", "  found online in \(time) s")
+        case .nothing: say("　上网查了 \(time) 秒，没有主人", "  no owner online, \(time) s")
+        case .failed: say("　等了 \(time) 秒，没连上网", "  no connection, \(time) s")
         }
     }
 
     private var setting: some View {
         VStack(alignment: .leading, spacing: 0) {
-            title(say("来电卡片", "The card"))
+            title(say("设置", "Settings"))
+            row(say("语言", "Language"), model.english ? "English" : "中文") { model.english.toggle() }.accessibilityIdentifier("language")
             row(say("响铃时上网查主人", "Look up the owner online"), model.online ? say("开", "On") : say("关", "Off")) { model.online.toggle() }
                 .accessibilityIdentifier("online")
-            Text(say("手机里认不出的号码，会发给搜索服务 Parallel 和苹果地图，只发号码。最多等 2.5 秒。", "A number this phone cannot name goes to the search service Parallel and to Apple Maps. Only the number is sent. The card waits 2.5 seconds at most.")).font(.system(size: 15)).padding(.vertical, 10)
-            row(say("40 秒后自己收起", "Goes away after 40 seconds"), model.selfClosing ? say("开", "On") : say("关", "Off")) { model.selfClosing.toggle() }
+            Text(say("手机里认不出的号码，会发给搜索服务 Parallel 和苹果地图，只发号码。最多等 2.5 秒。", "If this phone does not know a number, it asks the search service Parallel and Apple Maps. Only the number is sent. The card waits 2.5 seconds at most.")).font(.system(size: 15)).padding(.vertical, 10)
+            row(say("40 秒后自己收起", "Close after 40 seconds"), model.selfClosing ? say("开", "On") : say("关", "Off")) { model.selfClosing.toggle() }
                 .accessibilityIdentifier("selfClosing")
-            Text(say("打开后不用点 Done。还在试：万一来电时不弹卡片，关掉它就好。", "No need to press Done. Still being tried: if no card comes up, switch it off.")).font(.system(size: 15)).padding(.vertical, 10)
+            Text(say("打开后不用点 Done。还在试：万一来电时不弹卡片，关掉它就好。", "No need to tap Done. Experimental: if cards stop showing up, turn this off.")).font(.system(size: 15)).padding(.vertical, 10)
         }
     }
 
@@ -213,10 +213,10 @@ struct HomeView: View {
             title(say("资料", "Data"))
             if let list = model.list {
                 let day = list.until.formatted(.dateTime.month().day().locale(Locale(identifier: model.english ? "en_CA" : "zh_CN")))
-                Text(say("骚扰投诉更新到 \(day)，\(list.count.formatted()) 条，存在手机里。", "Complaints up to \(day): \(list.count.formatted()), kept on this phone.")).font(.system(size: 15)).padding(.vertical, 10)
+                Text(say("骚扰投诉更新到 \(day)，\(list.count.formatted()) 条，存在手机里。", "\(list.count.formatted()) complaints, up to \(day), stored on this phone.")).font(.system(size: 15)).padding(.vertical, 10)
             }
             if let known = Library.known {
-                Text(say("认得 \(known.formatted()) 个号码的主人或网页：公开地图、政府名单、店家自己的网站。都在手机里查，不用上网。", "Knows the owner or web page of \(known.formatted()) numbers, from the open map, public lists and companies' own websites. All on this phone, no connection needed.")).font(.system(size: 15)).padding(.bottom, 10)
+                Text(say("认得 \(known.formatted()) 个号码的主人或网页：公开地图、政府名单、店家自己的网站。都在手机里查，不用上网。", "Recognizes \(known.formatted()) numbers from public maps, public registers and company websites. All on this phone, no connection needed.")).font(.system(size: 15)).padding(.bottom, 10)
             }
             if let problem = model.problem { Text(problem).font(.system(size: 15, weight: .semibold)).padding(.bottom, 10) }
             Button(model.updating ? say("正在更新", "Updating") : say("现在更新", "Update now")) { Task { await model.update(force: true) } }

@@ -111,9 +111,9 @@ extension NumberFacts {
             let n = text.filter { $0.isASCII && $0.isNumber }.count
             return plain(say("位数不对的号码", "Wrong number of digits"), say("北美的电话是 10 位", "North American numbers have 10"), text, [(say("这个号码", "This number"), say("\(n) 位", "\(n) digits"))], blank: say("位数不对，没法比较", "Nothing to compare it with"))
         case .hidden:
-            return plain(say("对方藏了号码", "Hidden number"), say("是对方自己关掉的", "The caller switched it off"), "", [(say("会这样打的", "Who calls this way"), say("部分医院和警察局", "Some hospitals and police")), (say("正规推销", "Lawful telemarketers"), say("按规定要显示号码", "Must show a number"))], blank: say("没有号码，不猜", "No number, so no guess"))
+            return plain(say("对方藏了号码", "Hidden number"), say("是对方自己关掉的", "Blocked by the caller"), "", [(say("会这样打的", "Who calls this way"), say("部分医院和警察局", "Some hospitals and police")), (say("正规推销", "Lawful telemarketers"), say("按规定要显示号码", "Must show a number"))], blank: say("没有号码，不猜", "No number, so no guess"))
         case .missing:
-            return plain(say("没收到号码", "No number received"), say("线路没把号码传过来", "The network passed none on"), "", [(say("跟藏号码不同", "Not the same as hidden"), say("不一定是对方故意的", "May not be on purpose"))], blank: say("没有号码，不猜", "No number, so no guess"))
+            return plain(say("没收到号码", "No number received"), say("线路没把号码传过来", "The network did not send one"), "", [(say("跟藏号码不同", "Not the same as hidden"), say("不一定是对方故意的", "May not be on purpose"))], blank: say("没有号码，不猜", "No number, so no guess"))
         case .name(let name):
             guard let mark else { return nil }
             return plain(say("通知里没有号码", "No number in the notice"), "", name == mark.value ? "" : name, [], blank: say("没有号码，不猜", "No number, so no guess"))
