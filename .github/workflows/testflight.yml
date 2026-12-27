@@ -37,7 +37,7 @@ jobs:
     env:
       TEAM_ID: ${{ needs.prepare.outputs.team }}
       # Without an app record only signing is tried, nothing is uploaded.
-      DESTINATION: ${{ needs.prepare.outputs.ready == 'yes' && 'upload' || 'export' }}
+      READY: ${{ needs.prepare.outputs.ready }}
     steps:
       - uses: actions/checkout@v4
       - name: Archive and upload to TestFlight
@@ -47,12 +47,29 @@ jobs:
           key="$RUNNER_TEMP/asc.p8"; (umask 077; printf '%s\n' "$ASC_KEY_P8" > "$key"); trap 'rm -f "$key"' EXIT
           brew install xcodegen >/dev/null && xcodegen generate
           auth=(-allowProvisioningUpdates -authenticationKeyPath "$key" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID")
+          archive=/tmp/CallerTest.xcarchive
           xcodebuild archive -project CallerTest.xcodeproj -scheme CallerTest -configuration Release \
-            -destination 'generic/platform=iOS' -archivePath /tmp/CallerTest.xcarchive \
-            DEVELOPMENT_TEAM="$TEAM_ID" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" "${auth[@]}" | grep -E "error:|warning: [^M]|ARCHIVE|rror" | tail -25
-          python3 - <<'P'
-          import os, plistlib
-          plistlib.dump({"method": "app-store-connect", "destination": os.environ["DESTINATION"], "testFlightInternalTestingOnly": True,
-                         "teamID": os.environ["TEAM_ID"]}, open("/tmp/export.plist", "wb"))
-          P
-          xcodebuild -exportArchive -archivePath /tmp/CallerTest.xcarchive -exportOptionsPlist /tmp/export.plist -exportPath /tmp/export "${auth[@]}" | tail -25
+            -destination 'generic/platform=iOS' -archivePath "$archive" CODE_SIGNING_ALLOWED=NO \
+            DEVELOPMENT_TEAM="$TEAM_ID" AppIdentifierPrefix="$TEAM_ID." CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" | grep -E "error:|ARCHIVE"
+          python3 tools/sign_archive.py "$archive" "$TEAM_ID"
+          export_app() {
+            python3 -c 'import plistlib,sys; plistlib.dump({"method": "app-store-connect", "destination": sys.argv[1], "testFlightInternalTestingOnly": True, "teamID": sys.argv[2], "signingStyle": "automatic", "manageAppVersionAndBuildNumber": False}, open("/tmp/export.plist", "wb"))' "$1" "$TEAM_ID"
+            xcodebuild -exportArchive -archivePath "$archive" -exportOptionsPlist /tmp/export.plist -exportPath "/tmp/$1" "${auth[@]}" 2>&1 | tail -25
+          }
+          export_app export
+          python3 tools/check_ipa.py /tmp/export "$TEAM_ID"
+          if [ "$READY" = yes ]; then export_app upload; fi
+  testers:
+    needs: [prepare, upload]
+    if: needs.prepare.outputs.ready == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add the account holder as internal tester
+        env: { ASC_KEY_P8: "${{ secrets.ASC_KEY_P8 }}" }
+        run: |
+          export ASC_KEY_PATH="$RUNNER_TEMP/asc.p8"; (umask 077; printf '%s\n' "$ASC_KEY_P8" > "$ASC_KEY_PATH")
+          trap 'rm -f "$ASC_KEY_PATH"' EXIT
+          python3 -m venv "$RUNNER_TEMP/v" && "$RUNNER_TEMP/v/bin/pip" -q install "pyjwt[crypto]"
+          "$RUNNER_TEMP/v/bin/python" tools/asc_testers.py
