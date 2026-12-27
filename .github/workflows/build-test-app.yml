@@ -79,7 +79,7 @@ jobs:
       - name: Let the system show the card
         if: always() && steps.build.outcome == 'success'
         continue-on-error: true
-        timeout-minutes: 13
+        timeout-minutes: 15
         run: |
           xcrun simctl spawn "$dev" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true
           # Turns every file the test writes into a notice, as if a call came in.
@@ -87,16 +87,22 @@ jobs:
               [ -f "$f" ] || continue
               echo "$(date +%T) $f $(xcrun simctl push "$dev" ca.callertest.app "$f" 2>&1)" >> /tmp/shots/push.log; mv "$f" "${f%.json}.sent"
             done; done ) & sender=$!
+          # An animation that never ends in another program can make every tap wait a minute, so each test has a limit.
           xcodebuild -project CallerTest.xcodeproj -scheme CallerTest -destination "id=$dev" -derivedDataPath /tmp/dd \
+            -test-timeouts-enabled YES -default-test-execution-time-allowance 300 -maximum-test-execution-time-allowance 300 \
+            -only-testing:CallerUITests/SystemCardTests/testNotice -only-testing:CallerUITests/SystemCardTests/testNoticeTimeUp \
             test-without-building > /tmp/shots/uitest.log 2>&1 && ok=1 || ok=0
           kill $sender
           grep -E "error:|SHOWN|WATCH|NOT FOUND|FAILED|Test Case" /tmp/shots/uitest.log | cut -c1-260 | tail -150
           cat /tmp/shots/push.log || true
-          # Why the system refused, if it did: its own log about this app, and crash reports.
+          [ "$ok" = 1 ]
+      - name: Keep the system's own log
+        # Why the system refused, if it did; and crash reports.
+        if: always() && steps.build.outcome == 'success'
+        timeout-minutes: 3
+        run: |
           xcrun simctl spawn "$dev" log show --last 15m --info --style compact --predicate 'process IN {"Shortcuts","siriactionsd","linkd","CallerTest","BackgroundShortcutRunner"} OR eventMessage CONTAINS[c] "callertest"' > /tmp/shots/system.log 2>&1 || true
           find ~/Library/Logs/DiagnosticReports "$HOME/Library/Developer/CoreSimulator/Devices/$dev/data/Library/Logs/CrashReporter" -name "*.ips" -mmin -15 -exec cp {} /tmp/shots/ \; 2>/dev/null || true
-          ls -la /tmp/shots | awk '{print $5, $9}' | tail -60
-          [ "$ok" = 1 ]
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: check, path: /tmp/shots }

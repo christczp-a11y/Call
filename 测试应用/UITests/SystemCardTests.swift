@@ -4,6 +4,7 @@ import XCTest
 
 /// Lets the system itself show the card, in several ways, and photographs every step. A way passes only when the card's words can be read off the screen.
 /// Simulator programs can write to the Mac's own folders, so the pictures land in /tmp/shots.
+/// The tests run in the order of their names. The two that need an empty library of shortcuts come first; testNoticeTimeUp uses the shortcut testNotice leaves behind.
 @MainActor
 final class SystemCardTests: XCTestCase {
     private let shortcuts = XCUIApplication(bundleIdentifier: "com.apple.shortcuts"), board = XCUIApplication(bundleIdentifier: "com.apple.springboard")
@@ -15,7 +16,7 @@ final class SystemCardTests: XCTestCase {
 
     private func shoot(_ name: String, _ app: XCUIApplication? = nil) {
         step += 1
-        let way = self.name.contains("Notice") ? "notice" : self.name.contains("Own") ? "own" : self.name.contains("Time") ? "time" : "spot"
+        let way = self.name.contains("TimeUp") ? "time" : self.name.contains("Notice") ? "notice" : self.name.contains("Hand") ? "hand" : "search"
         let file = URL(fileURLWithPath: String(format: "/tmp/shots/ui-%@-%02d-%@", way, step, name))
         try? XCUIScreen.main.screenshot().pngRepresentation.write(to: file.appendingPathExtension("png"))
         if let app { try? app.debugDescription.write(to: file.appendingPathExtension("txt"), atomically: true, encoding: .utf8) }
@@ -114,7 +115,7 @@ final class SystemCardTests: XCTestCase {
 
     // MARK: Ways to the card
 
-    func testSpotlight() {
+    func testBySearch() {
         let spotlight = XCUIApplication(bundleIdentifier: "com.apple.Spotlight"), field = spotlight.textFields.firstMatch
         for _ in 0..<3 where !field.exists {
             XCUIDevice.shared.press(.home)
@@ -137,7 +138,7 @@ final class SystemCardTests: XCTestCase {
     }
 
     /// A shortcut of one's own that hands a number to the app.
-    func testOwnShortcut() {
+    func testByHand() {
         guard newShortcut(), addAction() else { return XCTFail("the shortcut could not be built") }
         guard tap("来电号码", in: shortcuts) else { return XCTFail("no slot for the number") }
         shortcuts.typeText("6046469999")
@@ -209,7 +210,7 @@ final class SystemCardTests: XCTestCase {
     }
 
     /// The card that takes itself away ("#q12": after 12 seconds). Runs after testNotice, whose shortcut stays on the phone.
-    func testTimeUp() {
+    func testNoticeTimeUp() {
         XCUIDevice.shared.press(.home)
         sleep(2)
         clear()
@@ -241,7 +242,23 @@ final class SystemCardTests: XCTestCase {
         watch("q-dark", 9)
         shoot("dark", board)
         watch("q-dark-later", 9)
-        shoot("end", board)
+        // The switch in the app: from now on every card is of this kind.
+        XCUIDevice.shared.press(.home)
+        let app = XCUIApplication(bundleIdentifier: "ca.callertest.app"), row = app.buttons["selfClosing"].firstMatch
+        app.launch()
+        sleep(3)
+        for _ in 0..<5 where !(row.exists && row.isHittable) { app.swipeUp(velocity: .slow) }
+        guard row.exists, row.isHittable else { shoot("no-switch", app); return XCTFail("no switch in the app") }
+        row.tap()
+        sleep(1)
+        shoot("switch", app)
+        XCUIDevice.shared.press(.home)
+        sleep(2)
+        send("(604) 555-0142")
+        watch("q-switch", 7)
+        shoot("switched", board)
+        press("关闭")
+        watch("q-switch-closed", 3)
     }
 
     // MARK: Notices
