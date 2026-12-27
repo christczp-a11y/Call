@@ -18,7 +18,4 @@ jobs:
           set -euo pipefail
           printf '%s\n' "$LIST" > /tmp/list.tsv; wc -l /tmp/list.tsv
           swiftc -O -parse-as-library 研究/实时查询/maps_probe.swift -o /tmp/probe 2>&1 | grep -v warning | head -20 || true
-          /tmp/probe /tmp/list.tsv /tmp/out.tsv
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: maps, path: /tmp/out.tsv, retention-days: 5 }
+          /tmp/probe /tmp/list.tsv
