@@ -157,7 +157,7 @@ final class SystemCardTests: XCTestCase {
         check("locked", shows: "863-7204")
         clear()
         // It gave up and rings again at once: another call, and the card says so.
-        // The system does not start the program that runs shortcuts twice within ten seconds, so this card comes late.
+        // Once this card came ten seconds late, because the system took so long to start the program that runs shortcuts. The reason is not known.
         send("(217) 863-7204", "Missed call")
         sleep(2)
         send("(217) 863-7204")
