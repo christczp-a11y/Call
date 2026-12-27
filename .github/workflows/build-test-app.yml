@@ -99,7 +99,7 @@ jobs:
         if: always() && steps.build.outcome == 'success'
         timeout-minutes: 3
         run: |
-          xcrun simctl spawn "$dev" log show --last 15m --info --style compact --predicate 'process IN {"Shortcuts","siriactionsd","linkd","CallerTest","BackgroundShortcutRunner"} OR eventMessage CONTAINS[c] "callertest"' > /tmp/shots/system.log 2>&1 || true
+          xcrun simctl spawn "$dev" log show --last 15m --info --style compact --predicate 'process IN {"Shortcuts","siriactionsd","linkd","CallerTest","BackgroundShortcutRunner"} OR eventMessage CONTAINS[c] "callertest" OR eventMessage CONTAINS "respawn"' > /tmp/shots/system.log 2>&1 || true
           find ~/Library/Logs/DiagnosticReports "$HOME/Library/Developer/CoreSimulator/Devices/$dev/data/Library/Logs/CrashReporter" -name "*.ips" -mmin -15 -exec cp {} /tmp/shots/ \; 2>/dev/null || true
       - uses: actions/upload-artifact@v4
         if: always()
