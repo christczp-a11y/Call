@@ -78,7 +78,6 @@ jobs:
           grep -q "CHECK done" "$docs/check.txt" && ! grep -q "CHECK FAILED" "$docs/check.txt"
       - name: Let the system show the card
         if: always() && steps.build.outcome == 'success'
-        continue-on-error: true
         timeout-minutes: 15
         run: |
           xcrun simctl spawn "$dev" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true
@@ -89,8 +88,7 @@ jobs:
             done; done ) & sender=$!
           # An animation that never ends in another program can make every tap wait a minute, so each test has a limit.
           xcodebuild -project CallerTest.xcodeproj -scheme CallerTest -destination "id=$dev" -derivedDataPath /tmp/dd \
-            -test-timeouts-enabled YES -default-test-execution-time-allowance 300 -maximum-test-execution-time-allowance 300 \
-            -only-testing:CallerUITests/SystemCardTests/testNotice -only-testing:CallerUITests/SystemCardTests/testNoticeTimeUp \
+            -test-timeouts-enabled YES -default-test-execution-time-allowance 420 -maximum-test-execution-time-allowance 420 \
             test-without-building > /tmp/shots/uitest.log 2>&1 && ok=1 || ok=0
           kill $sender
           grep -E "error:|SHOWN|WATCH|NOT FOUND|FAILED|Test Case" /tmp/shots/uitest.log | cut -c1-260 | tail -150

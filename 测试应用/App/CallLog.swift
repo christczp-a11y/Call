@@ -11,6 +11,8 @@ struct CallLog: Codable, Equatable {
         let at: Date
         /// Seconds the app needed to make the card.
         var took: Double?
+        /// The phone has reported this call as missed. The next notice with the same number is another call.
+        var over: Bool?
     }
     private(set) var rings: [Ring] = []
 
@@ -25,12 +27,12 @@ struct CallLog: Codable, Equatable {
     /// A notice of a missed call often has no number at all; it then belongs to the call that rang a moment ago.
     /// Returns the entry the notice belongs to.
     mutating func note(_ reading: Caller.Reading, _ text: String, at now: Date) -> Ring {
-        let key = reading.caller.key, last = rings.last
+        let key = reading.caller.key
         if reading.missed {
-            if let key, let same = rings.last(where: { $0.key == key && now.timeIntervalSince($0.at) < 600 }) { return same }
-            if key == nil, let last, now.timeIntervalSince(last.at) < 600 { return last }
-        } else if let last, last.key == key, now.timeIntervalSince(last.at) < 45 { return last }
-        let ring = Ring(key: key, text: key == nil ? "" : text, at: now)
+            let i = key == nil ? rings.indices.last : rings.lastIndex { $0.key == key }
+            if let i, now.timeIntervalSince(rings[i].at) < 600 { rings[i].over = true; return rings[i] }
+        } else if let last = rings.last, last.key == key, last.over != true, now.timeIntervalSince(last.at) < 45 { return last }
+        let ring = Ring(key: key, text: key == nil ? "" : text, at: now, over: reading.missed ? true : nil)
         rings.append(ring)
         if rings.count > 500 { rings.removeFirst(rings.count - 500) }
         return ring

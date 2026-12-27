@@ -60,10 +60,10 @@ enum Ringing {
     static func show(_ text: String, at now: Date = .now) throws -> Shown? {
         let start = ContinuousClock.now, english = Language.english, reading = Caller.read(text)
         var log = CallLog.load()
-        let before = log.rings.last, ring = log.note(reading, text, at: now), count = log.count(ring)
+        let ring = log.note(reading, text, at: now), count = log.count(ring)
         defer { log.save() }
         if case .name = reading.caller, reading.label == nil { return nil }
-        if reading.missed, log.rings.last == before { return nil }
+        if reading.missed, ring.at != now { return nil }        // it rang before, and had its card then
         var card = try Analyst(english: english).card(reading, now: now, calls: count.calls, today: count.today)
         let others = log.neighbours(ring)
         if others > 0 {

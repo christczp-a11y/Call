@@ -44,6 +44,7 @@ enum SelfClosing {
 
         private func begin(_ intent: ShowCallerIntent, _ seconds: Double) {
             calls.setDelegate(self, queue: .main)
+            first = calls.calls.first { !$0.isOutgoing && !$0.hasConnected && !$0.hasEnded }?.uuid      // the one that is ringing
             let words: (LocalizedStringResource, LocalizedStringResource) = shown.english ? ("Keep", "Close") : ("留着", "关闭")
             let answers = ConfirmationActionName.custom(acceptLabel: words.0, acceptAlternatives: [], denyLabel: words.1, denyAlternatives: [])
             Task {

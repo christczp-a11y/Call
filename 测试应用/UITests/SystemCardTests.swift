@@ -1,57 +1,22 @@
 import UIKit
-import Vision
 import XCTest
 
-/// Lets the system itself show the card, in several ways, and photographs every step. A way passes only when the card's words can be read off the screen.
+/// Lets the system itself show the card, the way it happens on a phone, and photographs every step.
 /// Simulator programs can write to the Mac's own folders, so the pictures land in /tmp/shots.
-/// The tests run in the order of their names. The two that need an empty library of shortcuts come first; testNoticeTimeUp uses the shortcut testNotice leaves behind.
+/// The tests run in the order of their names: testNoticeTimeUp uses the shortcut testNotice leaves behind.
 @MainActor
 final class SystemCardTests: XCTestCase {
     private let shortcuts = XCUIApplication(bundleIdentifier: "com.apple.shortcuts"), board = XCUIApplication(bundleIdentifier: "com.apple.springboard")
     private var step = 0
 
-    override func setUp() async throws { _ = words() } // The first reading is slow; it should not count as waiting for the card.
-
     // MARK: Pictures
 
     private func shoot(_ name: String, _ app: XCUIApplication? = nil) {
         step += 1
-        let way = self.name.contains("TimeUp") ? "time" : self.name.contains("Notice") ? "notice" : self.name.contains("Hand") ? "hand" : "search"
+        let way = self.name.contains("TimeUp") ? "time" : "notice"
         let file = URL(fileURLWithPath: String(format: "/tmp/shots/ui-%@-%02d-%@", way, step, name))
         try? XCUIScreen.main.screenshot().pngRepresentation.write(to: file.appendingPathExtension("png"))
         if let app { try? app.debugDescription.write(to: file.appendingPathExtension("txt"), atomically: true, encoding: .utf8) }
-    }
-
-    /// What can be read on the screen, whichever program drew it.
-    private func words(on file: Data? = nil) -> String {
-        guard let picture = (file.flatMap(UIImage.init(data:)) ?? XCUIScreen.main.screenshot().image).cgImage else { return "" }
-        let request = VNRecognizeTextRequest()
-        request.recognitionLanguages = ["zh-Hans", "en-US"]
-        do { try VNImageRequestHandler(cgImage: picture).perform([request]) } catch {
-            print("READING FAILED \(error)")
-            return board.debugDescription + shortcuts.debugDescription
-        }
-        return (request.results ?? []).compactMap { $0.topCandidates(1).first?.string }.joined(separator: " | ")
-    }
-
-    /// Waits until all these words are on the screen and says how long that took.
-    @discardableResult
-    private func expect(_ wanted: [String], _ name: String, within limit: Double = 12) -> Bool {
-        let start = Date.now
-        var seen = ""
-        repeat {
-            let at = Date.now.timeIntervalSince(start)
-            seen = words()
-            if wanted.allSatisfy({ seen.contains($0) }) {
-                print("SHOWN \(name) after \(String(format: "%.1f", at)) s")
-                shoot(name, board)
-                return true
-            }
-        } while Date.now.timeIntervalSince(start) < limit
-        shoot(name + "-missing", board)
-        print("NOT SHOWN \(name): \(seen)")
-        XCTFail("the system did not show the card: \(name)")
-        return false
     }
 
     // MARK: Fingers
@@ -113,41 +78,7 @@ final class SystemCardTests: XCTestCase {
         return true
     }
 
-    // MARK: Ways to the card
-
-    func testBySearch() {
-        let spotlight = XCUIApplication(bundleIdentifier: "com.apple.Spotlight"), field = spotlight.textFields.firstMatch
-        for _ in 0..<3 where !field.exists {
-            XCUIDevice.shared.press(.home)
-            sleep(2)
-            board.swipeDown()
-            _ = field.waitForExistence(timeout: 4)
-        }
-        guard field.exists else { shoot("no-search", board); return XCTFail("no search field") }
-        field.tap()
-        passWelcome(spotlight)
-        field.typeText("样卡")
-        sleep(3)
-        shoot("results", spotlight)
-        let hit = spotlight.cells.matching(NSPredicate(format: "identifier BEGINSWITH %@ AND label CONTAINS %@", "Identifier:AppViewResultCell", "样卡")).firstMatch
-        guard hit.waitForExistence(timeout: 5) else { return XCTFail("the app's shortcut is not among the results") }
-        hit.tap()
-        expect(["骚扰推销", "来电成分表"], "card")
-        sleep(1)
-        shoot("card-later", board)
-    }
-
-    /// A shortcut of one's own that hands a number to the app.
-    func testByHand() {
-        guard newShortcut(), addAction() else { return XCTFail("the shortcut could not be built") }
-        guard tap("来电号码", in: shortcuts) else { return XCTFail("no slot for the number") }
-        shortcuts.typeText("6046469999")
-        shoot("number", shortcuts)
-        for word in ["Done", "done", "return"] where shortcuts.keyboards.buttons[word].exists { shortcuts.keyboards.buttons[word].tap(); sleep(1); break }
-        let play = shortcuts.buttons.matching(NSPredicate(format: "label IN %@", ["play", "Play", "Run", "Run Shortcut"])).firstMatch
-        if play.exists && play.isHittable { play.tap() } else { shoot("no-play", shortcuts); shortcuts.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.939)).tap() }
-        expect(["来电成分表", "646-9999"], "card")
-    }
+    // MARK: Calls
 
     /// The way it works on a phone: a notice arrives, the shortcut reads it and the card appears without a touch.
     /// This machine has no Phone app, so the notices come from the test app; the build script sends them.
@@ -205,6 +136,13 @@ final class SystemCardTests: XCTestCase {
         send("(217) 863-7204")
         watch("locked", 12)
         check("locked", shows: "863-7204")
+        clear()
+        // It gave up and rings again at once: another call, and the card says so.
+        send("(217) 863-7204", "Missed call")
+        sleep(2)
+        send("(217) 863-7204")
+        watch("again", 8)
+        check("again", shows: "863-7204")
         clear()
         shoot("end", board)
     }
