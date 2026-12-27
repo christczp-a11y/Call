@@ -1,0 +1,2345 @@
+固话或网络电话	123 NET	~1	~1	0.865811	0.569503
+固话或网络电话	1ST Point Communicatio	~1	~1	0.865811	0.554929
+固话或网络电话	24-7 Telcom	~1	~1	0.865811	0.554929
+固话或网络电话	3 Rivers TEL Coop	~1	~1	0.865811	0.504481
+固话	3 Rivers Telephone Coo	~1	~1	0.865811	0.554929
+手机	33 Wireless	~1	/1.5-3	0.842593	0.295609
+固话或网络电话	8X8	~1	~1	0.865811	0.554929
+固话或网络电话	9164-3122 Quebec inc	~1	~1	0.883314	0.554929
+固话或网络电话	A Beep Away	~1	~1	0.865811	0.554929
+固话或网络电话	A V Lauttamus Communic	~1	~1	0.865811	0.554929
+固话或网络电话	AAA Communications	~1	~1	0.865811	0.554929
+固话或网络电话	ABC Paging City Beeper	~1	x1.5-3	0.865811	0.569503
+固话或网络电话	Accelerate Networks	~1	~1	0.865811	0.554929
+固话或网络电话	Access ONE	~1	x3+	0.865811	0.633281
+固话或网络电话	Accipiter Communicatio	~1	~1	0.865811	0.554929
+固话或网络电话	ACD Telecom	~1	~1	0.865811	0.554929
+固话或网络电话	ACE Link Telecommunica	~1	~1	0.865811	0.554929
+固话或网络电话	ACE TEL Assn	~1	~1	0.865811	0.554929
+固话或网络电话	ACE TEL CO OF Michigan	~1	~1	0.865811	0.554929
+固话	ACE Telephone Company 	~1	~1	0.865811	0.554929
+固话或网络电话	Acme Communications	~1	~1	0.865811	0.554929
+固话或网络电话	ACS OF Alaska	~1	~1	0.865811	0.554929
+固话或网络电话	ACS OF Anchorage	~1	x1.5-3	0.865811	0.417192
+固话或网络电话	ACS OF Fairbanks	~1	~1	0.865811	0.554929
+固话或网络电话	ACS OF THE Northland	~1	/1.5-3	0.865811	0.554929
+固话或网络电话	Adak Eagle Enterprise 	~1	~1	0.865811	0.554929
+固话或网络电话	Adams TEL Coop	~1	~1	0.865811	0.554929
+固话或网络电话	Adams Telsystems	~1	~1	0.865811	0.576123
+固话或网络电话	Advanced Communication	~1	~1	0.865811	0.554929
+固话或网络电话	Advanced Network Commu	~1	~1	0.865811	0.554929
+固话或网络电话	Advanced TEL	~1	~1	0.865811	0.554929
+固话或网络电话	Advanced Telecom Solut	~1	~1	0.865811	0.554929
+固话	Advanced Telephone SYS	~1	~1	0.865811	0.554929
+手机	Advantage Cellular Sys	~1	~1	0.842593	0.260389
+固话或网络电话	Advantage Communicatio	~1	~1	0.865811	0.554929
+固话或网络电话	Aeneas Communications	~1	~1	0.865811	0.576123
+手机	T-Mobile	~1	~1	0.842593	0.276547
+固话或网络电话	Aero North Communicati	~1	~1	0.865811	0.554929
+固话	Agate Mutual Telephone	~1	~1	0.865811	0.554929
+固话或网络电话	Ahoi	~1	x3+	0.865811	0.761952
+固话或网络电话	Airecast	~1	~1	0.865811	0.554929
+固话或网络电话	Airespring	~1	x1.5-3	0.865811	0.528504
+网络电话	Airus	~1	x3+	0.825719	0.700763
+固话或网络电话	Al-call	~1	~1	0.865811	0.554929
+固话	AT&T	~1	~1	0.865811	0.554929
+固话	Alaska Telephone Compa	~1	~1	0.865811	0.554929
+固话或网络电话	Albany Mutual TEL Assn	~1	~1	0.865811	0.554929
+固话	Albion Telephone CO DB	~1	~1	0.865811	0.554929
+固话或网络电话	Alenco Communications	~1	~1	0.865811	0.554929
+固话或网络电话	Algona Municipal Utili	~1	~1	0.865811	0.554929
+固话或网络电话	Alhambra-grantfork TEL	~1	~1	0.865811	0.554929
+固话或网络电话	ALL West Communication	~1	~1	0.865811	0.554929
+固话或网络电话	ALL West/utah	~1	~1	0.865811	0.554929
+固话或网络电话	ALL West/wyoming	~1	~1	0.865811	0.554929
+固话或网络电话	Allband Communications	~1	~1	0.865811	0.554929
+固话或网络电话	Alliance Comm Cooperat	~1	~1	0.865811	0.554929
+固话或网络电话	Alliance Communication	~1	~1	0.865811	0.554929
+固话或网络电话	Alliance Communication	~1	~1	0.865811	0.554929
+固话或网络电话	Allo Communications	~1	~1	0.865811	0.576123
+固话	Alma Communications Co	~1	~1	0.865811	0.554929
+固话或网络电话	Alma TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Alpine Communications 	~1	~1	0.865811	0.576123
+固话或网络电话	Alta Municipal Utiliti	~1	~1	0.865811	0.554929
+固话或网络电话	Alteva OF Warwick	~1	~1	0.865811	0.554929
+固话	Alyrica Telephone LLC 	~1	~1	0.865811	0.554929
+固话或网络电话	AMA Comm LLC DBA Ama*t	~1	~1	0.865811	0.576123
+固话或网络电话	Amelia TEL	~1	~1	0.865811	0.528504
+固话或网络电话	American Broadband AND	~1	~1	0.865811	0.554929
+固话或网络电话	American Messaging Ser	~1	/1.5-3	0.865811	0.526025
+固话或网络电话	American Network	~1	~1	0.865811	0.554929
+固话或网络电话	American Samoa Telecom	~1	~1	0.865811	0.554929
+固话或网络电话	Americell Pa-3 Limited	~1	~1	0.865811	0.554929
+固话或网络电话	Amery Telecom	~1	~1	0.865811	0.554929
+固话或网络电话	Amherst TEL CO	~1	~1	0.865811	0.554929
+固话	Amherst Telephone Comp	~1	~1	0.865811	0.554929
+固话或网络电话	Andrew TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Aquis Communications	~1	~1	0.865811	0.554929
+固话或网络电话	Arapahoe TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Arcadia TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Arctic Slope TEL Assn 	~1	~1	0.865811	0.554929
+固话或网络电话	Ardmore TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Arizona TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Arkansas Rural Interne	~1	~1	0.865811	0.554929
+固话或网络电话	Arkansas TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Arkwest Communications	~1	~1	0.865811	0.554929
+固话或网络电话	Arlington TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Armour Independent TEL	~1	~1	0.865811	0.554929
+固话或网络电话	Armstrong TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Armstrong TEL CO North	~1	~1	0.865811	0.554929
+固话或网络电话	Armstrong TEL CO OF Ma	~1	~1	0.865811	0.554929
+固话或网络电话	Armstrong TEL CO OF WV	~1	~1	0.865811	0.554929
+固话或网络电话	Armstrong Telecommunic	~1	~1	0.865811	0.580715
+固话或网络电话	Arrowhead Communicatio	~1	~1	0.865811	0.554929
+固话或网络电话	Arthur Mutual TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Arvig TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Asotin TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Assurance Telecom	~1	~1	0.865811	0.554929
+固话或网络电话	AST Telecom	~1	~1	0.865811	0.554929
+手机	Astac Wireless	~1	~1	0.842593	0.260389
+固话或网络电话	Astound Broadband	~1	x1.5-3	0.865811	0.528504
+固话	AT&T	~1	x3+	0.865811	0.583688
+固话	AT&T	~1	~1	0.865811	0.554929
+固话	AT&T	~1	~1	0.865811	0.553424
+固话或网络电话	Atkins TEL CO	~1	~1	0.865811	0.554929
+固话	Atkins Telephone Compa	~1	~1	0.865811	0.554929
+固话或网络电话	Atlantech Online	~1	~1	0.865811	0.554929
+固话或网络电话	Atlantech Online OF Vi	~1	~1	0.865811	0.554929
+固话或网络电话	Atlantic TEL Membershi	~1	~1	0.865811	0.528504
+固话	Atlantic Telecom Multi	~1	~1	0.865811	0.554929
+固话或网络电话	Atlas TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	ATV Holdings LLC D/b/a	~1	~1	0.865811	0.554929
+固话或网络电话	Auburn Essential Servi	~1	~1	0.865811	0.554929
+固话或网络电话	Aureon Communications	~1	~1	0.865811	0.576123
+固话或网络电话	Aurora Communications	~1	~1	0.865811	0.554929
+固话或网络电话	Austin Bestline Compan	~1	~1	0.865811	0.554929
+固话或网络电话	Axxis Communication	~1	~1	0.865811	0.554929
+固话或网络电话	Ayersville TEL CO	~1	~1	0.865811	0.576123
+固话或网络电话	Ayrshire Farmers Mutua	~1	~1	0.865811	0.554929
+固话	Access Communications 	x1.5-3	~1	0.863564	0.554929
+固话	Bell	x1.5-3	~1	0.860755	0.554929
+固话	Bell	~1	~1	0.807027	0.554929
+固话	Bell	~1	~1	0.852649	0.554929
+固话	Bell	~1	~1	0.876743	0.554929
+固话或网络电话	Baca Valley TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Badger Telecom	~1	~1	0.865811	0.554929
+固话或网络电话	Baker's Electronics & 	~1	~1	0.865811	0.554929
+固话或网络电话	Baldwin Broadband	~1	~1	0.865811	0.59539
+固话或网络电话	Baldwin Nashville TEL 	~1	~1	0.865811	0.554929
+固话或网络电话	Baldwin Telecom	~1	~1	0.865811	0.554929
+固话或网络电话	Ballard Rural TEL Coop	~1	~1	0.865811	0.554929
+固话或网络电话	Balsamwest Fibernet	~1	~1	0.865811	0.528504
+固话	Baltimore-washington T	~1	~1	0.865811	0.554929
+固话	Baltimore-washington T	~1	~1	0.865811	0.554929
+网络电话	Bandwidth	~1	/1.5-3	0.825719	0.489376
+固话或网络电话	Baraga TEL CO	~1	~1	0.865811	0.554929
+固话	Baraga Telephone Compa	~1	~1	0.865811	0.554929
+固话或网络电话	Barnardsville TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Barnes City Coop TEL C	~1	~1	0.865811	0.554929
+固话或网络电话	Barr TEL USA	~1	~1	0.865811	0.554929
+固话或网络电话	Barr Tell USA	~1	~1	0.865811	0.554929
+固话或网络电话	Barr Tell USA	~1	~1	0.865811	0.576123
+固话或网络电话	Barr Tell USA	~1	~1	0.865811	0.554929
+固话或网络电话	Barry County TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Bascom Mutual TEL CO	~1	~1	0.865811	0.554929
+固话	Bascom Mutual Telephon	~1	~1	0.865811	0.554929
+固话或网络电话	BAY Springs TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Bayland TEL	~1	~1	0.865811	0.554929
+固话	Bayland Telephone	~1	~1	0.865811	0.554929
+固话或网络电话	BCM ONE Cloud Communic	~1	~1	0.865811	0.554929
+固话或网络电话	BD OF Water Light & Si	~1	~1	0.865811	0.554929
+固话或网络电话	Bear Lake Communicatio	~1	~1	0.865811	0.554929
+固话或网络电话	Beaver Creek Coop TEL 	~1	~1	0.865811	0.554929
+固话	Beaver Creek Cooperati	~1	~1	0.865811	0.554929
+固话	Beehive Telephone CO I	~1	~1	0.865811	0.554929
+固话	Beehive Telephone Comp	~1	~1	0.865811	0.554929
+固话或网络电话	Beeper Express OF Puer	~1	~1	0.865811	0.554929
+固话或网络电话	Beepermart	~1	~1	0.865811	0.554929
+固话或网络电话	Beggs TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	BEK Communications Coo	~1	~1	0.865811	0.554929
+手机	Verizon	~1	/1.5-3	0.842593	0.236717
+固话	AT&T	~1	~1	0.865811	0.48581
+固话	AT&T	~1	/1.5-3	0.865811	0.49845
+固话	AT&T	~1	~1	0.865811	0.554929
+固话或网络电话	Belmont TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	BEN Lomand Communicati	~1	~1	0.865811	0.554929
+固话或网络电话	BEN Lomand Rural TEL C	~1	x1.5-3	0.865811	0.576123
+固话或网络电话	Bendtel	~1	~1	0.865811	0.554929
+固话或网络电话	Benkelman TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Benton Coop TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Benton Ridge TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Beresford Municipal TE	~1	~1	0.865811	0.554929
+固话或网络电话	Bergen TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Berkeley Cable Televis	~1	~1	0.865811	0.554929
+固话或网络电话	Berkshire TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Bernard TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Bettles TEL CO	~1	~1	0.865811	0.554929
+固话	Spectrum	~1	~1	0.865811	0.490209
+固话或网络电话	Biddeford Internet Cor	~1	x1.5-3	0.865811	0.554929
+固话或网络电话	BIG Bend TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	BIG Bend Telecom	~1	~1	0.865811	0.554929
+固话或网络电话	Bijou TEL Coop Assn	~1	~1	0.865811	0.554929
+固话或网络电话	Bixby TEL CO	~1	~1	0.865811	0.528504
+固话或网络电话	Black Earth TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Blackfoot Communicatio	~1	~1	0.865811	0.554929
+固话或网络电话	Blackfoot TEL Coop	~1	~1	0.865811	0.576123
+固话或网络电话	Blair TEL CO	~1	~1	0.865811	0.576123
+固话或网络电话	Blanca TEL CO	~1	~1	0.865811	0.554929
+固话	Blanchard Telephone CO	~1	~1	0.865811	0.554929
+固话或网络电话	Bledsoe TEL Coop	~1	~1	0.865811	0.554929
+固话或网络电话	Block Line Systems	~1	~1	0.865811	0.528504
+固话或网络电话	Bloomer TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Bloomingdale Home TEL 	~1	~1	0.865811	0.554929
+固话	Bloomingdale Home Tele	~1	~1	0.865811	0.554929
+固话或网络电话	Bloomingdale TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Blossom TEL CO	~1	~1	0.865811	0.554929
+固话	Blountsville Telephone	~1	~1	0.865811	0.554929
+固话或网络电话	Blue Earth Valley TEL 	~1	~1	0.865811	0.554929
+固话或网络电话	Blue Ridge TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Blue Valley Technologi	~1	~1	0.865811	0.554929
+固话或网络电话	Blue Valley Tele-commu	~1	~1	0.865811	0.554929
+固话或网络电话	Bluebird Communication	~1	~1	0.865811	0.576123
+固话或网络电话	Blueriver Communicatio	~1	~1	0.865811	0.554929
+固话或网络电话	Bluffton TEL CO	~1	~1	0.865811	0.576123
+固话或网络电话	Bluip	~1	~1	0.865811	0.554929
+固话或网络电话	Bonduel TEL CO	~1	~1	0.865811	0.554929
+手机	Boost	~1	x3+	0.842593	0.52277
+固话或网络电话	Border TO Border Commu	~1	~1	0.865811	0.554929
+固话或网络电话	Borderland Communicati	~1	~1	0.865811	0.554929
+固话或网络电话	Borinquen Beepers	~1	~1	0.865811	0.554929
+固话	BPS Telephone Company	~1	~1	0.865811	0.554929
+固话或网络电话	Brandenburg TEL CO	~1	~1	0.865811	0.576123
+固话或网络电话	Brandenburg Telecom	~1	~1	0.865811	0.554929
+固话或网络电话	Brantley TEL CO	~1	~1	0.865811	0.549935
+固话或网络电话	Brazoria TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Brazos TEL Coop	~1	~1	0.865811	0.576123
+固话或网络电话	Breda TEL	~1	~1	0.865811	0.554929
+固话或网络电话	Bretton Woods TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Bridge Water TEL CO	~1	~1	0.865811	0.554929
+固话	Brightspeed	~1	~1	0.865811	0.569503
+固话	Brightspeed	~1	/1.5-3	0.865811	0.576123
+固话	Brightspeed	~1	~1	0.865811	0.554929
+固话	Brightspeed	~1	~1	0.865811	0.576123
+固话	Brightspeed	~1	~1	0.865811	0.554929
+固话	Brightspeed	~1	~1	0.865811	0.576123
+固话	Brightspeed	~1	~1	0.865811	0.554929
+固话	Brightspeed	~1	~1	0.865811	0.576123
+固话	Brightspeed	~1	~1	0.865811	0.554929
+固话	Brightspeed	~1	~1	0.865811	0.554929
+固话	Brightspeed	~1	~1	0.865811	0.549935
+固话	Brightspeed	~1	~1	0.865811	0.576566
+固话	Brightspeed	~1	~1	0.865811	0.576123
+固话	Brightspeed	~1	~1	0.865811	0.526025
+固话	Brightspeed	~1	~1	0.865811	0.554929
+固话	Brightspeed	~1	~1	0.865811	0.554929
+固话	Brightspeed	~1	~1	0.865811	0.549935
+固话	Brightspeed	~1	~1	0.865811	0.545774
+固话	Brightspeed	~1	x1.5-3	0.865811	0.603943
+固话	Brightspeed	~1	~1	0.865811	0.554929
+固话	Brightspeed	~1	~1	0.865811	0.554929
+固话	Brightspeed	~1	~1	0.865811	0.554929
+固话	Brightspeed	~1	~1	0.865811	0.591135
+固话	Brightspeed	~1	~1	0.865811	0.545774
+固话	Brightspeed	~1	~1	0.865811	0.610664
+固话	Brightspeed	~1	~1	0.865811	0.528504
+固话	Brightspeed	~1	~1	0.865811	0.554929
+固话	Brightspeed	~1	~1	0.865811	0.554929
+固话	Brightspeed	~1	~1	0.865811	0.554929
+固话	Brightspeed	~1	~1	0.865811	0.554929
+固话	Brightspeed	~1	~1	0.865811	0.554929
+固话	Brightspeed	~1	~1	0.865811	0.485133
+固话	Brightspeed	~1	~1	0.865811	0.539235
+固话	Brightspeed	~1	~1	0.865811	0.554929
+固话	Brightspeed	~1	~1	0.865811	0.482547
+固话	Brightspeed	~1	x1.5-3	0.865811	0.591135
+固话	Brightspeed	~1	x1.5-3	0.865811	0.554929
+固话	Brightspeed	~1	~1	0.865811	0.554929
+固话	Brightspeed	~1	~1	0.865811	0.554929
+固话	Brightspeed	~1	~1	0.865811	0.59539
+固话	Brightspeed	~1	~1	0.865811	0.554929
+固话	Brightspeed	~1	~1	0.865811	0.554929
+固话	Brightspeed	~1	~1	0.865811	0.554929
+固话	Brightspeed	~1	~1	0.865811	0.554929
+固话	Brightspeed	~1	~1	0.865811	0.658572
+固话	Brightspeed	~1	~1	0.865811	0.554929
+固话	Brightspeed	~1	~1	0.865811	0.596244
+固话	Brightspeed	~1	~1	0.865811	0.554929
+固话	Brightspeed	~1	~1	0.865811	0.526025
+固话	Brightspeed	~1	~1	0.865811	0.528504
+固话	Brindlee Mountain Tele	~1	~1	0.865811	0.554929
+手机	Bristol BAY Cellular P	~1	~1	0.842593	0.260389
+固话或网络电话	Bristol BAY TEL Coop	~1	~1	0.865811	0.576123
+固话或网络电话	Bristol Tennessee Esse	~1	~1	0.865811	0.554929
+固话或网络电话	Broadriver Communicati	~1	~1	0.865811	0.554929
+固话或网络电话	Brooklyn Mutual TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Bruce TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	BTC Broadband	~1	~1	0.865811	0.554929
+固话或网络电话	BTC	~1	x1.5-3	0.865811	0.59539
+固话	Buckland Telephone Com	~1	~1	0.865811	0.554929
+固话或网络电话	Buggs ISL TEL Co-op DB	~1	~1	0.865811	0.554929
+固话或网络电话	Bulloch County Rural T	~1	~1	0.865811	0.554929
+固话或网络电话	Burke's Garden TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Burlington Brighton & 	~1	~1	0.865811	0.554929
+固话或网络电话	Bush-tel	~1	~1	0.865811	0.554929
+固话或网络电话	Business Automation Te	~1	~1	0.865811	0.554929
+固话或网络电话	Butler TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Butler-bremer Mutual T	~1	~1	0.865811	0.554929
+固话或网络电话	Beanfield Technologies	~1	~1	0.865811	0.554929
+固话	Bell	~1	~1	0.872201	0.554929
+固话	Bell	/1.5-3	~1	0.853755	0.554929
+手机	Bell	~1	~1	0.826968	0.260389
+手机	Bell	~1	~1	0.85291	0.260389
+固话	Bell	x1.5-3	~1	0.905544	0.554929
+固话	Eastlink	x1.5-3	~1	0.911191	0.554929
+固话或网络电话	Brooke Telecom Co-oper	~1	~1	0.872201	0.554929
+固话	Bruce Municipal Teleph	~1	~1	0.872201	0.554929
+固话或网络电话	C-m-l TEL Coop Assn OF	~1	~1	0.865811	0.554929
+固话	C-m-l Telephone Cooper	~1	~1	0.865811	0.554929
+固话	C-R Telephone CO	~1	~1	0.865811	0.554929
+固话或网络电话	Cable ONE Voip	~1	~1	0.865811	0.554929
+固话	Cablevision Lightpath	~1	~1	0.865811	0.563943
+固话	Cablevision Lightpath	~1	~1	0.865811	0.554929
+固话或网络电话	Cal-ore Communications	~1	~1	0.865811	0.554929
+固话	Cal-ore Telephone CO	~1	~1	0.865811	0.554929
+固话或网络电话	Calaveras TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Calhoun City TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Callaway TEL Exch	~1	~1	0.865811	0.554929
+固话或网络电话	Callfire	~1	~1	0.865811	0.554929
+固话或网络电话	Callworks Corporation	~1	~1	0.865811	0.554929
+固话或网络电话	Cambridge TEL CO	~1	~1	0.865811	0.554929
+固话	Cambridge Telephone Co	~1	~1	0.865811	0.554929
+固话	Cambridge Telephone Co	~1	~1	0.865811	0.554929
+固话或网络电话	Camden TEL & TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Camden TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Cameron TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Campti-pleasant Hill T	~1	~1	0.865811	0.554929
+固话或网络电话	Canadian Valley TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Canby TEL Assn	~1	~1	0.865811	0.554929
+固话或网络电话	Cannon Valley Telecom	~1	~1	0.865811	0.554929
+固话	CAP Rock Telephone Coo	~1	x3+	0.865811	0.528504
+固话或网络电话	Carbon/emery Telcom	~1	~1	0.865811	0.554929
+固话或网络电话	Carnegie TEL CO	~1	~1	0.865811	0.554929
+手机	Carolina West Wireless	~1	~1	0.842593	0.260389
+固话或网络电话	Carr TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	CAS Communications	~1	~1	0.865811	0.554929
+固话或网络电话	Cascade Access	~1	~1	0.865811	0.554929
+固话或网络电话	Cascade Communications	~1	~1	0.865811	0.554929
+固话或网络电话	Cascade Utilities	~1	~1	0.865811	0.554929
+固话或网络电话	Casey Mutual TEL CO	~1	~1	0.865811	0.554929
+固话	Cass Telephone Company	~1	~1	0.865811	0.554929
+固话或网络电话	Cassadaga TEL	~1	~1	0.865811	0.554929
+固话或网络电话	Castleberry TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Catskills Communicatio	~1	~1	0.865811	0.554929
+固话	Cavalier Telephone	~1	~1	0.865811	0.554929
+固话	Cavalier Telephone Mid	~1	~1	0.865811	0.554929
+固话或网络电话	Cebridge Telecom NM LL	~1	~1	0.865811	0.554929
+固话或网络电话	Cebridge Telecom TX L 	~1	x3+	0.865811	0.539235
+固话或网络电话	Cebridge Telecom VA LL	~1	~1	0.865811	0.554929
+固话或网络电话	Cedar Communications	~1	~1	0.865811	0.554929
+手机	Verizon	~1	~1	0.842593	0.286274
+固话或网络电话	Cellpage OF Minden	~1	~1	0.865811	0.554929
+手机	Cellular Services	~1	~1	0.842593	0.260389
+手机	Cellular South	~1	/1.5-3	0.842593	0.260389
+固话或网络电话	Center Junction TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Central Arkansas TEL C	~1	~1	0.865811	0.554929
+手机	Central Cellular L L C	~1	~1	0.842593	0.24799
+固话	Central Oklahoma Telep	~1	~1	0.865811	0.554929
+固话或网络电话	Central Scott TEL	~1	~1	0.865811	0.554929
+固话或网络电话	Central State TEL CO	~1	~1	0.865811	0.554929
+固话	CenturyLink	~1	~1	0.865811	0.502738
+固话	CenturyLink	~1	~1	0.865811	0.554929
+固话或网络电话	Central Texas TEL Coop	~1	~1	0.865811	0.554929
+固话或网络电话	Central Utah TEL	~1	~1	0.865811	0.554929
+固话或网络电话	Central Vermont Commun	~1	~1	0.865811	0.554929
+固话或网络电话	Central Wisconsin Comm	~1	~1	0.865811	0.554929
+固话或网络电话	Century Enterprises	~1	~1	0.865811	0.554929
+固话	CenturyLink	~1	x1.5-3	0.865811	0.662237
+固话	CenturyLink	~1	~1	0.865811	0.516178
+固话	CenturyLink	~1	~1	0.865811	0.603597
+固话	CenturyLink	~1	~1	0.865811	0.443943
+固话	CenturyLink	~1	~1	0.865811	0.554929
+固话	CenturyLink	~1	~1	0.865811	0.554929
+固话	CenturyLink	~1	~1	0.865811	0.554929
+固话	CenturyLink	~1	~1	0.865811	0.554929
+固话	CenturyLink	~1	~1	0.865811	0.554929
+固话	CenturyLink	~1	~1	0.865811	0.528504
+固话	CenturyLink	~1	~1	0.865811	0.554929
+固话	CenturyLink	~1	~1	0.865811	0.554929
+固话	CenturyLink	~1	~1	0.865811	0.528504
+固话	CenturyLink	~1	/1.5-3	0.865811	0.554929
+固话	CenturyLink	~1	~1	0.865811	0.576123
+固话	CenturyLink	~1	~1	0.865811	0.554929
+固话	CenturyLink	~1	x1.5-3	0.865811	0.554929
+固话	CenturyLink	~1	~1	0.865811	0.554929
+固话	CenturyLink	~1	~1	0.865811	0.554929
+固话或网络电话	Champlain TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Chariton Valley Commun	~1	~1	0.865811	0.554929
+固话或网络电话	Chariton Valley TEL CO	~1	~1	0.865811	0.554929
+固话	Spectrum	~1	~1	0.865811	0.56831
+固话或网络电话	Chatham TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Chautauqua & Erie TEL	~1	~1	0.865811	0.554929
+固话或网络电话	Chazy & Westport TEL	~1	~1	0.865811	0.554929
+固话或网络电话	Chequamegon Communicat	~1	~1	0.865811	0.576123
+固话或网络电话	Cherokee TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Chesnee TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Chester TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Cheyenne River Sioux T	~1	~1	0.865811	0.554929
+固话或网络电话	Chibardun TEL Coop	~1	~1	0.865811	0.554929
+固话或网络电话	Chickamauga TEL	~1	~1	0.865811	0.554929
+固话或网络电话	Chickasaw TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Chickasaw Telecommunic	~1	~1	0.865811	0.59539
+固话或网络电话	Chillicothe TEL CO	~1	~1	0.865811	0.576123
+固话或网络电话	Choctaw TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Choice Phone LLC DBA I	~1	~1	0.865811	0.554929
+手机	Choice Wireless	~1	~1	0.842593	0.260389
+固话或网络电话	Christensen Communicat	~1	~1	0.865811	0.554929
+固话或网络电话	Chugwater TEL CO	~1	~1	0.865811	0.554929
+固话	Churchill County Telep	~1	~1	0.865811	0.554929
+固话或网络电话	Cimarron TEL CO	~1	~1	0.865811	0.528504
+固话	Cinbell EXT Terr LLC D	~1	~1	0.865811	0.576123
+固话	Cincinnati Bell	~1	/1.5-3	0.865811	0.503286
+固话	Cincinnati Bell Extend	~1	~1	0.865811	0.576123
+固话	Circle Telephone & Ele	~1	~1	0.865811	0.554929
+固话	Frontier	~1	~1	0.865811	0.554929
+固话	Frontier	~1	~1	0.865811	0.554929
+固话	Frontier	~1	~1	0.865811	0.554929
+固话	Frontier	~1	~1	0.865811	0.554929
+固话	Frontier	~1	~1	0.865811	0.554929
+固话	Frontier	~1	~1	0.865811	0.554929
+固话	Frontier	~1	~1	0.865811	0.563943
+固话	Frontier	~1	~1	0.865811	0.554929
+固话	Frontier	~1	~1	0.865811	0.554929
+固话	Frontier	~1	~1	0.865811	0.554929
+固话	Frontier	~1	~1	0.865811	0.569503
+固话	Frontier	~1	~1	0.865811	0.503521
+固话	Frontier	~1	~1	0.865811	0.523943
+固话	Frontier	~1	~1	0.865811	0.59539
+固话	Frontier	~1	~1	0.865811	0.554929
+固话	Frontier	~1	~1	0.865811	0.576123
+固话	Frontier	~1	~1	0.865811	0.504481
+固话	Frontier	~1	x1.5-3	0.865811	0.504481
+固话	Frontier	~1	~1	0.865811	0.528504
+固话	Frontier	~1	~1	0.865811	0.528504
+固话	Frontier	~1	~1	0.865811	0.624089
+固话	Frontier	~1	~1	0.865811	0.554929
+固话	Frontier	~1	~1	0.865811	0.554929
+固话	Frontier	~1	~1	0.865811	0.554929
+固话	Frontier	~1	~1	0.865811	0.554929
+固话或网络电话	City OF Albany D/b/a A	~1	~1	0.865811	0.554929
+固话或网络电话	City OF Barnesville TE	~1	~1	0.865811	0.554929
+固话或网络电话	City OF Brookings Muni	~1	~1	0.865811	0.554929
+固话或网络电话	City OF Faith Municipa	~1	~1	0.865811	0.554929
+固话或网络电话	City OF Thomasville	~1	~1	0.865811	0.554929
+固话或网络电话	City OF Windom	~1	~1	0.865811	0.554929
+固话或网络电话	Citynet Kentucky	~1	~1	0.865811	0.554929
+固话或网络电话	Citynet Ohio	~1	~1	0.865811	0.554929
+固话或网络电话	Citynet Pennsylvania	~1	~1	0.865811	0.554929
+固话或网络电话	Citynet West Virginia	~1	~1	0.865811	0.576123
+固话或网络电话	Clara City TEL Exch CO	~1	~1	0.865811	0.554929
+固话或网络电话	Clarence TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Clarity Telecom LLC DB	~1	/1.5-3	0.865811	0.554929
+固话或网络电话	Clarksville Mutual TEL	~1	~1	0.865811	0.554929
+固话或网络电话	Clay Country Rural TEL	~1	~1	0.865811	0.528504
+固话或网络电话	Clear Creek Mutual TEL	~1	~1	0.865811	0.554929
+固话或网络电话	Clear Lake Independent	~1	~1	0.865811	0.554929
+固话或网络电话	Clear Lake TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Clear Rate Communicati	~1	x1.5-3	0.865811	0.576123
+固话或网络电话	Clements TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Cleveland County TEL C	~1	~1	0.865811	0.554929
+固话或网络电话	Climax TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Cobbosseecontee TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Cochrane Coop TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Coleman County TEL Coo	~1	~1	0.865811	0.554929
+固话或网络电话	Colo TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Colorado Valley TEL Co	~1	~1	0.865811	0.554929
+固话或网络电话	Colton TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Columbine Telco DBA Si	~1	~1	0.865811	0.554929
+固话或网络电话	Columbus TEL CO	~1	~1	0.865811	0.554929
+固话	Comcast	~1	~1	0.865811	0.597442
+固话	Comcast	~1	~1	0.865811	0.487836
+固话	Comcast	~1	~1	0.865811	0.554929
+固话或网络电话	Comcell	~1	~1	0.865811	0.554929
+固话或网络电话	Commchoice OF Iowa	~1	~1	0.865811	0.554929
+网络电话	Commio	~1	x3+	0.825719	0.715534
+手机	Commnet Wireless	~1	~1	0.842593	0.260389
+固话	Commonwealth Telephone	~1	~1	0.865811	0.569503
+固话或网络电话	Communications 1 Netwo	~1	x1.5-3	0.865811	0.612982
+固话或网络电话	Communications 1 Netwo	~1	~1	0.865811	0.554929
+固话或网络电话	Communications Corp OF	~1	~1	0.865811	0.554929
+固话或网络电话	Communications Corp OF	~1	~1	0.865811	0.554929
+固话或网络电话	Communications Corp OF	~1	~1	0.865811	0.554929
+固话或网络电话	Communications Plus	~1	~1	0.865811	0.554929
+固话或网络电话	Communications Unlimit	~1	~1	0.865811	0.554929
+固话或网络电话	Communications Venture	~1	~1	0.865811	0.554929
+固话或网络电话	Community Cable TV Agc	~1	~1	0.865811	0.554929
+固话或网络电话	Community Fiber Soluti	~1	~1	0.865811	0.554929
+固话或网络电话	Community TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Comporium	~1	~1	0.865811	0.554929
+固话或网络电话	Computer Techniques	~1	~1	0.865811	0.554929
+固话或网络电话	Computer Telephony Inn	~1	~1	0.865811	0.554929
+固话或网络电话	Computers 5* INC DBA L	~1	x1.5-3	0.865811	0.576123
+固话或网络电话	Comsouth Telecommunica	~1	~1	0.865811	0.554929
+固话或网络电话	Comsouth Telenet	~1	~1	0.865811	0.554929
+固话或网络电话	Concord TEL Exch	~1	~1	0.865811	0.549935
+固话或网络电话	Conneaut TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Connectto Communicatio	~1	~1	0.865811	0.554929
+固话	Consolidated Comm OF N	~1	~1	0.865811	0.583688
+固话	Consolidated Communica	~1	~1	0.865811	0.554929
+固话	Consolidated Communica	~1	~1	0.865811	0.612982
+固话	Consolidated Communica	~1	~1	0.865811	0.554929
+固话	Consolidated Communica	~1	~1	0.865811	0.554929
+固话	Consolidated Communica	~1	~1	0.865811	0.526025
+固话	Consolidated Communica	~1	~1	0.865811	0.554929
+固话	Consolidated Communica	~1	~1	0.865811	0.59539
+固话	Consolidated Communica	~1	~1	0.865811	0.554929
+固话	Consolidated Communica	~1	~1	0.865811	0.554929
+固话	Consolidated Communica	~1	~1	0.865811	0.554929
+固话	Consolidated Communica	~1	~1	0.865811	0.554929
+固话	Consolidated Communica	~1	~1	0.865811	0.528504
+固话	Consolidated Communica	~1	~1	0.865811	0.554929
+固话	Consolidated Communica	~1	~1	0.865811	0.526025
+固话	Consolidated Communica	~1	/3+	0.865811	0.528504
+固话	Consolidated Communica	~1	~1	0.865811	0.554929
+固话	Consolidated TEL CO	~1	~1	0.865811	0.576123
+固话	Consolidated Telco	~1	~1	0.865811	0.554929
+固话	Consolidated Telcom	~1	~1	0.865811	0.554929
+固话	Consolidated Telecom	~1	~1	0.865811	0.554929
+固话	Consolidated Telephone	~1	~1	0.865811	0.554929
+固话或网络电话	Contact Communications	~1	~1	0.865811	0.554929
+固话或网络电话	Continental OF Ohio	~1	~1	0.865811	0.554929
+固话或网络电话	Coon Rapids Municipal 	~1	~1	0.865811	0.554929
+固话或网络电话	Coon Valley Coop TEL A	~1	~1	0.865811	0.554929
+固话或网络电话	Coon Valley Farmers TE	~1	~1	0.865811	0.554929
+固话或网络电话	Cooperative Communicat	~1	~1	0.865811	0.504481
+固话或网络电话	Cooperative TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Cooperative TEL Exch	~1	~1	0.865811	0.554929
+手机	Copper Valley Cellular	~1	~1	0.842593	0.260389
+固话或网络电话	Copper Valley TEL Coop	~1	~1	0.865811	0.554929
+固话或网络电话	Cordova TEL Coop	~1	~1	0.865811	0.554929
+手机	Cordova Wireless Commu	~1	~1	0.842593	0.260389
+网络电话	Core Communications	~1	/1.5-3	0.825719	0.613869
+网络电话	Coretel Alabama	~1	x3+	0.825719	0.755475
+网络电话	Coretel Delaware	~1	x3+	0.825719	0.797796
+网络电话	Coretel Florida	~1	x3+	0.825719	0.831068
+网络电话	Coretel Georgia	~1	x3+	0.825719	0.788981
+网络电话	Coretel Kansas	~1	x1.5-3	0.825719	0.62427
+网络电话	Coretel Kentucky	~1	x3+	0.825719	0.892674
+网络电话	Coretel Maryland	~1	~1	0.825719	0.62427
+网络电话	Coretel NEW Jersey	~1	x3+	0.825719	0.859578
+网络电话	Coretel NEW York	~1	x3+	0.825719	0.850821
+网络电话	Coretel Virginia	~1	x3+	0.825719	0.838236
+网络电话	Coretel Washington	~1	~1	0.825719	0.642162
+网络电话	Coretel West Virginia	~1	x3+	0.825719	0.85264
+固话或网络电话	Corn Belt Communicatio	~1	~1	0.865811	0.554929
+固话或网络电话	Corn Belt TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Council Grove TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Cozad TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Cp-tel Network Service	~1	~1	0.865811	0.576123
+固话或网络电话	Craigville TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Craigville Telco DBA A	~1	~1	0.865811	0.554929
+固话或网络电话	Craw-kan TEL Coop	~1	~1	0.865811	0.554929
+固话或网络电话	CRC Communications OF 	~1	x1.5-3	0.865811	0.612982
+固话或网络电话	Crockett TEL CO	~1	~1	0.865811	0.528504
+固话或网络电话	Cross Cable Television	~1	~1	0.865811	0.528504
+固话或网络电话	Cross TEL CO	~1	~1	0.865811	0.528504
+手机	Cross Wireless	~1	~1	0.842593	0.260389
+手机	Cross-valliant Cellula	~1	~1	0.842593	0.260389
+固话或网络电话	Crossville TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Crown Point Ntwk Tech 	~1	~1	0.865811	0.554929
+固话或网络电话	Crown Point TEL	~1	~1	0.865811	0.554929
+固话或网络电话	CS Technologies	~1	~1	0.865811	0.554929
+固话	CSC Voice	~1	~1	0.865811	0.547247
+手机	CSC Wireless	~1	~1	0.842593	0.24799
+固话或网络电话	CT Communications Netw	~1	~1	0.865811	0.554929
+固话或网络电话	CTC Telcom	~1	~1	0.865811	0.554929
+固话或网络电话	CTC Telecom	~1	~1	0.865811	0.554929
+固话或网络电话	Ctsi	~1	~1	0.865811	0.545774
+固话或网络电话	Cuba City TEL Exch CO	~1	~1	0.865811	0.554929
+手机	Cumberland Cellular	~1	~1	0.842593	0.260389
+固话或网络电话	Cumberland TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Cumby TEL Coop	~1	~1	0.865811	0.554929
+固话	Cumby Telephone Cooper	~1	~1	0.865811	0.554929
+固话或网络电话	Cunningham Communicati	~1	~1	0.865811	0.554929
+固话或网络电话	Cunningham TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Curatel	~1	~1	0.865811	0.554929
+固话或网络电话	Curtis TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Custer TEL Coop	~1	~1	0.865811	0.554929
+固话	Custer Telephone Broad	~1	~1	0.865811	0.554929
+固话	Custer Telephone Coope	~1	~1	0.865811	0.554929
+固话或网络电话	Cynergycomm NET	~1	~1	0.865811	0.576123
+固话	City West Cable and Te	~1	~1	0.872201	0.554929
+固话	CityWest Cable Corp - 	~1	~1	0.824582	0.554929
+固话或网络电话	CochraneTel	~1	~1	0.865811	0.554929
+固话	Cogeco	~1	~1	0.865811	0.554929
+网络电话	Comwave	~1	~1	0.845581	0.62427
+固话	CoopTel de telecommuni	~1	~1	0.865811	0.554929
+固话	Cooptel	~1	~1	0.839836	0.554929
+手机	T-Mobile	~1	~1	0.842593	0.295609
+固话	CenturyLink	~1	~1	0.865811	0.554929
+固话	CenturyLink	~1	~1	0.865811	0.554929
+固话或网络电话	Daktel Communications	~1	~1	0.865811	0.554929
+固话或网络电话	Dalton TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Danville Mutual TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Darien TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Data@ccess Communicati	~1	~1	0.865811	0.554929
+固话或网络电话	Datavision Communicati	~1	~1	0.865811	0.554929
+固话或网络电话	Daviess Martin CTY Rur	~1	~1	0.865811	0.554929
+固话或网络电话	Daystarr LLC DBA Dayst	~1	~1	0.865811	0.554929
+固话或网络电话	Decatur TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Decatur TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Deerfield Farmers TEL 	~1	~1	0.865811	0.554929
+固话	Deerfield Farmers' Tel	~1	~1	0.865811	0.554929
+固话或网络电话	Dekalb TEL Coop	~1	~1	0.865811	0.554929
+固话或网络电话	Delcambre TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Delhi TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Dell TEL Corp	~1	~1	0.865811	0.554929
+固话或网络电话	Delta County Tele-comm	~1	x1.5-3	0.865811	0.569503
+固话或网络电话	Deltacom	~1	~1	0.865811	0.554929
+固话或网络电话	Deposit TEL CO	~1	~1	0.865811	0.554929
+手机	Detel Wireless	~1	~1	0.842593	0.260389
+固话或网络电话	DFT Local Service Corp	~1	~1	0.865811	0.554929
+固话或网络电话	Dial-a-beeper	~1	~1	0.865811	0.554929
+固话或网络电话	Dialog Telecommunicati	~1	~1	0.865811	0.554929
+固话或网络电话	Dialwave	~1	~1	0.865811	0.554929
+固话或网络电话	Dickey Rural TEL Coop	~1	~1	0.865811	0.554929
+固话或网络电话	Dickeyville TEL	~1	~1	0.865811	0.554929
+固话或网络电话	Digital Connections	~1	~1	0.865811	0.554929
+固话或网络电话	Digital Network Access	~1	~1	0.865811	0.554929
+固话或网络电话	Digitalipvoice	~1	~1	0.865811	0.554929
+固话或网络电话	Diller TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Direct Communications 	~1	~1	0.865811	0.554929
+固话或网络电话	Direct Communications 	~1	~1	0.865811	0.554929
+固话或网络电话	Dixon Acquisition	~1	~1	0.865811	0.554929
+固话或网络电话	DMR Communications	~1	~1	0.865811	0.554929
+固话或网络电话	Dobson TEL CO	~1	~1	0.865811	0.576123
+固话或网络电话	Docomo Pacific	~1	~1	0.865811	0.554929
+固话或网络电话	Dovetel Communications	~1	~1	0.865811	0.554929
+固话或网络电话	Doylestown Comms INC D	~1	~1	0.865811	0.554929
+固话或网络电话	Doylestown TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	DSL Internet Corporati	~1	~1	0.865811	0.576123
+固话或网络电话	DTC Cable	~1	~1	0.865811	0.554929
+固话或网络电话	Dubois TEL Exch	~1	~1	0.865811	0.554929
+固话或网络电话	Ducor TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Dumont TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Dunbarton TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Dunkerton TEL Coop	~1	~1	0.865811	0.554929
+固话或网络电话	Dunkirk & Fredonia TEL	~1	~1	0.865811	0.554929
+固话或网络电话	Dunnell TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	DUO County TEL Coop	~1	~1	0.865811	0.554929
+网络电话	Distributel	~1	~1	0.834868	0.62427
+固话	Dryden Municipal Telep	~1	~1	0.865811	0.554929
+固话或网络电话	E Fiber Moab	~1	~1	0.865811	0.554929
+固话或网络电话	E Fiber SAN Juan	~1	~1	0.865811	0.554929
+固话或网络电话	E N M R TEL Coop	~1	~1	0.865811	0.554929
+固话或网络电话	E Ritter Comms DBA Rit	~1	~1	0.865811	0.554929
+固话或网络电话	E Ritter Communication	~1	x1.5-3	0.865811	0.576123
+固话或网络电话	E Ritter TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Eagle TEL System	~1	~1	0.865811	0.554929
+固话	Eagle Telephone System	~1	~1	0.865811	0.554929
+固话或网络电话	Eagle Valley TEL CO	~1	~1	0.865811	0.554929
+固话	East Ascension Telepho	~1	~1	0.865811	0.554929
+固话或网络电话	East Buchanan TEL Coop	~1	~1	0.865811	0.554929
+手机	East Kentucky Netwrk L	~1	~1	0.842593	0.295609
+固话或网络电话	East Otter Tail TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Eastcoast Telecom	~1	~1	0.865811	0.554929
+固话或网络电话	Eastern Nebraska TEL C	~1	~1	0.865811	0.554929
+固话或网络电话	Eastern Oregon Telecom	~1	~1	0.865811	0.554929
+固话或网络电话	Eastern Slope Rural TE	~1	~1	0.865811	0.554929
+固话或网络电话	Eastex Celco	~1	~1	0.865811	0.554929
+固话或网络电话	Eastex TEL Coop	~1	~1	0.865811	0.528504
+固话或网络电话	Eckles TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Edgetel	~1	~1	0.865811	0.554929
+固话或网络电话	Edwards TEL CO	~1	~1	0.865811	0.528504
+固话或网络电话	Egyptian TEL Coop Assn	~1	~1	0.865811	0.554929
+固话或网络电话	Electra TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Electric Lightwave LLC	~1	x1.5-3	0.865811	0.54903
+固话或网络电话	Electric Power Board O	~1	x1.5-3	0.865811	0.523943
+固话或网络电话	Electronic Engineering	~1	~1	0.865811	0.554929
+手机	T-Mobile	~1	~1	0.842593	0.392607
+固话或网络电话	Elizabeth TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Elkhart TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Ellerbe TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Ellijay TEL CO	~1	~1	0.865811	0.576123
+固话或网络电话	Ellington TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Ellsworth Coop TEL Ass	~1	~1	0.865811	0.554929
+固话或网络电话	Elsie Communications	~1	~1	0.865811	0.554929
+固话或网络电话	Eltopia Communications	~1	x1.5-3	0.865811	0.545774
+固话	CenturyLink	~1	~1	0.865811	0.482547
+固话	Emery Telephone DBA Em	~1	~1	0.865811	0.554929
+固话或网络电话	Emily Coop TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Empire Long Distance C	~1	~1	0.865811	0.528504
+固话或网络电话	Empire TEL	~1	~1	0.865811	0.554929
+固话或网络电话	Empower Telecom	~1	~1	0.865811	0.554929
+网络电话	EON Telecom	~1	x3+	0.825719	0.886431
+固话或网络电话	ETC Communications	~1	~1	0.865811	0.576123
+固话或网络电话	ETC Communications	~1	~1	0.865811	0.554929
+固话或网络电话	Etex Communcations LLC	~1	~1	0.865811	0.554929
+固话或网络电话	Etex TEL Coop	~1	~1	0.865811	0.554929
+固话	ETS Telephone Company	~1	~1	0.865811	0.528504
+固话或网络电话	Everfast Fiber Network	~1	~1	0.865811	0.576123
+手机	Evolve Cellular	~1	~1	0.842593	0.260389
+固话或网络电话	Ewart Technologies INC	~1	~1	0.865811	0.554929
+网络电话	Exiant Communications	~1	x1.5-3	0.825719	0.804837
+网络电话	ExaTEL	~1	~1	0.796108	0.62427
+固话	Execulink Telecom	x1.5-3	~1	0.907456	0.554929
+固话或网络电话	F&B Communications	~1	~1	0.865811	0.554929
+固话或网络电话	Fairfield Communicatio	~1	~1	0.865811	0.554929
+固话或网络电话	Farber TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Farm & Merch Mutual Te	~1	~1	0.865811	0.554929
+固话或网络电话	Farmers & Merchants DB	~1	~1	0.865811	0.554929
+固话或网络电话	Farmers Coop TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Farmers Independent TE	~1	~1	0.865811	0.554929
+固话或网络电话	Farmers Mutual Coop TE	~1	~1	0.865811	0.554929
+固话	Farmers Mutual Coopera	~1	~1	0.865811	0.554929
+固话	Farmers Mutual OF Chap	~1	~1	0.865811	0.554929
+固话或网络电话	Farmers Mutual TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Farmers Mutual TEL CO 	~1	~1	0.865811	0.554929
+固话或网络电话	Farmers Mutual Telecom	~1	~1	0.865811	0.554929
+固话	Farmers Mutual Telepho	~1	~1	0.865811	0.554929
+固话	Farmers Mutual Telepho	~1	~1	0.865811	0.554929
+固话或网络电话	Farmers TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Farmers TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Farmers TEL Coop	~1	~1	0.865811	0.528504
+固话或网络电话	Farmers Telecommunicat	~1	~1	0.865811	0.554929
+固话或网络电话	Farmers Telecommunicat	~1	~1	0.865811	0.554929
+固话或网络电话	Farmers Telecommunicat	~1	~1	0.865811	0.554929
+固话或网络电话	Fasttrack Communicatio	~1	~1	0.865811	0.554929
+固话或网络电话	FBN Indiana	~1	x1.5-3	0.865811	0.528504
+固话或网络电话	Federated TEL Coop	~1	~1	0.865811	0.554929
+固话	Federated Telephone Co	~1	~1	0.865811	0.554929
+固话或网络电话	Felton TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Fenton Coop TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Fgltel	~1	~1	0.865811	0.554929
+固话或网络电话	Fiber Communications O	~1	~1	0.865811	0.554929
+固话或网络电话	Fibernet	~1	~1	0.865811	0.554929
+固话或网络电话	Fibernet Monticello	~1	~1	0.865811	0.554929
+固话	Fidelity Cablevision	~1	~1	0.865811	0.554929
+固话	Fidelity Telephone	~1	~1	0.865811	0.554929
+固话或网络电话	Fidium Enterprise Serv	~1	x1.5-3	0.865811	0.569503
+固话或网络电话	Filer Mutual TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Finger Lakes Technolog	~1	~1	0.865811	0.554929
+固话或网络电话	First Communications	~1	x3+	0.865811	0.821972
+固话或网络电话	Firstdigital Communica	~1	~1	0.865811	0.576123
+固话或网络电话	Firstdigital Telecom	~1	~1	0.865811	0.59539
+固话或网络电话	Fishers Island TEL	~1	~1	0.865811	0.554929
+固话或网络电话	Five Area TEL Coop	~1	~1	0.865811	0.554929
+网络电话	Five9	~1	x3+	0.825719	0.469255
+固话或网络电话	Flat Rock TEL Co-op	~1	~1	0.865811	0.554929
+固话或网络电话	Fmtc-i35 INC D/b/a Omn	~1	~1	0.865811	0.554929
+固话或网络电话	Foothills Rural TEL Co	~1	~1	0.865811	0.528504
+固话或网络电话	Foremost Telecommunica	~1	x1.5-3	0.865811	0.549935
+固话或网络电话	Foresthill TEL CO	~1	~1	0.865811	0.554929
+固话	Fort Jennings Telephon	~1	~1	0.865811	0.554929
+固话或网络电话	Fort Mill TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Fort Mojave Telecom	~1	~1	0.865811	0.554929
+固话	Fort Randall Telco DBA	~1	~1	0.865811	0.554929
+网络电话	Fractel	~1	x3+	0.825719	0.769836
+固话或网络电话	Franklin TEL CO	~1	~1	0.865811	0.554929
+固话	Franklin Telephone Com	~1	~1	0.865811	0.554929
+固话或网络电话	Freedom Ring Communica	~1	x1.5-3	0.865811	0.549935
+固话或网络电话	Fremont Telcom CO	~1	~1	0.865811	0.554929
+固话	Frontier	~1	/1.5-3	0.865811	0.521972
+固话	Frontier	~1	~1	0.865811	0.554929
+固话	Frontier	~1	~1	0.865811	0.528504
+固话	Frontier	~1	~1	0.865811	0.576123
+固话	Frontier	~1	~1	0.865811	0.554929
+固话	Frontier	~1	~1	0.865811	0.554929
+固话	Frontier	~1	~1	0.865811	0.528504
+固话	Frontier	~1	~1	0.865811	0.554929
+固话	Frontier	~1	~1	0.865811	0.554929
+固话	Frontier	~1	~1	0.865811	0.576123
+固话	Frontier	~1	~1	0.865811	0.554929
+固话	Frontier	~1	~1	0.865811	0.554929
+固话	Frontier	~1	~1	0.865811	0.554929
+固话	Frontier	~1	/1.5-3	0.865811	0.554929
+固话	Frontier	~1	~1	0.865811	0.554929
+固话	Frontier	~1	~1	0.865811	0.554929
+固话	Frontier	~1	/1.5-3	0.865811	0.554929
+固话	Frontier	~1	~1	0.865811	0.554929
+固话	Frontier	~1	~1	0.865811	0.554929
+固话	Frontier	~1	~1	0.865811	0.554929
+固话	Frontier	~1	~1	0.865811	0.554929
+固话	Frontier	~1	~1	0.865811	0.554929
+固话	Frontier	~1	~1	0.865811	0.50176
+固话	Frontier	~1	~1	0.865811	0.528504
+固话	Frontier	~1	~1	0.865811	0.554929
+固话	Frontier	~1	~1	0.865811	0.554929
+固话	Frontier	~1	~1	0.865811	0.554929
+固话	Frontier	~1	~1	0.865811	0.554929
+固话	Frontier	~1	~1	0.865811	0.554929
+固话	Frontier	~1	~1	0.865811	0.554929
+固话	Frontier	~1	~1	0.865811	0.554929
+固话	Frontier	~1	~1	0.865811	0.554929
+固话	Frontier	~1	~1	0.865811	0.464158
+固话	Frontier	~1	/1.5-3	0.865811	0.554929
+固话	Frontier	~1	/1.5-3	0.865811	0.501332
+固话	Frontier	~1	~1	0.865811	0.439781
+固话	Frontier	~1	/3+	0.865811	0.554929
+固话	Frontier	~1	/1.5-3	0.865811	0.603286
+固话或网络电话	FT Jennings TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	FTC Diversified Servic	~1	~1	0.865811	0.554929
+固话或网络电话	Full Service Network	~1	~1	0.865811	0.554929
+固话或网络电话	Fullnet Advanced Commu	~1	~1	0.865811	0.554929
+固话或网络电话	Fulton TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Fusion Cloud Services	~1	~1	0.865811	0.554929
+固话或网络电话	Fusion	~1	~1	0.865811	0.554929
+固话或网络电话	Futiva	~1	~1	0.865811	0.554929
+网络电话	Fibernetics	/1.5-3	~1	0.860892	0.62427
+手机	Fido	~1	~1	0.747821	0.260389
+固话	Ganado Telephone CO IN	~1	~1	0.865811	0.554929
+固话或网络电话	Garden Valley TEL CO	~1	~1	0.865811	0.554929
+固话	Garden Valley Telephon	~1	~1	0.865811	0.554929
+固话或网络电话	Gardonville Coop TEL A	~1	~1	0.865811	0.554929
+固话	Gardonville Cooperativ	~1	~1	0.865811	0.554929
+固话或网络电话	Gateway Telecom LLC DB	~1	~1	0.865811	0.528504
+固话或网络电话	GBT Communications	~1	~1	0.865811	0.554929
+固话或网络电话	GCI Communication Corp	~1	~1	0.865811	0.528504
+固话或网络电话	GCR Telecommunications	~1	~1	0.865811	0.554929
+固话或网络电话	Gearheart Comm CO INC 	~1	~1	0.865811	0.554929
+固话或网络电话	Geetingsville TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	General Communications	~1	~1	0.865811	0.554929
+固话或网络电话	Geneseo Communications	~1	~1	0.865811	0.554929
+固话或网络电话	Geneseo TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Georgetown TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Georgia Business NET T	~1	~1	0.865811	0.554929
+固话	Windstream	~1	~1	0.865811	0.633281
+固话或网络电话	Germantown TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Gervais TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Giant Communications	~1	~1	0.865811	0.554929
+手机	Gigsky Mobile	~1	~1	0.842593	0.260389
+固话或网络电话	Gila Local Exchange Ca	~1	~1	0.865811	0.554929
+固话或网络电话	Gila River Telecomm	~1	~1	0.865811	0.554929
+固话或网络电话	Glandorf TEL CO	~1	~1	0.865811	0.554929
+固话	Glandorf Telephone Com	~1	~1	0.865811	0.554929
+固话或网络电话	Glasford TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Glenwood Network Servi	~1	~1	0.865811	0.554929
+固话或网络电话	Glenwood TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Glenwood TEL Membershi	~1	~1	0.865811	0.554929
+固话或网络电话	Glenwood Telecommunica	~1	~1	0.865811	0.528504
+固话或网络电话	Global Data Systems	~1	~1	0.865811	0.554929
+固话或网络电话	Global Naps South	~1	~1	0.865811	0.554929
+固话或网络电话	Global NET Communicati	~1	~1	0.865811	0.554929
+固话或网络电话	Global Valley Networks	~1	~1	0.865811	0.554929
+固话或网络电话	Globalstar USA	~1	~1	0.865811	0.554929
+固话或网络电话	Gold Star Communicatio	~1	~1	0.865811	0.554929
+固话或网络电话	Golden Belt TEL Assn	~1	~1	0.865811	0.59539
+固话或网络电话	Golden West TEL Coop I	~1	~1	0.865811	0.554929
+固话或网络电话	Goldfield TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Goldstar Communication	~1	~1	0.865811	0.554929
+固话或网络电话	Goodman TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Gorham TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Grafton Technologies	~1	~1	0.865811	0.554929
+固话或网络电话	Grafton TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Granada TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Granby TEL CO	~1	~1	0.865811	0.554929
+固话	Granby Telephone	~1	~1	0.865811	0.554929
+固话或网络电话	Grand Mound Coop TEL A	~1	~1	0.865811	0.554929
+固话	Grand Mound Cooperativ	~1	~1	0.865811	0.554929
+固话或网络电话	Grand River Mutual TEL	~1	~1	0.865811	0.554929
+固话或网络电话	Grand TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Grande Communications 	~1	x1.5-3	0.865811	0.561723
+固话或网络电话	Grandview Mutual TEL C	~1	~1	0.865811	0.554929
+固话或网络电话	Granite State TEL	~1	~1	0.865811	0.554929
+固话或网络电话	Grantland Telecom	~1	~1	0.865811	0.554929
+固话或网络电话	Great Lakes Communicat	~1	~1	0.865811	0.554929
+固话或网络电话	Great Plains Broadband	~1	~1	0.865811	0.554929
+固话或网络电话	Great Plains Communica	~1	~1	0.865811	0.576123
+固话或网络电话	Great Wave Broadband S	~1	~1	0.865811	0.554929
+固话或网络电话	Green Hills TEL	~1	~1	0.865811	0.554929
+固话或网络电话	Green Hills Telecommun	~1	~1	0.865811	0.554929
+固话或网络电话	Greenway Communication	~1	~1	0.865811	0.554929
+固话或网络电话	Greenway Communication	~1	~1	0.865811	0.554929
+固话或网络电话	Grid 4 Communications	~1	x1.5-3	0.865811	0.569503
+固话或网络电话	Gridley TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Griggs County TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Griswold Coop TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	GT Group Telecom Servi	~1	~1	0.872201	0.554929
+固话或网络电话	Guadalupe Valley Commu	~1	~1	0.865811	0.554929
+固话或网络电话	Guadalupe Valley TEL C	~1	~1	0.865811	0.528504
+手机	Guam Wireless Telephon	~1	~1	0.842593	0.260389
+固话或网络电话	Gunnison TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Guthrie Telecommunicat	~1	~1	0.865811	0.554929
+固话或网络电话	Globalstar	~1	~1	0.872201	0.554929
+固话或网络电话	Gosfield North Communi	~1	~1	0.865811	0.554929
+固话	Groupe Maskatel Quebec	~1	~1	0.832555	0.554929
+固话或网络电话	H & B Cable Service	~1	~1	0.865811	0.554929
+固话或网络电话	H & B Communications	~1	~1	0.865811	0.554929
+固话或网络电话	Hadlo Technologies	~1	~1	0.865811	0.554929
+固话或网络电话	Hager Telecom	~1	~1	0.865811	0.554929
+固话或网络电话	Halstad TEL CO	~1	~1	0.865811	0.554929
+固话	Halstad Telephone Comp	~1	~1	0.865811	0.554929
+固话	Hamilton County Teleph	~1	~1	0.865811	0.554929
+固话或网络电话	Hamilton TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Hampden TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Hancock Communications	~1	~1	0.865811	0.576123
+固话	Hancock Rural Telephon	~1	~1	0.865811	0.554929
+固话或网络电话	Hancock TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Hanksville Telcom	~1	~1	0.865811	0.554929
+固话或网络电话	Hanson Communications 	~1	~1	0.865811	0.554929
+固话或网络电话	Hanson Communications 	~1	~1	0.865811	0.554929
+固话或网络电话	Hanson Communications 	~1	~1	0.865811	0.554929
+固话或网络电话	Happy Valley TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Hardy Telecommunicatio	~1	~1	0.865811	0.554929
+固话或网络电话	Hargray	~1	~1	0.865811	0.554929
+固话或网络电话	Hargray OF Alabama	~1	~1	0.865811	0.554929
+固话或网络电话	Hargray TEL CO	~1	~1	0.865811	0.576123
+固话或网络电话	Harmony TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Harrisonville TEL CO	~1	~1	0.865811	0.528504
+固话或网络电话	Hart TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Hartington Telecommuni	~1	~1	0.865811	0.554929
+固话或网络电话	Hartland & ST Albans T	~1	~1	0.865811	0.554929
+固话或网络电话	Hartman TEL Exch	~1	~1	0.865811	0.554929
+固话或网络电话	HAT Island TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Haviland TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Hawaii Dialogix Teleco	~1	~1	0.865811	0.554929
+固话	Hawaiian Telcom	~1	~1	0.865811	0.528504
+固话	Hawaiian Telcom Servic	~1	~1	0.865811	0.576123
+固话或网络电话	Hawarden Municipal Uti	~1	~1	0.865811	0.554929
+固话或网络电话	Hawkeye Interconnect C	~1	~1	0.865811	0.554929
+固话或网络电话	Hawkeye TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Haxtun TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Hayneville Fiber Trans	~1	~1	0.865811	0.554929
+固话或网络电话	Hayneville TEL CO	~1	~1	0.865811	0.554929
+网络电话	HD Carrier	~1	x3+	0.825719	0.841584
+固话或网络电话	Heart OF Iowa Communic	~1	~1	0.865811	0.554929
+固话或网络电话	Heart OF Iowa Ventures	~1	~1	0.865811	0.554929
+固话或网络电话	Heartland Teleco OF IA	~1	~1	0.865811	0.554929
+固话或网络电话	Helix TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Helmsco	~1	~1	0.865811	0.554929
+固话或网络电话	Hemingford Coop TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Henderson Coop TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Henry County TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Hershey Coop TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Hiawatha TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Hickory TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Highland TEL Coop	~1	~1	0.865811	0.554929
+固话或网络电话	Highland TEL Coop	~1	~1	0.865811	0.554929
+固话或网络电话	Hill Country TEL Coop	~1	~1	0.865811	0.554929
+固话或网络电话	Hill Country Telecommu	~1	~1	0.865811	0.554929
+固话或网络电话	Hillsboro TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Hinton TEL CO OF Hinto	~1	~1	0.865811	0.59539
+固话	Hollis Telephone Compa	~1	~1	0.865811	0.554929
+固话或网络电话	Holway TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Home Communications	~1	~1	0.865811	0.554929
+固话或网络电话	Home TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Home TEL CO	~1	~1	0.865811	0.528504
+固话或网络电话	Home TEL CO OF Pittsbo	~1	~1	0.865811	0.554929
+固话	Home Telephone Ilec	~1	~1	0.865811	0.528504
+固话	Home Town Telephone	~1	~1	0.865811	0.554929
+固话或网络电话	Hood Canal TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Hood Canal Telco INC D	~1	~1	0.865811	0.554929
+固话或网络电话	Hooper TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Hopi Telecommunication	~1	~1	0.865811	0.554929
+固话或网络电话	Hopper Telecommunicati	~1	~1	0.865811	0.554929
+固话或网络电话	Horizon Services	~1	~1	0.865811	0.554929
+固话或网络电话	Hornitos TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Horry TEL Coop	~1	/1.5-3	0.865811	0.554929
+固话	Horry Telephone Cooper	~1	~1	0.865811	0.528504
+固话或网络电话	Hospers TEL Exch	~1	~1	0.865811	0.554929
+固话或网络电话	HOT Springs TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Hubbard Coop TEL Assn	~1	~1	0.865811	0.554929
+固话	Humboldt Telephone Com	~1	~1	0.865811	0.554929
+固话或网络电话	Humphreys County TEL C	~1	~1	0.865811	0.554929
+固话或网络电话	Hunt Telecommunication	~1	x1.5-3	0.865811	0.528504
+固话	Huntel Cablevision INC	~1	~1	0.865811	0.554929
+固话或网络电话	Hunter Construction IN	~1	~1	0.865811	0.554929
+固话或网络电话	Hutchinson TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Hutchinson Telecommuni	~1	~1	0.865811	0.554929
+固话或网络电话	Huxley Communications 	~1	~1	0.865811	0.554929
+固话或网络电话	Hay Communications Co-	~1	~1	0.865811	0.554929
+固话或网络电话	Huron Telecommunicatio	~1	~1	0.87801	0.554929
+固话或网络电话	Iamo Communications	~1	~1	0.865811	0.554929
+固话或网络电话	Ideatek Telcom	~1	~1	0.865811	0.554929
+固话或网络电话	IDT America	~1	x1.5-3	0.865811	0.596244
+固话	AT&T	~1	~1	0.865811	0.742912
+固话	Illinois Consolidated 	~1	/1.5-3	0.865811	0.576123
+固话或网络电话	Iloka INC DBA Newcloud	~1	~1	0.865811	0.554929
+固话或网络电话	Imon Communications	~1	~1	0.865811	0.554929
+固话或网络电话	Imon Communicatoins	~1	~1	0.865811	0.554929
+固话或网络电话	Independence Telecommu	~1	~1	0.865811	0.554929
+固话或网络电话	Independent Networks	~1	~1	0.865811	0.554929
+固话	AT&T	~1	/1.5-3	0.865811	0.598221
+固话或网络电话	Indiana Paging Network	~1	~1	0.865811	0.554929
+固话或网络电话	Indianhead TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Industry TEL CO	~1	~1	0.865811	0.554929
+手机	Inland Cellular	~1	~1	0.842593	0.260389
+固话或网络电话	Inland TEL CO	~1	~1	0.865811	0.554929
+网络电话	Integrated Path Commun	~1	x3+	0.825719	0.694766
+网络电话	Integrated Path Commun	~1	x1.5-3	0.825719	0.642162
+网络电话	Integrated Path Commun	~1	x3+	0.825719	0.683376
+网络电话	Integrated Path Commun	~1	~1	0.825719	0.658427
+网络电话	Integrated Path Commun	~1	x1.5-3	0.825719	0.619416
+固话或网络电话	Inter Mountain Cable D	~1	~1	0.865811	0.554929
+固话	Inter-community Teleph	~1	~1	0.865811	0.554929
+固话或网络电话	Interactive Networks C	~1	~1	0.865811	0.554929
+固话或网络电话	Interactive Services N	~1	~1	0.865811	0.549935
+固话或网络电话	Interbel TEL Coop	~1	~1	0.865811	0.554929
+固话	Interbel Telephone Coo	~1	~1	0.865811	0.554929
+固话或网络电话	Interior TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Interlink ADV SVC DBA 	~1	~1	0.865811	0.612982
+固话	Interstate Cablevision	~1	~1	0.865811	0.554929
+固话或网络电话	Interstate Telecom Coo	~1	~1	0.865811	0.554929
+固话或网络电话	Interstate Telecommuni	~1	~1	0.865811	0.554929
+固话或网络电话	Intrado Communications	~1	x3+	0.865811	0.59315
+固话或网络电话	Invoxio Incorporated	~1	~1	0.865811	0.569503
+固话或网络电话	Iowa Network Svcs INC 	~1	~1	0.865811	0.554929
+固话或网络电话	Iowa RSA 2 Limited Par	~1	~1	0.865811	0.554929
+固话或网络电话	IP Global Networks	~1	~1	0.865811	0.554929
+网络电话	IP Horizon	~1	x3+	0.825719	0.815992
+固话或网络电话	IP Link Telecom	~1	~1	0.865811	0.554929
+固话或网络电话	IP Solutions INC - PR	~1	~1	0.865811	0.554929
+固话或网络电话	Ironton TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Island TEL CO	~1	~1	0.865811	0.554929
+网络电话	ISP Telecom	/1.5-3	~1	0.86286	0.62427
+固话或网络电话	ITS Fiber	~1	~1	0.865811	0.576123
+固话或网络电话	ITS Telecom Systems LL	~1	~1	0.865811	0.554929
+固话或网络电话	Ivic Telecom s.e.n.c	~1	~1	0.872201	0.554929
+网络电话	IXICA	~1	~1	0.833769	0.62427
+手机	Ice Wireless	~1	~1	0.850088	0.260389
+网络电话	InnSysVoice	~1	~1	0.845324	0.62427
+网络电话	Iristel	~1	~1	0.806447	0.62427
+固话或网络电话	J B N TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Jackson Energy Authori	~1	~1	0.865811	0.554929
+固话	James Valley Cooperati	~1	~1	0.865811	0.554929
+手机	James Valley Wireless	~1	~1	0.842593	0.260389
+固话或网络电话	Jefferson TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Johnson TEL CO	~1	~1	0.865811	0.554929
+固话	Jordan-soldier Valley 	~1	~1	0.865811	0.554929
+固话或网络电话	K & M TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	K L M TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	K T W International	~1	~1	0.865811	0.554929
+固话或网络电话	Kadoka TEL CO DBA Gold	~1	~1	0.865811	0.554929
+固话或网络电话	Kalama TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Kaleva TEL CO	~1	~1	0.865811	0.554929
+固话	Kaleva Telephone Compa	~1	~1	0.865811	0.554929
+固话或网络电话	Kalida TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Kalona Coop TEL CO	~1	~1	0.865811	0.554929
+固话	Kalona Cooperative Tel	~1	~1	0.865811	0.554929
+固话或网络电话	Kanokla TEL Assn	~1	~1	0.865811	0.528504
+固话或网络电话	Kaplan TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Kasson & Mantorville T	~1	~1	0.865811	0.554929
+固话	Kasson-mantorville Tel	~1	~1	0.865811	0.554929
+固话或网络电话	Kearsarge TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Kennebec TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Kerman TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Ketchikan Public Utili	~1	~1	0.865811	0.554929
+固话或网络电话	Keystone Farms Coop TE	~1	~1	0.865811	0.528504
+固话	Killduff Telephone Com	~1	~1	0.865811	0.554929
+固话或网络电话	Kingdom TEL CO	~1	~1	0.865811	0.528504
+固话或网络电话	Kinsman Mutual TEL CO	~1	~1	0.865811	0.554929
+固话	Bell	~1	~1	0.865811	0.554929
+固话或网络电话	Knology OF THE Valley	~1	~1	0.865811	0.576123
+固话或网络电话	Knology Total Communic	~1	~1	0.865811	0.554929
+固话或网络电话	Keewaytinook Okimakana	~1	~1	0.865811	0.554929
+固话或网络电话	LA Harpe TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	LA Jicarita Rural TEL 	~1	~1	0.865811	0.554929
+固话或网络电话	LA Motte TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	LA Porte City TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	LA Valle TEL Coop	~1	~1	0.865811	0.554929
+固话或网络电话	LA Ward TEL Exch	~1	~1	0.865811	0.554929
+固话或网络电话	Lackawaxen Telecommuni	~1	~1	0.865811	0.554929
+固话	Lafayette City-parish 	~1	~1	0.865811	0.528504
+固话或网络电话	Lafourche TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Laharpe TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Lake Livingston TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Lakefield TEL CO	~1	~1	0.865811	0.554929
+固话	Lakefield Telephone Co	~1	~1	0.865811	0.554929
+固话或网络电话	Lakeland Communication	~1	~1	0.865811	0.554929
+固话或网络电话	Lancaster TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Lathrop TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Laurel Highland TEL CO	~1	~1	0.865811	0.554929
+固话	Laurel Highland Teleph	~1	~1	0.865811	0.554929
+固话或网络电话	Laurens Municipal Comm	~1	~1	0.865811	0.554929
+固话或网络电话	Laurens Technologies L	~1	~1	0.865811	0.554929
+固话或网络电话	Lavaca TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	LBH LLC DBA Cameron Co	~1	~1	0.865811	0.554929
+固话或网络电话	Le-ru TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Leaco Rural TEL Coop	~1	~1	0.865811	0.554929
+固话	Leaco Rural Telephone 	~1	~1	0.865811	0.554929
+固话	Leaf River Telephone C	~1	~1	0.865811	0.554929
+固话或网络电话	Leap Telecom	~1	~1	0.865811	0.576123
+固话或网络电话	Lehigh Valley Coop TEL	~1	~1	0.865811	0.554929
+固话或网络电话	Lemonweir Valley TEL C	~1	~1	0.865811	0.554929
+固话或网络电话	Lennon TEL CO	~1	~1	0.865811	0.554929
+固话	Lennon Telephone Compa	~1	~1	0.865811	0.554929
+固话或网络电话	Lenox Municipal Commun	~1	~1	0.865811	0.554929
+固话或网络电话	Leonore Mutual TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Les.net	~1	~1	0.872201	0.554929
+固话或网络电话	Leslie County TEL CO	~1	~1	0.865811	0.554929
+网络电话	Level 3	~1	/1.5-3	0.825719	0.5406
+网络电话	Level 3	~1	/1.5-3	0.825719	0.597753
+网络电话	Level 3	~1	/1.5-3	0.825719	0.612973
+网络电话	Level 3	~1	/1.5-3	0.825719	0.586322
+网络电话	Level 3	~1	~1	0.825719	0.62427
+网络电话	Level 3	~1	/3+	0.825719	0.6298
+网络电话	Level 3	~1	~1	0.825719	0.634054
+网络电话	Level 3	~1	~1	0.825719	0.62427
+网络电话	Level 3	~1	/1.5-3	0.825719	0.603558
+网络电话	Level 3	~1	/1.5-3	0.825719	0.579416
+网络电话	Level 3	~1	~1	0.825719	0.62427
+网络电话	Level 3	~1	~1	0.825719	0.567518
+网络电话	Level 3	~1	/1.5-3	0.825719	0.62427
+网络电话	Level 3	~1	/3+	0.825719	0.603558
+网络电话	Level 3	~1	/1.5-3	0.825719	0.62427
+网络电话	Level 3	~1	/1.5-3	0.825719	0.62427
+网络电话	Level 3	~1	/1.5-3	0.825719	0.62427
+网络电话	Level 3	~1	~1	0.825719	0.579416
+网络电话	Level 3	~1	/3+	0.825719	0.62427
+网络电话	Level 3	~1	~1	0.825719	0.642162
+网络电话	Level 3	~1	/1.5-3	0.825719	0.62427
+网络电话	Level 3	~1	/1.5-3	0.825719	0.62427
+网络电话	Level 3	~1	/1.5-3	0.825719	0.594543
+网络电话	Level 3	~1	/3+	0.825719	0.594543
+网络电话	Level 3	~1	/1.5-3	0.825719	0.577669
+网络电话	Level 3	~1	/1.5-3	0.825719	0.595592
+网络电话	Level 3	~1	x1.5-3	0.825719	0.430531
+网络电话	Level 3	~1	~1	0.825719	0.658427
+网络电话	Level 3	~1	~1	0.825719	0.642162
+网络电话	Level 3	~1	~1	0.825719	0.586322
+网络电话	Level 3	~1	~1	0.825719	0.62427
+网络电话	Level 3	~1	~1	0.825719	0.642162
+网络电话	Level 3	~1	/1.5-3	0.825719	0.642162
+固话或网络电话	Lewis River TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Lewisport TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Liberty Communications	~1	~1	0.865811	0.549935
+手机	Liberty Mobile Puerto 	~1	~1	0.842593	0.24799
+手机	Liberty Mobile Usvi	~1	~1	0.842593	0.260389
+固话或网络电话	Lightpath OF NEW Engla	~1	~1	0.865811	0.554929
+固话或网络电话	Ligonier TEL CO	~1	~1	0.865811	0.528504
+固话或网络电话	Ligtel Communications	~1	~1	0.865811	0.554929
+手机	Limitless Mobile	~1	/1.5-3	0.842593	0.260389
+固话或网络电话	Lincoln County TEL Sys	~1	~1	0.865811	0.554929
+固话或网络电话	Lincoln TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Lincolnville Communica	~1	~1	0.865811	0.554929
+固话或网络电话	Lincolnville TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Lingo Telecom	~1	~1	0.865811	0.554929
+固话或网络电话	Link Tech Corporation	~1	~1	0.865811	0.554929
+固话或网络电话	Lipan TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Lismore Coop TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Litelco Communications	~1	~1	0.865811	0.554929
+固话或网络电话	Little Miami Communica	~1	~1	0.865811	0.554929
+固话或网络电话	Live Wire Networks	~1	~1	0.865811	0.549935
+固话或网络电话	Livewire Telecom	~1	~1	0.865811	0.528504
+固话或网络电话	Livingston TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Local Access Network	~1	~1	0.865811	0.554929
+固话	Local Telephone Data S	~1	~1	0.865811	0.554929
+固话或网络电话	Lockhart TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Logan TEL Coop	~1	~1	0.865811	0.554929
+固话或网络电话	Lone Rock Coop TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Long Lines Metro	~1	~1	0.865811	0.554929
+固话或网络电话	Long Lines Metro	~1	~1	0.865811	0.554929
+固话或网络电话	Long Lines Siouxland	~1	~1	0.865811	0.554929
+固话或网络电话	Lonsdale TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Loretel Systems	~1	~1	0.865811	0.554929
+固话或网络电话	Loretto TEL CO	~1	~1	0.865811	0.528504
+固话或网络电话	Lost Nation-elwood TEL	~1	~1	0.865811	0.554929
+固话或网络电话	Louisa Communications	~1	x3+	0.865811	0.643943
+固话或网络电话	Louisiana Competitive 	~1	~1	0.865811	0.554929
+固话	Lowry Telephone Compan	~1	~1	0.865811	0.554929
+手机	LTE Wireless	~1	~1	0.842593	0.260389
+手机	LTE Wireless INC D/b/a	~1	~1	0.842593	0.260389
+固话或网络电话	Ludlow TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Lumen Technolgies ST C	~1	~1	0.865811	0.554929
+固话或网络电话	Lumen Technologies Pue	~1	~1	0.865811	0.554929
+固话或网络电话	Lumos Networks	~1	~1	0.865811	0.576123
+固话或网络电话	Lumos Networks OF West	~1	~1	0.865811	0.554929
+固话	Lumos Telephone	~1	~1	0.865811	0.526025
+固话	Lumos Telephone OF Bot	~1	~1	0.865811	0.554929
+固话	Lynnville Telephone Co	~1	~1	0.865811	0.554929
+固话	La Cie de Telephone de	~1	~1	0.865811	0.554929
+固话	La Compagne de Telepho	~1	~1	0.865811	0.554929
+固话	La Compagnie de Teleph	~1	~1	0.865811	0.554929
+固话	La Compagnie de Teleph	~1	~1	0.865811	0.554929
+固话	Lansdowne Rural Teleph	~1	~1	0.865811	0.554929
+固话	Le Telephone de St-Eph	~1	~1	0.865811	0.554929
+固话或网络电话	Mabel Coop TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Mabel TEL Coop CO	~1	~1	0.865811	0.554929
+固话或网络电话	Madison County TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Madison TEL CO	~1	~1	0.865811	0.554929
+固话	Madison Telephone	~1	~1	0.865811	0.554929
+固话或网络电话	Magazine TEL CO	~1	~1	0.865811	0.528504
+固话或网络电话	Mahanoy & Mahantango T	~1	~1	0.865811	0.554929
+固话或网络电话	Mahaska Communication 	~1	~1	0.865811	0.554929
+固话或网络电话	Mainstreet Communicati	~1	~1	0.865811	0.554929
+固话或网络电话	Manawa TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Manchester-hartland TE	~1	~1	0.865811	0.554929
+固话或网络电话	Manhattan Telecomm OF 	~1	~1	0.865811	0.554929
+固话或网络电话	Manning Municipal Comm	~1	~1	0.865811	0.554929
+固话或网络电话	Manti TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Manti Tele Communicati	~1	~1	0.865811	0.554929
+固话或网络电话	Mapleton Communication	~1	~1	0.865811	0.554929
+固话或网络电话	Margaretville TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Mark Twain Communicati	~1	~1	0.865811	0.554929
+固话或网络电话	Mark Twain Rural TEL C	~1	~1	0.865811	0.554929
+固话或网络电话	Marne & ELK Horn TEL C	~1	~1	0.865811	0.554929
+固话	Marne AND ELK Horn Tel	~1	~1	0.865811	0.554929
+固话或网络电话	Marquette-adams TEL Co	~1	~1	0.865811	0.554929
+固话	Marquette-adams Teleph	~1	~1	0.865811	0.554929
+固话或网络电话	Marseilles TEL CO OF M	~1	~1	0.865811	0.554929
+固话或网络电话	Martelle Coop TEL ASC 	~1	~1	0.865811	0.554929
+固话或网络电话	Martelle Coop TEL Assn	~1	~1	0.865811	0.554929
+固话或网络电话	Mashell Telecom	~1	~1	0.865811	0.554929
+手机	Mass Mobile	~1	~1	0.842593	0.260389
+固话或网络电话	Massena TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Matanuska TEL Assn	~1	~1	0.865811	0.554929
+固话或网络电话	Matrix Telecom LLC S/i	~1	x3+	0.865811	0.474961
+固话或网络电话	Matthews Radio Service	~1	~1	0.865811	0.554929
+固话或网络电话	MBC Telecom	~1	~1	0.865811	0.554929
+固话或网络电话	MCC Network Services	~1	~1	0.865811	0.549935
+固话或网络电话	MCC Telephony	~1	x1.5-3	0.865811	0.596244
+固话或网络电话	MCC Telephony OF Flori	~1	~1	0.865811	0.528504
+固话或网络电话	MCC Telephony OF Georg	~1	~1	0.865811	0.554929
+固话或网络电话	MCC Telephony OF Iowa	~1	~1	0.865811	0.612982
+固话或网络电话	MCC Telephony OF Minne	~1	~1	0.865811	0.554929
+固话或网络电话	MCC Telephony OF Misso	~1	~1	0.865811	0.554929
+固话或网络电话	MCC Telephony OF THE M	~1	~1	0.865811	0.576123
+固话或网络电话	MCC Telephony OF THE M	~1	x1.5-3	0.865811	0.554929
+固话或网络电话	MCC Telephony OF THE M	~1	~1	0.865811	0.554929
+固话或网络电话	MCC Telephony OF THE S	~1	~1	0.865811	0.576123
+固话或网络电话	MCC Telephony OF THE W	~1	~1	0.865811	0.554929
+固话或网络电话	Mcclellanville TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Mcclure Communications	~1	~1	0.865811	0.554929
+固话或网络电话	Mcclure TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Mcdaniel TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Mcdonald County TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Mcdonough TEL Coop	~1	~1	0.865811	0.554929
+固话或网络电话	Verizon 企业线	~1	x1.5-3	0.865811	0.624413
+企业线路	Verizon 企业线	~1	/3+	0.825719	0.565658
+固话或网络电话	Mcleodusa Telecommunic	~1	~1	0.865811	0.554929
+固话或网络电话	Mcloud TEL CO	~1	~1	0.865811	0.576123
+固话或网络电话	Mcnabb TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Mechanicsville TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Mediacom Telephony OF 	~1	x1.5-3	0.865811	0.619176
+固话或网络电话	Mediapolis TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Medicine Park TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Megaphone	~1	~1	0.865811	0.554929
+固话或网络电话	MEI Telecom	~1	~1	0.865811	0.554929
+固话或网络电话	Melrose TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Merchants & Farmers TE	~1	~1	0.865811	0.554929
+固话	Merrimack CO Telephone	~1	~1	0.865811	0.554929
+固话或网络电话	Merrimack County TEL C	~1	~1	0.865811	0.554929
+固话或网络电话	Merryville Investments	~1	~1	0.865811	0.554929
+固话或网络电话	Mescalero Apache Telec	~1	~1	0.865811	0.554929
+固话或网络电话	Metamora TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Metro Southwest PCS LL	~1	~1	0.865811	0.554929
+手机	T-Mobile	~1	~1	0.842593	0.21287
+手机	T-Mobile	~1	/1.5-3	0.842593	0.182582
+固话或网络电话	Metropolitan Telecommu	~1	~1	0.865811	0.554929
+固话或网络电话	Metropolitan Telecommu	~1	~1	0.865811	0.554929
+固话或网络电话	MGW Networks	~1	~1	0.865811	0.576123
+固话	MGW Telephone Company	~1	~1	0.865811	0.554929
+固话或网络电话	MH Telecom	~1	~1	0.865811	0.554929
+固话	AT&T	~1	/1.5-3	0.865811	0.488139
+固话或网络电话	Michigan Central Broad	~1	~1	0.865811	0.554929
+手机	Michigan Wireless LLC 	~1	~1	0.842593	0.260389
+固话或网络电话	Micronesian Telecommun	~1	~1	0.865811	0.554929
+固话或网络电话	MID Century TEL Coop	~1	~1	0.865811	0.554929
+固话或网络电话	MID State TEL CO	~1	~1	0.865811	0.528504
+固话或网络电话	MID State TEL CO DBA K	~1	~1	0.865811	0.554929
+固话或网络电话	Mid-america TEL	~1	~1	0.865811	0.554929
+固话或网络电话	Mid-maine Telecom	~1	~1	0.865811	0.576123
+固话或网络电话	Mid-maine Telplus DBA 	~1	x1.5-3	0.865811	0.549935
+固话或网络电话	Mid-plains Rural TEL C	~1	~1	0.865811	0.554929
+固话或网络电话	Mid-plains Rural TEL C	~1	~1	0.865811	0.554929
+固话或网络电话	Mid-plains TEL	~1	~1	0.865811	0.554929
+固话或网络电话	Mid-rivers TEL Coop	~1	~1	0.865811	0.549935
+固话	Mid-rivers Telephone C	~1	~1	0.865811	0.554929
+固话或网络电话	Mid-state Electronics 	~1	~1	0.865811	0.554929
+固话或网络电话	Midco Voice	~1	~1	0.865811	0.554929
+固话或网络电话	Midcontinent Communica	~1	~1	0.865811	0.549935
+固话或网络电话	Middle Point Home TEL 	~1	~1	0.865811	0.554929
+固话或网络电话	Middleburgh TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Midstate Communication	~1	~1	0.865811	0.554929
+固话或网络电话	Midstate Telecom	~1	~1	0.865811	0.554929
+固话或网络电话	Midstates Data Transpo	~1	~1	0.865811	0.554929
+固话	Midvale Telephone Exch	~1	~1	0.865811	0.554929
+固话或网络电话	Midway TEL CO	~1	~1	0.865811	0.59539
+固话或网络电话	Midwest Data Center	~1	~1	0.865811	0.554929
+固话或网络电话	Midwest Network Soluti	~1	~1	0.865811	0.554929
+固话或网络电话	Midwest TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Midwest Telecom OF Ame	~1	~1	0.865811	0.554929
+固话或网络电话	Mikrotec OF Virginia	~1	~1	0.865811	0.554929
+固话或网络电话	Miles Communications I	~1	~1	0.865811	0.554929
+固话或网络电话	Miles Coop TEL Assn	~1	~1	0.865811	0.554929
+固话或网络电话	Millennium Networks	~1	~1	0.865811	0.554929
+固话或网络电话	Miller TEL CO	~1	~1	0.865811	0.576123
+固话或网络电话	Millington TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Millry TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Minburn TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Minburn Telecommunicat	~1	~1	0.865811	0.554929
+固话	Minburn Telephone Comp	~1	~1	0.865811	0.554929
+固话或网络电话	Minerva Valley TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Minford TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Minnesota Valley TEL C	~1	~1	0.865811	0.554929
+固话或网络电话	MIX Networks	~1	~1	0.865811	0.554929
+固话或网络电话	Mlgc	~1	~1	0.865811	0.554929
+固话或网络电话	Mo-kan Dial	~1	~1	0.865811	0.528504
+固话或网络电话	Moapa Valley TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Mobi	~1	~1	0.865811	0.554929
+固话或网络电话	Mobil Radio Communicat	~1	~1	0.865811	0.554929
+手机	Mobilesphere	~1	~1	0.842593	0.260389
+固话或网络电话	Mobius Communications 	~1	~1	0.865811	0.554929
+固话或网络电话	Modern Coop TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Molalla TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Mon-cre TEL Coop	~1	~1	0.865811	0.554929
+固话或网络电话	Monitor Coop TEL CO	~1	~1	0.865811	0.554929
+固话	Monmouth Telephone AND	~1	~1	0.865811	0.528504
+固话或网络电话	Monon TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Monroe TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Montana Opticom	~1	~1	0.865811	0.554929
+固话或网络电话	Montrose Mutual TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Mosinee TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Moultrie Independent T	~1	~1	0.865811	0.554929
+固话或网络电话	Mound Bayou TEL AND Co	~1	~1	0.865811	0.554929
+固话或网络电话	Moundridge TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Moundville TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Mountain Communication	~1	~1	0.865811	0.554929
+固话或网络电话	Mountain Rural TEL Coo	~1	~1	0.865811	0.554929
+固话	Mountain View Telephon	~1	~1	0.865811	0.554929
+固话	Mountainet Telephone C	~1	~1	0.865811	0.554929
+固话或网络电话	MR Beeper	~1	~1	0.865811	0.554929
+固话或网络电话	MT Angel TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	MT Horeb TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	MT Networks	~1	~1	0.865811	0.554929
+固话或网络电话	MT Vernon TEL CO	~1	~1	0.865811	0.576123
+固话或网络电话	MTC Communications	~1	~1	0.865811	0.554929
+固话或网络电话	Mtco Communications	~1	~1	0.865811	0.554929
+固话或网络电话	MTE INC DBA MTE Paging	~1	~1	0.865811	0.554929
+固话	Bell MTS	~1	~1	0.839189	0.554929
+固话	MUD Lake Telephone Coo	~1	~1	0.865811	0.554929
+固话	Muenster Telephone Cor	~1	~1	0.865811	0.554929
+固话或网络电话	Mukluk TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Mulberry Coop TEL CO	~1	~1	0.865811	0.554929
+固话	Mulberry Cooperative T	~1	~1	0.865811	0.554929
+固话或网络电话	Multiple OCN Listing	~1	~1	0.865811	0.554929
+固话或网络电话	Mutual TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Mutual TEL CO OF Morni	~1	~1	0.865811	0.554929
+固话或网络电话	Myrtle TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Managed Network System	~1	~1	0.865811	0.554929
+固话或网络电话	Mornington Communicati	~1	~1	0.872201	0.554929
+手机	N E Colorado Cellular	~1	~1	0.842593	0.260389
+手机	National Mobile Commun	~1	~1	0.842593	0.260389
+固话	National Telephone OF 	~1	~1	0.865811	0.554929
+固话或网络电话	Native American Teleco	~1	~1	0.865811	0.528504
+固话或网络电话	Native American Teleco	~1	~1	0.865811	0.554929
+固话或网络电话	Native Network	~1	~1	0.865811	0.554929
+固话或网络电话	Natural G C INC - PR	~1	~1	0.865811	0.554929
+固话	Frontier	~1	~1	0.865811	0.59539
+固话或网络电话	Navajo Comm CO INC - U	~1	~1	0.865811	0.554929
+固话或网络电话	Navajo Comm CO INC NM 	~1	~1	0.865811	0.554929
+固话或网络电话	NCC Enterprises	~1	~1	0.865811	0.554929
+固话	CenturyLink	~1	~1	0.865811	0.554929
+固话或网络电话	Nebraska Technology & 	~1	~1	0.865811	0.554929
+固话或网络电话	Nehalem Telecomms INC 	~1	~1	0.865811	0.554929
+固话或网络电话	Neit Services	~1	~1	0.865811	0.554929
+固话或网络电话	Nelson Communications 	~1	~1	0.865811	0.554929
+固话或网络电话	Nelson-ball Ground TEL	~1	~1	0.865811	0.528504
+固话或网络电话	Nemont TEL Coop	~1	~1	0.865811	0.554929
+固话或网络电话	NEP	~1	~1	0.865811	0.554929
+固话或网络电话	NEP Telcom	~1	~1	0.865811	0.554929
+固话或网络电话	NET LEC	~1	~1	0.865811	0.554929
+固话或网络电话	Netcarrier Telecom	~1	~1	0.865811	0.576123
+固话或网络电话	Netgenuity	~1	~1	0.865811	0.554929
+网络电话	Sinch	~1	~1	0.825719	0.62427
+固话	AT&T	~1	~1	0.865811	0.448096
+固话或网络电话	NEW Castle TEL CO	~1	~1	0.865811	0.554929
+手机	Verizon	~1	/1.5-3	0.842593	0.260389
+手机	AT&T	~1	/1.5-3	0.842593	0.361278
+手机	NEW Dimension Wireless	~1	~1	0.842593	0.260389
+固话或网络电话	NEW Florence TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	NEW Hope TEL Coop	~1	~1	0.865811	0.554929
+固话	NEW Hope Telephone Coo	~1	~1	0.865811	0.554929
+固话或网络电话	NEW Knoxville TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	NEW Lisbon Broadband A	~1	~1	0.865811	0.554929
+固话或网络电话	NEW Lisbon TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	NEW Paris TEL	~1	~1	0.865811	0.554929
+固话或网络电话	NEW ULM Telecom	~1	~1	0.865811	0.554929
+固话或网络电话	NEW ULM Telecom INC DB	~1	~1	0.865811	0.554929
+固话或网络电话	NEW Windsor TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Newport TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Nex-tech	~1	~1	0.865811	0.554929
+手机	Nex-tech Wireless	~1	~1	0.842593	0.260389
+固话或网络电话	Nexgen Integrated Comm	~1	~1	0.865811	0.554929
+固话或网络电话	Niagara TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Nicholville TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Norcast Communications	~1	~1	0.865811	0.554929
+固话或网络电话	Norfolk County Interne	~1	~1	0.865811	0.576123
+固话或网络电话	North Central Communic	~1	~1	0.865811	0.554929
+固话	CenturyLink	~1	~1	0.865811	0.554929
+固话	CenturyLink	~1	~1	0.865811	0.554929
+固话或网络电话	North Country TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	North County Communica	~1	~1	0.865811	0.554929
+固话或网络电话	North County Communica	~1	~1	0.865811	0.554929
+固话	North Dakota Telephone	~1	~1	0.865811	0.554929
+固话或网络电话	North Eastern Pennsylv	~1	~1	0.865811	0.554929
+固话或网络电话	North English Coop TEL	~1	~1	0.865811	0.554929
+固话或网络电话	North Penn Long Distan	~1	~1	0.865811	0.554929
+固话或网络电话	North Penn TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	North State Communicat	~1	~1	0.865811	0.554929
+固话	North State Telephone 	~1	/1.5-3	0.865811	0.528504
+固话或网络电话	North Texas TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	North-state TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Northeast Florida TEL 	~1	~1	0.865811	0.576123
+固话或网络电话	Northeast Iowa TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Northeast Louisiana TE	~1	~1	0.865811	0.554929
+固话或网络电话	Northeast Missouri Rur	~1	~1	0.865811	0.554929
+固话或网络电话	Northeast Nebraska TEL	~1	~1	0.865811	0.554929
+固话或网络电话	Northeast Rural Servic	~1	x1.5-3	0.865811	0.462441
+固话或网络电话	Northeast TEL CO	~1	~1	0.865811	0.554929
+固话	Northeast Telephone Se	~1	~1	0.865811	0.554929
+固话或网络电话	Northern Arkansas TEL 	~1	~1	0.865811	0.554929
+固话或网络电话	Northern Colorado Comm	~1	~1	0.865811	0.554929
+固话或网络电话	Northern Iowa Communic	~1	~1	0.865811	0.554929
+固话或网络电话	Northern Iowa TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Northern TEL CO OF Min	~1	~1	0.865811	0.554929
+固话或网络电话	Northern TEL Coop	~1	~1	0.865811	0.554929
+固话	Northern Telephone AND	~1	~1	0.865811	0.554929
+固话或网络电话	Northern Valley Commun	~1	~1	0.865811	0.554929
+固话或网络电话	Northfield TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Northland Communicatio	~1	~1	0.865811	0.554929
+固话或网络电话	Northland Networks	~1	~1	0.865811	0.554929
+固话或网络电话	Northwest Communicatio	~1	~1	0.865811	0.554929
+固话	Northwest Iowa Telepho	~1	~1	0.865811	0.554929
+固话或网络电话	Northwest TEL Coop Ass	~1	~1	0.865811	0.554929
+固话或网络电话	Northwestern Indiana T	~1	~1	0.865811	0.554929
+固话或网络电话	Norvado	~1	~1	0.865811	0.554929
+固话或网络电话	Norway TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	NOS Communications	~1	~1	0.865811	0.554929
+固话或网络电话	Nova TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Novacom	~1	~1	0.865811	0.554929
+固话或网络电话	Novus Communications	~1	~1	0.865811	0.554929
+固话或网络电话	Noxapater TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Nrtc Communications	~1	~1	0.787101	0.554929
+固话或网络电话	Ntera	~1	~1	0.865811	0.554929
+固话或网络电话	Nucla-naturita TEL CO	~1	~1	0.865811	0.554929
+固话	Nucla-naturita Telepho	~1	~1	0.865811	0.554929
+固话或网络电话	Nunn TEL CO	~1	~1	0.865811	0.554929
+固话	Nushagak Electric & Te	~1	~1	0.865811	0.554929
+网络电话	Nuso	~1	x3+	0.825719	0.499918
+固话或网络电话	Navigata Communication	x1.5-3	~1	0.907456	0.554929
+固话	Nexicom Telecommunicat	x1.5-3	~1	0.846509	0.554929
+固话	Nexicom Telecommunicat	~1	~1	0.865811	0.554929
+固话	Nexicom Telephones	~1	~1	0.865811	0.554929
+固话	North Frontenac Teleph	~1	~1	0.872201	0.554929
+固话	North Renfrew Telephon	~1	~1	0.865811	0.554929
+固话	Northern Telephone	~1	~1	0.883314	0.554929
+固话或网络电话	NorthernTel Limited Pa	~1	~1	0.865811	0.554929
+固话	Bell	~1	~1	0.858316	0.554929
+固话或网络电话	Oakman TEL CO	~1	~1	0.865811	0.554929
+固话	Oakwood Telephone CO	~1	~1	0.865811	0.554929
+固话	Odin Telephone Exchang	~1	~1	0.865811	0.554929
+固话或网络电话	Ogden TEL CO	~1	~1	0.865811	0.554929
+固话	Frontier	~1	~1	0.865811	0.554929
+固话	AT&T	~1	/1.5-3	0.865811	0.483115
+固话或网络电话	Oklahoma Communication	~1	~1	0.865811	0.576123
+固话或网络电话	Oklahoma Western TEL C	~1	~1	0.865811	0.554929
+固话	Windstream	~1	x1.5-3	0.865811	0.378081
+固话或网络电话	Oklatel Communications	~1	~1	0.865811	0.554929
+固话或网络电话	Olin TEL CO	~1	~1	0.865811	0.554929
+手机	T-Mobile	~1	x3+	0.842593	0.018086
+手机	T-Mobile	~1	~1	0.842593	0.388464
+手机	T-Mobile	~1	x1.5-3	0.842593	0.244341
+手机	T-Mobile	~1	~1	0.842593	0.388464
+手机	T-Mobile	~1	~1	0.842593	0.427251
+固话或网络电话	Omnitel Communications	~1	x3+	0.865811	0.59539
+固话或网络电话	ONE Ring Networks II I	~1	~1	0.865811	0.554929
+固话或网络电话	ONE Ring Networks	~1	~1	0.865811	0.554929
+固话或网络电话	Oneida County Rural TE	~1	~1	0.865811	0.554929
+固话或网络电话	Oneida Network Service	~1	~1	0.865811	0.554929
+固话或网络电话	Oneida TEL Exch	~1	~1	0.865811	0.554929
+固话或网络电话	Onslow Coop TEL Assn	~1	~1	0.865811	0.554929
+固话	Ontario Telephone Comp	~1	~1	0.865811	0.554929
+固话或网络电话	Ontonagon County TEL C	~1	~1	0.865811	0.554929
+网络电话	Sinch	~1	~1	0.825719	0.484264
+网络电话	Sinch	~1	~1	0.825719	0.429509
+网络电话	Sinch	~1	/1.5-3	0.825719	0.407878
+网络电话	Ooma	~1	~1	0.825719	0.62427
+固话或网络电话	Opentact	~1	x3+	0.865811	0.694835
+固话或网络电话	Optical Telecommunicat	~1	~1	0.865811	0.554929
+固话或网络电话	Optimera	~1	~1	0.865811	0.554929
+固话或网络电话	Optivon Telecommunicat	~1	~1	0.865811	0.554929
+固话或网络电话	Oran Mutual TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Orange City Communicat	~1	~1	0.865811	0.554929
+固话或网络电话	Oregon Farmers Mutual 	~1	~1	0.865811	0.554929
+固话或网络电话	Oregon TEL	~1	~1	0.865811	0.554929
+固话或网络电话	Oregon-idaho Utilities	~1	~1	0.865811	0.554929
+固话或网络电话	Oriskany Falls TEL	~1	~1	0.865811	0.554929
+固话	Orlando Telephone Comp	~1	x1.5-3	0.865811	0.587441
+固话或网络电话	Osage Municipal Commun	~1	~1	0.865811	0.554929
+固话或网络电话	Osakis TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Otel Telekom	~1	~1	0.865811	0.554929
+固话或网络电话	Otelco Mid-missouri	~1	~1	0.865811	0.554929
+固话	Otelco Telephone	~1	~1	0.865811	0.554929
+固话或网络电话	Otter Tail Telcom	~1	~1	0.865811	0.554929
+固话或网络电话	Ottoville Mutual TEL C	~1	~1	0.865811	0.554929
+固话或网络电话	OTZ TEL Coop	~1	~1	0.865811	0.554929
+固话或网络电话	OTZ Telecommunications	~1	~1	0.865811	0.554929
+固话	Oxford Cnty Telephone 	~1	x1.5-3	0.865811	0.554929
+固话或网络电话	Oxford County TEL & TE	~1	~1	0.865811	0.554929
+固话	Oxford West Telephone 	~1	~1	0.865811	0.554929
+固话	Ozark Telephone Compan	~1	~1	0.865811	0.554929
+固话	Bell	~1	~1	0.865811	0.554929
+固话	AT&T	~1	/1.5-3	0.865811	0.327769
+固话	AT&T	~1	~1	0.865811	0.554929
+固话或网络电话	Pacific Data Systems -	~1	~1	0.865811	0.554929
+固话或网络电话	Pacific Wave Communica	~1	~1	0.865811	0.554929
+网络电话	Paetec	~1	/1.5-3	0.825719	0.62427
+网络电话	Paetec	~1	~1	0.825719	0.62427
+网络电话	Paetec	~1	/3+	0.825719	0.562005
+固话或网络电话	Page Plus	~1	~1	0.865811	0.554929
+固话或网络电话	Paging Tulsa	~1	~1	0.865811	0.554929
+固话或网络电话	Palmer Mutual TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Palmerton TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Palmetto Rural TEL Coo	~1	~1	0.865811	0.576123
+固话	Palmetto Telephone Com	~1	~1	0.865811	0.554929
+固话或网络电话	Palo Coop TEL Assn	~1	~1	0.865811	0.554929
+固话或网络电话	Panhandle Telecommunic	~1	~1	0.865811	0.576123
+固话或网络电话	Panhandle Telecommunic	~1	~1	0.865811	0.554929
+固话	Panhandle Telephone Co	~1	~1	0.865811	0.554929
+固话或网络电话	Panora Communications 	~1	~1	0.865811	0.554929
+固话或网络电话	Park Region Mutual TEL	~1	~1	0.865811	0.554929
+固话或网络电话	Partner Communications	~1	~1	0.865811	0.554929
+固话或网络电话	Pathway Com-tel	~1	~1	0.865811	0.554929
+固话或网络电话	Pathwayz Communication	~1	~1	0.865811	0.554929
+固话或网络电话	Pattersonville TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Paul Bunyan Rural TEL 	~1	~1	0.865811	0.554929
+固话	Paul Bunyan Rural Tele	~1	~1	0.865811	0.554929
+固话或网络电话	PBN	~1	~1	0.865811	0.554929
+固话或网络电话	PBT Communications	~1	~1	0.865811	0.59539
+固话或网络电话	PBT Telecom	~1	~1	0.865811	0.554929
+固话或网络电话	Peace Communications	~1	~1	0.865811	0.554929
+固话或网络电话	Peace Valley TEL CO	~1	~1	0.865811	0.554929
+网络电话	Peering HUB	~1	x3+	0.825719	0.62427
+固话或网络电话	Peeringhub	~1	~1	0.865811	0.554929
+网络电话	Peerless	~1	x1.5-3	0.825719	0.642162
+网络电话	Peerless	~1	x3+	0.825719	0.839774
+网络电话	Peerless	~1	x3+	0.825719	0.722044
+网络电话	Peerless	~1	x3+	0.825719	0.704643
+网络电话	Peerless	~1	x3+	0.825719	0.695084
+网络电话	Peerless	~1	x3+	0.825719	0.624479
+网络电话	Peerless	~1	x3+	0.825719	0.801541
+网络电话	Peerless	~1	x3+	0.825719	0.835056
+网络电话	Peerless	~1	~1	0.825719	0.62427
+网络电话	Peerless	~1	x3+	0.825719	0.860372
+网络电话	Peerless	~1	x3+	0.825719	0.627349
+网络电话	Peerless	~1	x3+	0.825719	0.537135
+网络电话	Peerless	~1	x3+	0.825719	0.690747
+网络电话	Peerless	~1	x3+	0.825719	0.596303
+网络电话	Peerless	~1	x3+	0.825719	0.597954
+网络电话	Peerless	~1	x3+	0.825719	0.835176
+网络电话	Peerless	~1	x3+	0.825719	0.832228
+网络电话	Peerless	~1	x3+	0.825719	0.648626
+网络电话	Peerless	~1	x3+	0.825719	0.70809
+网络电话	Peerless	~1	x3+	0.825719	0.606795
+网络电话	Peerless	~1	x1.5-3	0.825719	0.645225
+网络电话	Peerless	~1	x3+	0.825719	0.779917
+网络电话	Peerless	~1	x3+	0.825719	0.557131
+网络电话	Peerless	~1	x3+	0.825719	0.703411
+网络电话	Peerless	~1	x3+	0.825719	0.731673
+网络电话	Peerless	~1	~1	0.825719	0.62427
+网络电话	Peerless	~1	x3+	0.825719	0.68042
+网络电话	Peerless	~1	x3+	0.825719	0.570084
+网络电话	Peerless	~1	x3+	0.825719	0.769708
+网络电话	Peerless	~1	x3+	0.825719	0.627065
+网络电话	Peerless	~1	x1.5-3	0.825719	0.71618
+网络电话	Peerless	~1	x1.5-3	0.825719	0.688404
+网络电话	Peerless	~1	x3+	0.825719	0.725336
+网络电话	Peerless	~1	x3+	0.825719	0.745002
+网络电话	Peerless	~1	x3+	0.825719	0.542844
+网络电话	Peerless	~1	x3+	0.825719	0.652372
+网络电话	Peerless	~1	x3+	0.825719	0.816302
+网络电话	Peerless	~1	x3+	0.825719	0.721991
+网络电话	Peerless	~1	x1.5-3	0.825719	0.672516
+网络电话	Peerless	~1	x3+	0.825719	0.645189
+固话或网络电话	Peetz Coop TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Pembroke TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Pembroke TEL Coop	~1	~1	0.865811	0.554929
+固话或网络电话	Penasco Valley TEL Coo	~1	~1	0.865811	0.554929
+固话	Pend Oreille Telephone	~1	~1	0.865811	0.554929
+固话或网络电话	Peninsula Fiber Networ	~1	~1	0.865811	0.528504
+固话或网络电话	Pennsylvania TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Peoples Communication	~1	~1	0.865811	0.528504
+固话或网络电话	Peoples Mutual TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Peoples Rural TEL Coop	~1	~1	0.865811	0.554929
+固话或网络电话	Peoples TEL CO	~1	~1	0.865811	0.528504
+固话或网络电话	Peoples TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Peoples TEL Coop	~1	~1	0.865811	0.554929
+固话或网络电话	Peoples Telecom	~1	~1	0.865811	0.554929
+固话或网络电话	Peoples Telecommunicat	~1	~1	0.865811	0.554929
+固话或网络电话	Perkinsville TEL CO	~1	~1	0.865811	0.554929
+固话	Perry - Spencer Rural 	~1	~1	0.865811	0.554929
+固话或网络电话	Perry-spencer Communic	~1	~1	0.865811	0.554929
+固话或网络电话	Personal Touch Communi	~1	~1	0.865811	0.554929
+固话或网络电话	Phillips County TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Piedmont Communication	~1	~1	0.865811	0.554929
+固话或网络电话	Piedmont Rural TEL Coo	~1	~1	0.865811	0.554929
+固话或网络电话	Pierce TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Pigeon TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Pine Belt Broadcasting	~1	~1	0.865811	0.554929
+手机	Pine Belt Cellular	~1	~1	0.842593	0.260389
+固话或网络电话	Pine Belt TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Pine Drive TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Pine Island TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Pine TEL CO	~1	~1	0.865811	0.528504
+固话或网络电话	Pine TEL System	~1	~1	0.865811	0.554929
+固话	Pine Telephone Company	~1	~1	0.865811	0.554929
+固话	Pine Tree Telephone	~1	~1	0.865811	0.554929
+固话或网络电话	Pineland Communication	~1	~1	0.865811	0.554929
+固话或网络电话	Pineland TEL Coop	~1	~1	0.865811	0.554929
+固话或网络电话	Pineville TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Pinnacles TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Pinpoint Communication	~1	~1	0.865811	0.554929
+手机	Pinpoint Wireless	~1	~1	0.842593	0.260389
+固话或网络电话	Pioneer TEL Assn	~1	~1	0.865811	0.554929
+固话或网络电话	Pioneer TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Pioneer TEL Coop	~1	~1	0.865811	0.549935
+固话或网络电话	Pioneer TEL Cooperativ	~1	~1	0.865811	0.554929
+固话或网络电话	Plains Coop TEL Assn	~1	~1	0.865811	0.554929
+固话或网络电话	Plainview TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Plant TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Plant Telenet	~1	~1	0.865811	0.554929
+固话或网络电话	Planters Communication	~1	~1	0.865811	0.554929
+固话或网络电话	Planters Rural TEL Coo	~1	~1	0.865811	0.554929
+固话或网络电话	Plateau Telecommunicat	~1	~1	0.865811	0.554929
+固话或网络电话	Pltc	~1	~1	0.865811	0.554929
+固话	Poka Lambro Telephone 	~1	~1	0.865811	0.554929
+固话或网络电话	Poka-lambro TEL Coop	~1	~1	0.865811	0.554929
+固话或网络电话	Polar Commun Mutual AI	~1	~1	0.865811	0.554929
+固话或网络电话	Ponderosa TEL CO	~1	~1	0.865811	0.576123
+固话或网络电话	Port Byron TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Porta-phone DIV OF Joh	~1	~1	0.865811	0.554929
+固话或网络电话	Potlatch TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Pottawatomie TEL CO	~1	~1	0.865811	0.554929
+手机	T-Mobile	~1	~1	0.842593	0.315684
+手机	T-Mobile	~1	~1	0.842593	0.392607
+手机	T-Mobile	~1	~1	0.842593	0.288311
+手机	T-Mobile	~1	~1	0.842593	0.260389
+手机	T-Mobile	~1	~1	0.842593	0.260389
+手机	T-Mobile	~1	~1	0.842593	0.400278
+固话	Prairie Grove Telephon	~1	~1	0.865811	0.554929
+固话或网络电话	Prairie TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Prairieburg TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Premier Communications	~1	~1	0.865811	0.554929
+固话或网络电话	Preston TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Price County Informati	~1	~1	0.865811	0.554929
+固话或网络电话	Price County TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Pride Network INC DBA 	~1	~1	0.865811	0.554929
+固话或网络电话	Primelink	~1	~1	0.865811	0.554929
+固话或网络电话	PRO Page Partners	~1	~1	0.865811	0.554929
+固话或网络电话	Progressive Rural TEL 	~1	~1	0.865811	0.554929
+固话或网络电话	Project Mutual TEL Coo	~1	~1	0.865811	0.554929
+固话或网络电话	Project TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Protection Plus THE FL	~1	~1	0.865811	0.554929
+固话或网络电话	Prtcommunications	~1	~1	0.865811	0.554929
+固话或网络电话	PTI Pacifica	~1	~1	0.865811	0.554929
+固话或网络电话	PTI Pacifica INC DBA I	~1	~1	0.865811	0.554929
+固话或网络电话	PTI Pacifica INC DBA I	~1	~1	0.865811	0.554929
+固话或网络电话	Public Service TEL CO	~1	~1	0.865811	0.554929
+手机	Public Service Wireles	~1	~1	0.842593	0.260389
+固话	Puerto Rico TEL CO	~1	/1.5-3	0.865811	0.59539
+固话	Puerto Rico Telco DBA 	~1	~1	0.865811	0.576123
+固话	Puerto Rico Telephone 	~1	~1	0.865811	0.554929
+固话或网络电话	Pulaski-white Rural TE	~1	~1	0.865811	0.554929
+固话	Pulaski-white Rural Te	~1	~1	0.865811	0.554929
+固话或网络电话	PVT Networks	~1	~1	0.865811	0.554929
+固话或网络电话	Pymatuning Independent	~1	~1	0.865811	0.554929
+固话	Pymatuning Independent	~1	~1	0.865811	0.554929
+固话或网络电话	Persona Communications	~1	~1	0.865811	0.554929
+固话或网络电话	Primus Telecommunicati	~1	~1	0.883314	0.554929
+网络电话	Provincial Tel	x1.5-3	~1	0.865938	0.62427
+网络电话	Quality Voice & Data	~1	~1	0.825719	0.62427
+固话或网络电话	Qualstar Communication	~1	~1	0.865811	0.554929
+固话或网络电话	Quantum Telecommunicat	~1	~1	0.865811	0.576123
+固话或网络电话	Quincy TEL CO	~1	~1	0.865811	0.554929
+固话	CenturyLink	~1	x1.5-3	0.865811	0.661776
+固话	Quadro Communications 	~1	~1	0.872201	0.554929
+固话或网络电话	R AND G Distributor's	~1	~1	0.865811	0.554929
+固话或网络电话	Race Telecommunication	~1	~1	0.865811	0.554929
+固话或网络电话	Radcliffe TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Ragland TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Rainbow Communications	~1	~1	0.865811	0.554929
+固话或网络电话	Rainbow Telecommunicat	~1	~1	0.865811	0.554929
+固话或网络电话	Rainier Connect	~1	~1	0.865811	0.554929
+固话或网络电话	RAM Technologies	~1	~1	0.865811	0.554929
+固话或网络电话	Randolph TEL Membershi	~1	~1	0.865811	0.576123
+固话	Randolph Telephone Tel	~1	~1	0.865811	0.554929
+固话或网络电话	Range TEL Coop	~1	~1	0.865811	0.554929
+固话或网络电话	Range Telecommunicatio	~1	~1	0.865811	0.554929
+固话	Range Telephone Cooper	~1	~1	0.865811	0.554929
+固话或网络电话	RC Communications	~1	~1	0.865811	0.554929
+固话或网络电话	RC Technologies	~1	~1	0.865811	0.554929
+固话或网络电话	RCN Telecom Services	~1	x3+	0.865811	0.426868
+固话或网络电话	RCN Telecom Services O	~1	x3+	0.865811	0.643943
+固话或网络电话	RCN Telecom Services O	~1	~1	0.865811	0.554929
+固话或网络电话	RCN Telecom Services O	~1	x3+	0.865811	0.549935
+固话或网络电话	Re-invent Telecom	~1	x1.5-3	0.865811	0.563943
+固话或网络电话	Readlyn TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Ready Telecom	~1	~1	0.865811	0.554929
+固话	Reasnor Telephone Comp	~1	~1	0.865811	0.554929
+手机	RED River Cellular Tel	~1	~1	0.842593	0.260389
+固话或网络电话	RED River Rural TEL As	~1	~1	0.865811	0.554929
+固话或网络电话	Red-ban Communications	~1	~1	0.865811	0.554929
+固话或网络电话	Redi-call Communicatio	~1	~1	0.865811	0.554929
+固话或网络电话	Redwood County TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Reinbeck Municipal Tel	~1	~1	0.865811	0.554929
+固话或网络电话	Reisenweaver Comm INC 	~1	~1	0.865811	0.554929
+固话或网络电话	Reservation TEL Coop	~1	~1	0.865811	0.554929
+固话或网络电话	Reserve Long Dist CO D	~1	~1	0.865811	0.554929
+固话或网络电话	Reserve TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Reynolds Cable	~1	~1	0.865811	0.554929
+固话或网络电话	Reynolds TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	RFNow	~1	~1	0.87801	0.554929
+固话或网络电话	Rgtn USA	~1	~1	0.865811	0.554929
+固话或网络电话	Rice Belt TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Rice Telecom Corporati	~1	~1	0.865811	0.554929
+固话或网络电话	Richland-grant TEL Coo	~1	~1	0.865811	0.554929
+固话	Richmond Telephone Com	~1	~1	0.865811	0.554929
+固话或网络电话	Rico TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Ridgeville TEL CO	~1	~1	0.865811	0.554929
+固话	Ridgeville Telephone C	~1	~1	0.865811	0.554929
+固话或网络电话	Ridgeway TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Right Call	~1	x1.5-3	0.865811	0.554929
+手机	Ringer Mobile	~1	~1	0.842593	0.260389
+固话或网络电话	Ringgold TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Ringsquared Telecom	~1	~1	0.865811	0.554929
+固话或网络电话	Ringsted TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	RIO Virgin TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	River Valley Telecommu	~1	~1	0.865811	0.554929
+固话或网络电话	Riverside Telcom	~1	~1	0.865811	0.554929
+固话或网络电话	Riverstreet Communicat	~1	~1	0.865811	0.554929
+固话或网络电话	Riviera TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Roanoke TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Rochester TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Rock County TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Rock Port TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Rockwell Coop TEL Assn	~1	~1	0.865811	0.554929
+固话或网络电话	Rodney Shepardson DBA 	~1	~1	0.865811	0.554929
+固话或网络电话	Roggen TEL Coop CO	~1	~1	0.865811	0.554929
+固话或网络电话	Ronan TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Roome Telecommunicatio	~1	~1	0.865811	0.554929
+固话或网络电话	Roosevelt County Rural	~1	~1	0.865811	0.554929
+固话或网络电话	Rothsay TEL CO	~1	~1	0.865811	0.504481
+固话或网络电话	Royal TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	RS Fiber Cooperative	~1	~1	0.865811	0.554929
+固话或网络电话	RT Communications	~1	~1	0.865811	0.554929
+固话或网络电话	RTC Communications	~1	~1	0.865811	0.554929
+固话或网络电话	RTC Solutions	~1	~1	0.865811	0.554929
+固话	Runestone Telephone As	~1	~1	0.865811	0.554929
+固话或网络电话	Rural Network Services	~1	~1	0.865811	0.554929
+固话或网络电话	Rural TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Rural TEL Service CO I	~1	~1	0.865811	0.528504
+固话或网络电话	RYE TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Rystec	~1	~1	0.865811	0.576123
+固话	Rogers	~1	~1	0.865811	0.554929
+固话	Rogers	x1.5-3	~1	0.918803	0.554929
+手机	Rogers	~1	~1	0.873364	0.260389
+固话	Roxborough Telephone C	~1	~1	0.865811	0.554929
+固话或网络电话	S & A TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	S & T Communications	~1	~1	0.865811	0.554929
+固话或网络电话	S & T TEL Coop Assn	~1	~1	0.865811	0.554929
+固话或网络电话	S & W TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	SAC County Mutual TEL 	~1	~1	0.865811	0.554929
+固话	Saco River Telephone	~1	~1	0.865811	0.554929
+固话或网络电话	Sacred Heart TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Sacred Wind Communicat	~1	~1	0.865811	0.554929
+固话或网络电话	Saddleback Communicati	~1	~1	0.865811	0.576123
+手机	Sagebrush Cellular	~1	~1	0.842593	0.260389
+固话或网络电话	Salem TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Salina-spavinaw TEL CO	~1	~1	0.865811	0.528504
+固话或网络电话	Salish Networks	~1	~1	0.865811	0.554929
+固话或网络电话	Salsgiver Telecom	~1	~1	0.865811	0.554929
+固话或网络电话	Saluda Mountain TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	SAN Carlos Apache Tele	~1	~1	0.865811	0.554929
+固话或网络电话	SAN Isabel Telecom	~1	~1	0.865811	0.554929
+固话或网络电话	Sand Creek TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Sandhill Connextions	~1	~1	0.865811	0.554929
+固话或网络电话	Sandhill TEL Coop	~1	~1	0.865811	0.554929
+固话或网络电话	Sandwich Isles Communi	~1	~1	0.865811	0.554929
+固话或网络电话	Santa Rosa TEL Coop	~1	~1	0.865811	0.554929
+固话	Santa Rosa Telephone C	~1	~1	0.865811	0.554929
+固话或网络电话	Santel Communications 	~1	~1	0.865811	0.554929
+固话或网络电话	Satellink Paging	~1	~1	0.865811	0.554929
+固话或网络电话	Scandinavia TEL CO	~1	~1	0.865811	0.528504
+固话或网络电话	Scarsdale Security Sys	~1	~1	0.865811	0.554929
+固话或网络电话	Schaller TEL CO	~1	~1	0.865811	0.554929
+手机	Schuylkill Mobile Fone	~1	~1	0.842593	0.260389
+固话或网络电话	Scio Mutual TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Scott County TEL Coop	~1	~1	0.865811	0.554929
+固话	Scott County Telephone	~1	~1	0.865811	0.554929
+固话或网络电话	Scott Rice TEL CO DBA 	~1	~1	0.865811	0.554929
+固话或网络电话	Scott Sabo DBA Allpage	~1	~1	0.865811	0.554929
+固话或网络电话	Scranton TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	SCS Communications AND	~1	~1	0.865811	0.554929
+固话	Seamless Geoport Comm 	~1	~1	0.865811	0.554929
+固话或网络电话	Searsboro TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Secom	~1	~1	0.865811	0.554929
+固话或网络电话	Securesyscom	~1	~1	0.865811	0.554929
+固话或网络电话	SEI Data	~1	~1	0.865811	0.554929
+固话或网络电话	Selectpath	~1	~1	0.865811	0.554929
+固话或网络电话	Seneca TEL CO	~1	~1	0.865811	0.554929
+手机	Sequoia Wireless	~1	~1	0.842593	0.260389
+固话	Service Electric Telep	~1	~1	0.865811	0.554929
+固话或网络电话	Service TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Servpac Incorporated	~1	~1	0.865811	0.554929
+固话或网络电话	Sharon TEL CO	~1	~1	0.865811	0.554929
+固话	Sharon Telephone Compa	~1	~1	0.865811	0.554929
+固话或网络电话	Sharp Communication	~1	~1	0.865811	0.554929
+固话或网络电话	Shawnee TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Shawneelec	~1	~1	0.865811	0.554929
+固话或网络电话	Shelcomm	~1	~1	0.865811	0.528504
+固话	Shellsburg Cablevision	~1	~1	0.865811	0.554929
+固话或网络电话	Shenandoah TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Shentel Communications	~1	x1.5-3	0.865811	0.59539
+固话或网络电话	Sherwood Mutual TEL As	~1	~1	0.865811	0.554929
+固话或网络电话	Shiawassee TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Shidler TEL CO	~1	~1	0.865811	0.554929
+固话	Shoreham Telephone	~1	~1	0.865811	0.554929
+固话或网络电话	Sierra Communications	~1	~1	0.865811	0.554929
+固话或网络电话	Sierra TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Sigecom LLC DBA WOW In	~1	~1	0.865811	0.576123
+固话或网络电话	Silver Star TEL CO	~1	~1	0.865811	0.554929
+固话	Silver Star Telephone 	~1	~1	0.865811	0.554929
+固话或网络电话	Sioux Valley TEL DBA G	~1	~1	0.865811	0.554929
+固话或网络电话	Siren TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Siskiyou TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Siyeh Communications	~1	~1	0.865811	0.554929
+固话或网络电话	SJI	~1	~1	0.865811	0.554929
+固话或网络电话	Skybest Communications	~1	~1	0.865811	0.554929
+网络电话	Skye Telecom LLC DBA S	~1	~1	0.825719	0.612973
+固话或网络电话	Skyline TEL Membership	~1	~1	0.865811	0.554929
+固话或网络电话	Skyline Telecom	~1	~1	0.865811	0.554929
+固话或网络电话	Skyline Telecom Compan	~1	~1	0.865811	0.554929
+固话或网络电话	Sledge TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Sleepy EYE TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Slic Network Solutions	~1	~1	0.865811	0.554929
+固话或网络电话	Smart City Solutions I	~1	x1.5-3	0.865811	0.612982
+固话或网络电话	Smart City Telecom LLC	~1	~1	0.865811	0.528504
+固话	Smartcom Telephone	~1	x3+	0.865811	0.631388
+固话或网络电话	Smartedgenet	~1	~1	0.865811	0.554929
+手机	Smith Bagley INC DBA C	~1	~1	0.842593	0.260389
+固话	Smithville Comm INC DB	~1	~1	0.865811	0.554929
+固话或网络电话	Smithville TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Smithville Telecom	~1	~1	0.865811	0.554929
+固话	Snowcrest Telephone	~1	~1	0.865811	0.554929
+固话或网络电话	SO Central Rural Telec	~1	~1	0.865811	0.528504
+固话或网络电话	Sodtown Communications	~1	~1	0.865811	0.554929
+固话或网络电话	Somerset TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Somerset TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Sonic Telecom	~1	~1	0.865811	0.554929
+固话或网络电话	South Arkansas TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	South Canaan TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	South Carolina NET	~1	x3+	0.865811	0.545674
+固话或网络电话	South Carolina NET INC	~1	~1	0.865811	0.554929
+固话或网络电话	South Carolina Telecom	~1	~1	0.865811	0.587441
+固话或网络电话	South Central Comm -te	~1	~1	0.865811	0.554929
+固话或网络电话	South Central Communic	~1	~1	0.865811	0.554929
+固话	CenturyLink	~1	~1	0.865811	0.554929
+固话	CenturyLink	~1	~1	0.865811	0.554929
+固话或网络电话	South Central Utah TEL	~1	~1	0.865811	0.576123
+手机	South Central Wireless	~1	~1	0.842593	0.260389
+固话或网络电话	South Dakota Network	~1	~1	0.865811	0.554929
+固话	South Park Telephone C	~1	~1	0.865811	0.554929
+固话或网络电话	South Plains TEL Coop	~1	~1	0.865811	0.554929
+固话或网络电话	South Slope Coop TEL C	~1	~1	0.865811	0.554929
+固话	South Slope Cooperativ	~1	~1	0.865811	0.554929
+固话或网络电话	Southeast Mississippi 	~1	~1	0.865811	0.554929
+固话或网络电话	Southeast Nebraska Com	~1	~1	0.865811	0.554929
+固话或网络电话	Southeast TEL CO OF Wi	~1	~1	0.865811	0.554929
+固话或网络电话	Southeastern Indiana R	~1	~1	0.865811	0.554929
+固话或网络电话	Southern Communication	~1	~1	0.865811	0.554929
+固话或网络电话	Southern Kansas TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Southern Montana TEL C	~1	~1	0.865811	0.528504
+固话	Frontier	~1	/1.5-3	0.865811	0.438425
+固话或网络电话	Southern Ohio Commun S	~1	~1	0.865811	0.554929
+固话或网络电话	Southwest Arkansas TEL	~1	~1	0.865811	0.554929
+固话或网络电话	Southwest Michigan Com	~1	~1	0.865811	0.554929
+固话或网络电话	Southwest Minnesota Br	~1	~1	0.865811	0.554929
+固话或网络电话	Southwest Oklahoma TEL	~1	~1	0.865811	0.554929
+固话或网络电话	Southwest TEL Exch	~1	~1	0.865811	0.554929
+固话	Southwest Telephone Co	~1	~1	0.865811	0.554929
+固话或网络电话	Southwest Texas TEL CO	~1	~1	0.865811	0.554929
+固话	AT&T	~1	~1	0.865811	0.485237
+固话	AT&T	~1	x1.5-3	0.865811	0.545774
+固话或网络电话	Southwestern TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Spencer Municipal Comm	~1	~1	0.865811	0.554929
+固话或网络电话	Spok	~1	/3+	0.865811	0.504107
+固话或网络电话	Spring Grove Communica	~1	~1	0.865811	0.554929
+固话或网络电话	Spring Valley TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Springboard Telecom	~1	~1	0.865811	0.554929
+固话或网络电话	Springport TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Springville Coop TEL A	~1	~1	0.865811	0.554929
+固话或网络电话	Spruce Knob Seneca Roc	~1	~1	0.865811	0.554929
+固话或网络电话	SRT Communications	~1	/1.5-3	0.865811	0.554929
+固话或网络电话	SSi Micro	~1	~1	0.865811	0.554929
+固话或网络电话	ST John TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	ST Paul Coop TEL Assn	~1	~1	0.865811	0.554929
+固话或网络电话	ST Stephen TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Standing Rock Telecomm	~1	~1	0.865811	0.554929
+固话或网络电话	Stanton Telecom	~1	~1	0.865811	0.554929
+固话或网络电话	Star TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Star TEL Membership	~1	~1	0.865811	0.554929
+固话或网络电话	Starbuck TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Starpower Communicatio	~1	x1.5-3	0.865811	0.528504
+固话或网络电话	Starvision	~1	~1	0.865811	0.528504
+固话或网络电话	State Long Distance TE	~1	~1	0.865811	0.554929
+固话或网络电话	State TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	State TEL Long Dist CO	~1	~1	0.865811	0.554929
+固话或网络电话	Stayton Coop TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Steelville TEL Exch	~1	~1	0.865811	0.554929
+固话或网络电话	Stelle TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Stockbridge & Sherwood	~1	~1	0.865811	0.554929
+固话或网络电话	Stoneham Coop TEL CO	~1	~1	0.865811	0.554929
+手机	Stpcs Joint Venture	~1	~1	0.842593	0.351992
+固话或网络电话	Strasburg TEL CO	~1	~1	0.865811	0.576123
+固话或网络电话	Stratford Mutual TEL C	~1	~1	0.865811	0.554929
+固话或网络电话	Stratus Networks	~1	~1	0.865811	0.549935
+固话或网络电话	Sugar Valley TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Sully TEL Assn	~1	~1	0.865811	0.554929
+固话或网络电话	Summit TEL	~1	~1	0.865811	0.554929
+手机	T-Mobile	~1	~1	0.842593	0.339105
+固话或网络电话	Sunman Telecommunicati	~1	~1	0.865811	0.554929
+固话或网络电话	Sunset Fiber	~1	~1	0.865811	0.554929
+固话或网络电话	Super-net	~1	~1	0.865811	0.554929
+固话或网络电话	Superior Communication	~1	~1	0.865811	0.554929
+固话或网络电话	Superior TEL Coop	~1	~1	0.865811	0.554929
+固话或网络电话	Surry TEL Membership	~1	~1	0.865811	0.554929
+固话或网络电话	Swayzee TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Sweetser Rural TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Sycamore TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Syringa Networks	~1	~1	0.865811	0.554929
+固话	SaskTel	~1	~1	0.841249	0.554929
+手机	SaskTel	~1	~1	0.801265	0.260389
+固话	Shaw	~1	~1	0.873891	0.554929
+固话	Sogetel	~1	~1	0.872201	0.554929
+固话或网络电话	T K O Communications	~1	~1	0.865811	0.554929
+手机	T-Mobile	~1	~1	0.842593	0.447976
+固话或网络电话	T3 Communications	~1	~1	0.865811	0.612982
+固话	Table TOP Telephone Co	~1	~1	0.865811	0.554929
+固话或网络电话	Taconic TEL	~1	~1	0.865811	0.482547
+固话或网络电话	Tatum TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Taylor TEL Coop	~1	~1	0.865811	0.554929
+固话	Taylor Telephone Coop 	~1	~1	0.865811	0.554929
+固话	TBayTel	~1	~1	0.865811	0.554929
+固话或网络电话	TC Systems	~1	x1.5-3	0.865811	0.436619
+手机	TC Wireless	~1	~1	0.842593	0.260389
+固话或网络电话	TC3 Telecom	~1	~1	0.865811	0.554929
+固话或网络电话	TCA Communications LLC	~1	~1	0.865811	0.554929
+固话或网络电话	TDS Broadband Service	~1	~1	0.865811	0.554929
+固话或网络电话	TDS Metrocom	~1	~1	0.865811	0.576123
+固话或网络电话	TEC OF Jackson	~1	~1	0.865811	0.554929
+固话或网络电话	Tech COM	~1	~1	0.865811	0.554929
+固话或网络电话	Tekstar Communications	~1	~1	0.865811	0.554929
+固话或网络电话	TEL Service CO	~1	~1	0.865811	0.554929
+手机	Telalaska Cellular	~1	~1	0.842593	0.260389
+固话或网络电话	Telebeeper OF NEW Mexi	~1	~1	0.865811	0.554929
+手机	Telecom North America 	~1	~1	0.842593	0.260389
+固话或网络电话	Teleguam Holdings	~1	~1	0.865811	0.554929
+固话或网络电话	Telengy	~1	~1	0.865811	0.576123
+固话或网络电话	Telengy	~1	~1	0.865811	0.554929
+固话或网络电话	Telepak Networks	~1	~1	0.865811	0.629107
+固话	CenturyLink	~1	~1	0.865811	0.554929
+企业线路	AT&T 企业线	~1	/1.5-3	0.825719	0.62427
+企业线路	AT&T 企业线	~1	~1	0.825719	0.642162
+企业线路	AT&T 企业线	~1	/1.5-3	0.825719	0.735974
+企业线路	AT&T 企业线	~1	/1.5-3	0.825719	0.536496
+企业线路	AT&T 企业线	~1	/3+	0.825719	0.62427
+企业线路	AT&T 企业线	~1	~1	0.825719	0.62427
+企业线路	AT&T 企业线	~1	/1.5-3	0.825719	0.62427
+企业线路	AT&T 企业线	~1	~1	0.825719	0.557131
+企业线路	AT&T 企业线	~1	/1.5-3	0.825719	0.612973
+企业线路	AT&T 企业线	~1	/1.5-3	0.825719	0.62427
+企业线路	AT&T 企业线	~1	~1	0.825719	0.62427
+固话或网络电话	Telescan	~1	~1	0.865811	0.554929
+固话或网络电话	Teletouch Communicatio	~1	~1	0.865811	0.554929
+固话或网络电话	Telewise	~1	~1	0.865811	0.554929
+固话或网络电话	Teliax	~1	~1	0.865811	0.554929
+固话或网络电话	Telimize	~1	~1	0.865811	0.554929
+固话或网络电话	Tellico TEL CO	~1	~1	0.865811	0.554929
+网络电话	Telnyx	~1	x1.5-3	0.825719	0.558884
+固话或网络电话	Telstar Communications	~1	~1	0.865811	0.554929
+固话	TELUS	~1	~1	0.862304	0.554929
+固话或网络电话	TELUS	x1.5-3	~1	0.871937	0.554929
+手机	TELUS	~1	~1	0.856135	0.260389
+固话	TELUS	~1	~1	0.823931	0.554929
+固话或网络电话	Telxmedia	~1	~1	0.865811	0.554929
+固话或网络电话	Templeton TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Tenino TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Tennessee TEL CO	~1	~1	0.865811	0.528504
+固话或网络电话	Tenney TEL CO	~1	~1	0.865811	0.554929
+网络电话	Terra Nova	~1	/3+	0.825719	0.681376
+固话或网络电话	Terral TEL CO	~1	~1	0.865811	0.554929
+固话	Terril Telephone Coope	~1	~1	0.865811	0.554929
+固话或网络电话	Texas Communications	~1	~1	0.865811	0.554929
+固话	Windstream	~1	x1.5-3	0.865811	0.523943
+固话或网络电话	Thacker/grigsby TEL CO	~1	~1	0.865811	0.554929
+固话	THE Champaign Telephon	~1	~1	0.865811	0.554929
+固话	THE Easton Telephone C	~1	~1	0.865811	0.554929
+固话	THE EL Paso County Tel	~1	~1	0.865811	0.554929
+固话	THE Island Telephone C	~1	~1	0.865811	0.554929
+固话或网络电话	THE Voice Application 	~1	~1	0.865811	0.554929
+固话或网络电话	Three River Communicat	~1	~1	0.865811	0.554929
+固话或网络电话	Three River Telco	~1	~1	0.865811	0.554929
+手机	Thumb Cellular	~1	~1	0.842593	0.260389
+固话或网络电话	Tidewater Telecom	~1	~1	0.865811	0.482547
+固话或网络电话	Tier 2 Communications	~1	~1	0.865811	0.554929
+固话或网络电话	Time Warner Cble Info 	~1	~1	0.865811	0.554929
+固话或网络电话	Tipton TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Titonka TEL CO DBA Tit	~1	~1	0.865811	0.554929
+固话或网络电话	Tohono O'odham Utility	~1	~1	0.865811	0.554929
+固话或网络电话	Toledo TEL CO	~1	~1	0.865811	0.554929
+网络电话	Ton80 Communications	~1	x3+	0.825719	0.883495
+固话或网络电话	Tonica TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Topsham Communications	~1	~1	0.865811	0.554929
+固话或网络电话	Topsham TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Totah Communications	~1	~1	0.865811	0.554929
+固话或网络电话	Totelcom Communication	~1	~1	0.865811	0.554929
+固话或网络电话	Town OF Pineville DBA 	~1	~1	0.865811	0.554929
+固话或网络电话	Township TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Trans-cascades TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Transtelco	~1	~1	0.865811	0.554929
+固话或网络电话	Trenton TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	TRI TEL	~1	~1	0.865811	0.554929
+固话或网络电话	Tri-co Technologies LL	~1	~1	0.865811	0.554929
+固话或网络电话	Tri-county Communicati	~1	~1	0.865811	0.554929
+固话或网络电话	Tri-county TEL Assn	~1	~1	0.865811	0.554929
+固话或网络电话	Tri-county TEL CO	~1	~1	0.865811	0.576123
+固话或网络电话	Tri-county TEL Coop	~1	~1	0.865811	0.554929
+固话或网络电话	Tri-county TEL Members	~1	~1	0.865811	0.554929
+固话或网络电话	Triangle Communication	~1	~1	0.865811	0.554929
+固话或网络电话	Triangle TEL Coop Assn	~1	~1	0.865811	0.483943
+固话或网络电话	Trinity International	~1	~1	0.865811	0.554929
+固话或网络电话	Triotel Communications	~1	~1	0.865811	0.554929
+固话	Troy Cablevision	~1	~1	0.865811	0.554929
+固话	Trumansburg Telephone 	~1	~1	0.865811	0.554929
+固话或网络电话	Trustid	~1	x1.5-3	0.865811	0.523943
+固话或网络电话	Truvista Communication	~1	~1	0.865811	0.554929
+固话或网络电话	TSC Communications	~1	~1	0.865811	0.554929
+固话或网络电话	TSS Digital Services L	~1	~1	0.865811	0.554929
+固话	Tularosa Basin Telepho	~1	~1	0.865811	0.554929
+固话或网络电话	Tularosa Communication	~1	~1	0.865811	0.554929
+固话或网络电话	Turtle Mountain Commun	~1	~1	0.865811	0.576123
+固话或网络电话	TVC Albany INC DBA Fir	~1	x1.5-3	0.865811	0.629107
+固话	Spectrum	~1	~1	0.865811	0.439461
+网络电话	Twilio	~1	/1.5-3	0.825719	0.673278
+固话或网络电话	Twin Lakes Communicati	~1	~1	0.865811	0.554929
+固话或网络电话	Twin Lakes TEL Coop	~1	~1	0.865811	0.554929
+固话或网络电话	Twin Valley Communicat	~1	~1	0.865811	0.554929
+固话或网络电话	Twin Valley TEL	~1	~1	0.865811	0.576123
+固话或网络电话	Twin Valley-ulen TEL C	~1	~1	0.865811	0.554929
+固话或网络电话	Tychron Corporation	~1	~1	0.865811	0.554929
+网络电话	TekSavvy	~1	~1	0.850479	0.62427
+固话	Bell	~1	~1	0.910541	0.554929
+固话或网络电话	Telecommunications Xit	x1.5-3	~1	0.872973	0.554929
+固话	Telephone Drummond	~1	~1	0.865811	0.554929
+固话	Telephone Guevremont	~1	~1	0.872201	0.554929
+固话	Telephone Milot	~1	~1	0.872201	0.554929
+固话	Thunder Bay Telephone	~1	~1	0.865811	0.554929
+固话或网络电话	Tuckersmith Communicat	~1	~1	0.865811	0.554929
+固话或网络电话	U S Telepacific Corp D	~1	~1	0.865811	0.502899
+固话或网络电话	Ubta-ubet Communicatio	~1	~1	0.865811	0.554929
+固话或网络电话	Ucomtel	~1	~1	0.865811	0.554929
+固话或网络电话	Uintah Basin Electroni	~1	~1	0.865811	0.554929
+固话或网络电话	Union River TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Union Springs TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Union TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Union TEL CO DBA Golde	~1	~1	0.865811	0.554929
+固话	Union Telephone Compan	~1	/1.5-3	0.865811	0.554929
+手机	United Cellular & Pagi	~1	~1	0.842593	0.260389
+固话或网络电话	United Communications 	~1	~1	0.865811	0.554929
+固话或网络电话	United Farmers TEL CO	~1	~1	0.865811	0.554929
+手机	United States Cellular	~1	~1	0.842593	0.260389
+固话或网络电话	United TEL Assn	~1	~1	0.865811	0.554929
+固话	CenturyLink	~1	~1	0.865811	0.576123
+固话	CenturyLink	~1	~1	0.865811	0.576123
+固话	CenturyLink	~1	~1	0.865811	0.554929
+固话或网络电话	United TEL Mutual AID	~1	~1	0.865811	0.554929
+固话	CenturyLink	~1	~1	0.865811	0.59539
+固话	CenturyLink	~1	x1.5-3	0.865811	0.526025
+固话	United Telephone Compa	~1	~1	0.865811	0.554929
+固话	CenturyLink	~1	~1	0.865811	0.559207
+固话	CenturyLink	~1	~1	0.865811	0.504107
+固话或网络电话	United Utilities	~1	~1	0.865811	0.554929
+手机	United Wireless Commun	~1	~1	0.842593	0.260389
+固话或网络电话	United-kuc	~1	~1	0.865811	0.554929
+固话或网络电话	Unity TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	UP Fiber	~1	/1.5-3	0.865811	0.549935
+固话或网络电话	Upper Peninsula TEL CO	~1	~1	0.865811	0.554929
+固话	Upper Peninsula Teleph	~1	~1	0.865811	0.554929
+固话或网络电话	Upsala Coop TEL Assn	~1	~1	0.865811	0.554929
+固话或网络电话	US LEC OF Florida	~1	~1	0.865811	0.554929
+固话或网络电话	US LEC OF Georgia	~1	~1	0.865811	0.554929
+固话或网络电话	US LEC OF Maryland	~1	~1	0.865811	0.554929
+固话或网络电话	US LEC OF North Caroli	~1	~1	0.865811	0.554929
+固话或网络电话	US LEC OF Pennsylvania	~1	~1	0.865811	0.554929
+固话或网络电话	US LEC OF South Caroli	~1	~1	0.865811	0.554929
+固话或网络电话	US LEC OF Tennessee	~1	~1	0.865811	0.554929
+固话或网络电话	US LEC OF Virginina	~1	~1	0.865811	0.554929
+固话或网络电话	US Xchange OF Michigan	~1	~1	0.865811	0.554929
+固话或网络电话	Usfon	~1	~1	0.865811	0.549935
+固话或网络电话	Utelco	~1	~1	0.865811	0.528504
+固话或网络电话	Utility Telecom Group	~1	x1.5-3	0.865811	0.555123
+固话或网络电话	Val-ed Joint Venture L	~1	~1	0.865811	0.554929
+固话或网络电话	Valley Communications 	~1	~1	0.865811	0.554929
+固话或网络电话	Valley Connections	~1	~1	0.865811	0.554929
+固话或网络电话	Valley TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Valley TEL Coop	~1	~1	0.865811	0.576123
+固话或网络电话	Valley Telecom Coop As	~1	~1	0.865811	0.554929
+固话	Valley Telephone CO	~1	~1	0.865811	0.554929
+固话或网络电话	Valliant TEL CO	~1	~1	0.865811	0.554929
+固话	Windstream	~1	/1.5-3	0.865811	0.554929
+固话	Windstream	~1	~1	0.865811	0.576123
+固话	Windstream	~1	x1.5-3	0.865811	0.412784
+固话	Windstream	~1	~1	0.865811	0.559207
+固话	Windstream	~1	x1.5-3	0.865811	0.610664
+固话或网络电话	Valstar	~1	~1	0.865811	0.554929
+固话或网络电话	Valutel Communications	~1	~1	0.865811	0.576123
+固话或网络电话	VAN Buren TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	VAN Horne Coop TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Vanlue TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Vantage Telecom LLC DB	~1	~1	0.865811	0.576123
+固话或网络电话	Vaughnsville TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	VDL INC DBA Global Tel	~1	~1	0.865811	0.554929
+固话或网络电话	Velocity Networks OF K	~1	~1	0.865811	0.554929
+固话或网络电话	Ventura TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Venture Communications	~1	~1	0.865811	0.554929
+固话或网络电话	Venus TEL	~1	~1	0.865811	0.554929
+固话	Verizon	~1	/1.5-3	0.865811	0.629107
+固话	Verizon	~1	/1.5-3	0.865811	0.523882
+固话	Verizon	~1	/1.5-3	0.865811	0.407226
+固话	Verizon	~1	/1.5-3	0.865811	0.577942
+固话	Verizon	~1	/1.5-3	0.865811	0.307907
+固话	Verizon	~1	/1.5-3	0.865811	0.603943
+固话	Verizon	~1	~1	0.865811	0.554929
+固话	Verizon	~1	~1	0.865811	0.576123
+固话	Verizon	~1	/1.5-3	0.865811	0.53368
+固话	Verizon	~1	~1	0.865811	0.554929
+固话	Verizon	~1	~1	0.865811	0.467806
+固话	Verizon	~1	~1	0.865811	0.454665
+固话	Verizon	~1	~1	0.865811	0.314554
+固话	Vermont Telephone CO	~1	~1	0.865811	0.554929
+固话或网络电话	Vernon Communications 	~1	~1	0.865811	0.554929
+固话或网络电话	Vernon TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Vernon TEL Coop	~1	~1	0.865811	0.528504
+固话或网络电话	Versatel	~1	~1	0.865811	0.554929
+固话或网络电话	Vested Networks	~1	~1	0.865811	0.554929
+固话或网络电话	Vexus	~1	~1	0.865811	0.576123
+固话或网络电话	Viola Home TEL CO	~1	~1	0.865811	0.554929
+固话	Virgin Islands TEL Cor	~1	~1	0.865811	0.576123
+固话或网络电话	Virginia TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Vision CTS	~1	~1	0.865811	0.554929
+手机	Vitelcom Cellular	~1	~1	0.842593	0.260389
+固话或网络电话	Vivian TEL CO DBA Gold	~1	~1	0.865811	0.554929
+手机	T-Mobile	~1	~1	0.842593	0.313382
+固话或网络电话	Voip Innovations	~1	x1.5-3	0.865811	0.549935
+固话或网络电话	Volcano TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Volo Communications OF	~1	~1	0.865811	0.554929
+网络电话	Vonage	~1	~1	0.825719	0.479389
+固话或网络电话	Vtel Data Networks	~1	~1	0.865811	0.554929
+手机	Vtel Wireless	~1	~1	0.842593	0.260389
+固话或网络电话	VTX Communications	~1	~1	0.865811	0.576123
+手机或固话	Videotron	~1	~1	0.869375	0.260389
+固话或网络电话	W T Services	~1	~1	0.865811	0.554929
+固话或网络电话	Wabash Independent Net	~1	~1	0.865811	0.554929
+固话或网络电话	Wabash Mutual TEL CO	~1	~1	0.865811	0.554929
+固话	Wabash Mutual Telephon	~1	~1	0.865811	0.554929
+固话或网络电话	Wabash TEL Coop	~1	~1	0.865811	0.554929
+固话或网络电话	Waddell Solutions Grou	~1	~1	0.865811	0.554929
+固话	Waitsfield-fayston Tel	~1	~1	0.865811	0.554929
+固话或网络电话	Waldron TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Walnut Hill TEL CO	~1	~1	0.865811	0.528504
+固话	Walnut Telephone Compa	~1	~1	0.865811	0.554929
+固话或网络电话	Wamego TEL CO	~1	~1	0.865811	0.554929
+固话	WAR Telephone	~1	~1	0.865811	0.554929
+固话或网络电话	Warm Springs Telecommu	~1	~1	0.865811	0.554929
+固话或网络电话	Warren TEL CO	~1	~1	0.865811	0.554929
+固话	Warwick Valley Telepho	~1	~1	0.865811	0.554929
+固话或网络电话	Washington County Rura	~1	~1	0.865811	0.554929
+固话或网络电话	Waunakee TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Wauneta TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Wavecom Solutions Corp	~1	~1	0.865811	0.554929
+固话或网络电话	Wavenation	~1	x3+	0.865811	0.704665
+固话	Waverly Hall Telephone	~1	~1	0.865811	0.554929
+固话或网络电话	WEB Fire Communication	~1	~1	0.865811	0.554929
+固话或网络电话	Webb-dickens TEL	~1	~1	0.865811	0.554929
+固话或网络电话	Webster-calhoun Coop T	~1	~1	0.865811	0.554929
+固话	Webster-calhoun Teleph	~1	~1	0.865811	0.554929
+固话或网络电话	Wellman Coop TEL Assn	~1	~1	0.865811	0.554929
+固话或网络电话	Wes-tex Telecommunicat	~1	~1	0.865811	0.554929
+固话	Wes-tex Telephone Coop	~1	~1	0.865811	0.554929
+固话或网络电话	West Carolina Communic	~1	~1	0.865811	0.554929
+固话或网络电话	West Carolina Rural TE	~1	~1	0.865811	0.554929
+固话	CenturyLink	~1	~1	0.865811	0.554929
+固话	CenturyLink	~1	~1	0.865811	0.554929
+固话或网络电话	West Iowa TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	West Kentucky & Tennes	~1	~1	0.865811	0.554929
+固话或网络电话	West Kentucky Rural TE	~1	~1	0.865811	0.554929
+固话	West Kentucky Rural Te	~1	~1	0.865811	0.576123
+固话	West Kentucky Rural Te	~1	~1	0.865811	0.576123
+固话或网络电话	West Liberty TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	West Penobscot TEL & T	~1	~1	0.865811	0.554929
+固话或网络电话	West Plains Telecommun	~1	~1	0.865811	0.554929
+固话或网络电话	West Point TEL CO	~1	~1	0.865811	0.554929
+固话	West River Cooperative	~1	~1	0.865811	0.554929
+固话或网络电话	West River Telecommuni	~1	~1	0.865811	0.554929
+固话或网络电话	West River Telecommuni	~1	~1	0.865811	0.554929
+固话或网络电话	West Side TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	West Tennessee TEL CO	~1	~1	0.865811	0.576123
+固话或网络电话	West Texas Rural TEL C	~1	~1	0.865811	0.554929
+固话或网络电话	West Wisconsin Telcom 	~1	~1	0.865811	0.554929
+固话或网络电话	Westel	~1	~1	0.865811	0.554929
+固话或网络电话	Westelcom Network	~1	~1	0.865811	0.554929
+固话或网络电话	Western Iowa TEL Assn	~1	~1	0.865811	0.554929
+固话	Western Iowa Telephone	~1	~1	0.865811	0.554929
+固话或网络电话	Western Montana Commun	~1	~1	0.865811	0.554929
+固话或网络电话	Western NEW Mexico TEL	~1	~1	0.865811	0.554929
+固话或网络电话	Western TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Western Wahkiakum Coun	~1	~1	0.865811	0.554929
+固话或网络电话	Westgate Communication	~1	~1	0.865811	0.576123
+固话或网络电话	Westphalia Broadband	~1	~1	0.865811	0.554929
+固话或网络电话	Westphalia TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Westside Independent T	~1	~1	0.865811	0.554929
+固话或网络电话	WH Link	~1	~1	0.865811	0.554929
+固话或网络电话	Wheat State TEL	~1	~1	0.865811	0.554929
+固话或网络电话	Whidbey TEL CO	~1	~1	0.865811	0.528504
+固话或网络电话	Wichita Online	~1	~1	0.865811	0.554929
+网络电话	Wide Voice	~1	~1	0.825719	0.573533
+固话或网络电话	Wiggins TEL Assn	~1	~1	0.865811	0.554929
+固话或网络电话	Wikstrom TEL CO	~1	~1	0.865811	0.554929
+固话	Wikstrom Telephone Com	~1	~1	0.865811	0.554929
+固话	Wilderness Valley Tele	~1	~1	0.865811	0.554929
+固话或网络电话	Wilkes Communications	~1	~1	0.865811	0.576123
+固话或网络电话	Wilkes TEL & Elec CO	~1	~1	0.865811	0.576123
+固话或网络电话	Wilkes TEL Membership	~1	~1	0.865811	0.528504
+固话或网络电话	Willard TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Williston TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Wilson TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Wilton TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	WIN NET Telecommunicat	~1	~1	0.865811	0.554929
+固话或网络电话	Windkeeper Communicati	~1	~1	0.865811	0.554929
+固话	Windstream	~1	~1	0.865811	0.554929
+固话	Windstream	~1	~1	0.865811	0.554929
+固话	Windstream	~1	~1	0.865811	0.554929
+固话	Windstream	~1	~1	0.865811	0.554929
+固话	Windstream	~1	~1	0.865811	0.549935
+固话	Windstream	~1	~1	0.865811	0.554929
+固话	Windstream	~1	~1	0.865811	0.528504
+固话	Windstream	~1	~1	0.865811	0.554929
+固话	Windstream	~1	~1	0.865811	0.504481
+固话	Windstream	~1	~1	0.865811	0.528504
+固话	Windstream	~1	~1	0.865811	0.504481
+固话	Windstream	~1	~1	0.865811	0.554929
+固话	Windstream	~1	~1	0.865811	0.554929
+固话	Windstream	~1	~1	0.865811	0.559207
+固话	Windstream	~1	/1.5-3	0.865811	0.549935
+固话	Windstream	~1	~1	0.865811	0.528504
+固话	Windstream	~1	~1	0.865811	0.554929
+固话	Windstream	~1	/1.5-3	0.865811	0.576123
+固话	Windstream	~1	~1	0.865811	0.576123
+固话	Windstream	~1	~1	0.865811	0.549935
+固话	Windstream	~1	~1	0.865811	0.554929
+固话	Windstream	~1	/1.5-3	0.865811	0.633281
+固话	Windstream	~1	/1.5-3	0.865811	0.554929
+固话	Windstream	~1	~1	0.865811	0.554929
+固话	Windstream	~1	~1	0.865811	0.554929
+固话	Windstream	~1	~1	0.865811	0.576123
+固话	Windstream	~1	~1	0.865811	0.528504
+固话	Windstream	~1	~1	0.865811	0.549935
+固话	Windstream	~1	~1	0.865811	0.554929
+固话	Windstream	~1	~1	0.865811	0.569953
+固话	Windstream	~1	~1	0.865811	0.554929
+固话	Windstream	~1	~1	0.865811	0.554929
+固话	Windstream	~1	~1	0.865811	0.554929
+固话	Windstream	~1	~1	0.865811	0.580715
+固话	Windstream	~1	~1	0.865811	0.554929
+固话	Windstream	~1	~1	0.865811	0.528504
+固话	Windstream	~1	~1	0.865811	0.462441
+固话	Windstream	~1	~1	0.865811	0.520641
+固话	Windstream	~1	~1	0.865811	0.554929
+固话	Windstream	~1	~1	0.865811	0.504481
+固话	Windstream	~1	~1	0.865811	0.504481
+固话	Windstream	~1	~1	0.865811	0.482547
+手机	Windy City Cellular	~1	~1	0.842593	0.260389
+固话或网络电话	Winn TEL CO	~1	~1	0.865811	0.554929
+固话	Winn Telephone Company	~1	~1	0.865811	0.554929
+固话或网络电话	Winnebago Coop TEL Ass	~1	~1	0.865811	0.554929
+固话	Winnebago Cooperative 	~1	~1	0.865811	0.554929
+固话或网络电话	Winsted TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Winterhaven TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Winthrop TEL CO	~1	~1	0.865811	0.554929
+手机	Wireless Communication	~1	~1	0.842593	0.260389
+固话或网络电话	Wiretap Telecom	~1	~1	0.865811	0.554929
+固话	AT&T	~1	/1.5-3	0.865811	0.557746
+固话或网络电话	Wisconsin RSA #10 Limi	~1	~1	0.865811	0.554929
+固话或网络电话	Wittenberg TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Wolverine TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Wolverton TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Wood County TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Woodhull Community TEL	~1	~1	0.865811	0.554929
+固话或网络电话	Woodstock TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Woolstock Mutual TEL A	~1	~1	0.865811	0.554929
+固话或网络电话	Worldcell Solutions	~1	~1	0.865811	0.554929
+固话或网络电话	Worldnet Telecommunica	~1	~1	0.865811	0.554929
+固话或网络电话	Wow! Internet Cable AN	~1	~1	0.865811	0.569503
+固话或网络电话	WTC Communications	~1	~1	0.865811	0.554929
+固话或网络电话	WTC Technologies	~1	~1	0.865811	0.554929
+固话或网络电话	Wyandotte TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Wyoming Mutual TEL CO	~1	~1	0.865811	0.554929
+固话	Westman Media Cooperat	~1	~1	0.839836	0.554929
+固话	Westport Telephone Com	~1	~1	0.872201	0.554929
+固话	Westport Telephone Com	~1	~1	0.865811	0.554929
+固话	Wightman Communication	~1	~1	0.865811	0.554929
+固话	Wightman Telephone	~1	~1	0.865811	0.554929
+固话或网络电话	Xchange Telecom	~1	~1	0.865811	0.576123
+固话或网络电话	Xfone USA	~1	~1	0.865811	0.554929
+固话或网络电话	XIT Rural TEL Coop	~1	~1	0.865811	0.554929
+固话或网络电话	XIT Telecommunications	~1	~1	0.865811	0.528504
+固话或网络电话	XO Arizona	~1	~1	0.865811	0.554929
+固话或网络电话	XO California	~1	~1	0.865811	0.554929
+固话或网络电话	XO Colorado	~1	~1	0.865811	0.554929
+固话或网络电话	XO Communications Serv	~1	~1	0.865811	0.554929
+固话或网络电话	XO D C	~1	~1	0.865811	0.554929
+固话或网络电话	XO Florida	~1	~1	0.865811	0.554929
+固话或网络电话	XO Georgia	~1	~1	0.865811	0.554929
+固话或网络电话	XO Idaho	~1	~1	0.865811	0.554929
+固话或网络电话	XO Illinois	~1	~1	0.865811	0.554929
+固话或网络电话	XO Maryland	~1	~1	0.865811	0.554929
+固话或网络电话	XO Massachusets	~1	~1	0.865811	0.554929
+固话或网络电话	XO Minnesota	~1	~1	0.865811	0.554929
+固话或网络电话	XO Missouri	~1	~1	0.865811	0.554929
+固话或网络电话	XO Nevada	~1	~1	0.865811	0.554929
+固话或网络电话	XO NEW Jersey	~1	~1	0.865811	0.554929
+固话或网络电话	XO NEW York	~1	~1	0.865811	0.554929
+固话或网络电话	XO North Carolina	~1	~1	0.865811	0.554929
+固话或网络电话	XO Ohio	~1	~1	0.865811	0.554929
+固话或网络电话	XO Oregon	~1	~1	0.865811	0.554929
+固话或网络电话	XO Tennessee	~1	~1	0.865811	0.554929
+固话或网络电话	XO Texas	~1	~1	0.865811	0.554929
+固话或网络电话	XO Utah	~1	~1	0.865811	0.528504
+固话或网络电话	XO Virginia	~1	~1	0.865811	0.554929
+固话或网络电话	XO Washington	~1	~1	0.865811	0.554929
+固话或网络电话	Xtel Communications	~1	~1	0.865811	0.554929
+固话或网络电话	Yadkin Valley TEL Memb	~1	~1	0.865811	0.554929
+固话或网络电话	Yadkin Valley Telecom	~1	~1	0.865811	0.554929
+固话或网络电话	Ycom Networks	~1	~1	0.865811	0.554929
+固话或网络电话	Yelcot TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Yelcot Video Group	~1	~1	0.865811	0.554929
+固话或网络电话	Yeoman TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	YK Communications	~1	~1	0.865811	0.554929
+网络电话	magicJack	~1	/3+	0.825719	0.579214
+网络电话	magicJack	~1	/1.5-3	0.825719	0.62427
+固话或网络电话	Yorkstream Communicati	~1	~1	0.865811	0.554929
+固话或网络电话	Yucca Telecomm Systems	~1	~1	0.865811	0.554929
+固话或网络电话	Yukon TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Yukon-waltz TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Zcall COM	~1	~1	0.865811	0.554929
+固话或网络电话	Zenda TEL CO	~1	~1	0.865811	0.554929
+固话	Ziply Fiber Idaho LLC 	~1	~1	0.865811	0.554929
+固话	Ziply Fiber	~1	~1	0.865811	0.554929
+固话	Ziply Fiber Montana LL	~1	~1	0.865811	0.554929
+固话	Ziply Fiber Northwest 	~1	~1	0.865811	0.52891
+固话	Ziply Fiber Oregon LLC	~1	~1	0.865811	0.528504
+固话	Ziply Fiber Pacific LL	~1	~1	0.865811	0.554929
+固话或网络电话	Zippytech	~1	~1	0.865811	0.554929
+固话或网络电话	Zippytech Incorporated	~1	~1	0.865811	0.554929
+固话或网络电话	Zumbrota TEL CO	~1	~1	0.865811	0.554929
+固话或网络电话	Zayo	~1	~1	0.869895	0.554929

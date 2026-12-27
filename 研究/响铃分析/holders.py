@@ -1,0 +1,17 @@
+# Company names as filed with the numbering offices -> what kind of line it is, and a name people know.
+import re
+M=r"Wireless|Mobility|Fido|Freedom|Mobile|Videotron|CINGULAR|WIRELESS|CELLCO|T-MOBILE|METROPCS|OMNIPOINT|AERIAL|SUNCOM|SPRINT|CELLULAR|CRICKET|POWERTEL|VOICESTREAM|WESTERN PCS|TRITON|ALLTEL|BOOST SUBSCRIBERCO|STPCS|MOBILE|ELISKA|DISH"
+V=r"Iristel|Distributel|Fibernetics|Comwave|IXICA|ISP Telecom|Telehop|TekSavvy|Thinktel|VoIP|InnSysVoice|ExaTEL|Provincial Tel|ONVOY|BANDWIDTH|LEVEL 3|PAETEC|PEERLESS|TELNYX|TERRA NOVA|TELEPORT|MCIMETRO|INTELIQUENT|NEUTRAL TANDEM|COMMIO|SINCH|TWILIO|VONAGE|VOXBONE|PAC-WEST|PAC - WEST|GLOBAL CROSSING|BROADVOX|YMAX|MAGICJACK|IP HORIZON|HD CARRIER|BRIGHTLINK|SKYE|PILOT COMM|QUALITY VOICE|WIDE VOICE|ENTELEGENT|TON80|FRACTEL|NUSO|EXIANT|EON TELECOM|AIRUS|PEERING HUB|FIVE9|CORETEL|OOMA|RINGCENTRAL|DIALPAD|INTEGRATED PATH|CORE COMMUNICATIONS"
+FIXED=r"BELL|QWEST|VERIZON|FRONTIER|WINDSTREAM|VALOR|CENTURYLINK|CENTRAL TEL|BRIGHTSPEED|CONSOLIDATED|HAWAIIAN|ZIPLY|COMCAST|TWC|CHARTER|BHN|COX|CABLEVISION|CSC VOICE|CITIZENS|PUERTO RICO TEL|SOUTHERN NEW ENGLAND|AT&T|TELEPHONE|Bell|TELUS$|TELUS Quebec|Aliant|Telebec|MTS|SaskTel|Northwestel|Shaw|Rogers|Cogeco|Bragg|Execulink|Cooptel|CoopTel|Westman|Access Comm|Telephone|Cie|Compagn|Sogetel|Maskatel|Nexicom|TBayTel|Thunder Bay|CityWest|Wightman|Quadro|Eastlink"
+B=[(r"CINGULAR|AT&T",'AT&T'),(r"TELEPORT",'AT&T 企业线'),(r"MCIMETRO|MCI ",'Verizon 企业线'),(r"CELLCO|VERIZON|BELL ATLANTIC MOBILE",'Verizon'),(r"ONVOY|SINCH|INTELIQUENT|NEUTRAL TANDEM",'Sinch'),(r"METROPCS|T-MOBILE|OMNIPOINT|AERIAL|SUNCOM|POWERTEL|VOICESTREAM|ELISKA|SPRINT",'T-Mobile'),(r"BOOST",'Boost'),(r"BANDWIDTH",'Bandwidth'),(r"LEVEL 3|GLOBAL CROSSING",'Level 3'),(r"SOUTHWESTERN BELL|PACIFIC BELL|BELLSOUTH|ILLINOIS BELL|MICHIGAN BELL|OHIO BELL|INDIANA BELL|WISCONSIN BELL|NEVADA BELL",'AT&T'),(r"QWEST|CENTURYLINK|CENTRAL TEL",'CenturyLink'),(r"PAETEC",'Paetec'),(r"COMCAST",'Comcast'),(r"TWC|CHARTER|BHN",'Spectrum'),(r"TERRA NOVA",'Terra Nova'),(r"TELNYX",'Telnyx'),(r"COMMIO",'Commio'),(r"IP HORIZON",'IP Horizon'),(r"FRONTIER|CITIZENS|SOUTHERN NEW ENGLAND",'Frontier'),(r"WINDSTREAM|VALOR",'Windstream'),(r"BRIGHTSPEED",'Brightspeed'),(r"PEERLESS",'Peerless'),(r"YMAX",'magicJack'),(r"VONAGE",'Vonage'),(r"HD CARRIER",'HD Carrier'),(r"TWILIO",'Twilio'),
+ (r"Rogers Comm",'Rogers'),(r"Fido",'Fido'),(r"Bell West|Bell Canada|Bell Mobility|Bell Aliant|Aliant|Telebec|Northwestel|division of Bell",'Bell'),(r"MTS",'Bell MTS'),(r"TELUS",'TELUS'),(r"Shaw",'Shaw'),(r"Videotron",'Videotron'),(r"SaskTel",'SaskTel'),(r"Bragg",'Eastlink'),(r"Iristel",'Iristel'),(r"Distributel",'Distributel'),(r"Fibernetics",'Fibernetics'),(r"Comwave",'Comwave'),(r"IXICA",'IXICA'),(r"ISP Telecom",'ISP Telecom'),(r"TekSavvy",'TekSavvy'),(r"Zayo",'Zayo'),(r"Cogeco",'Cogeco')]
+def kind(co): return 'V' if re.search(V,co) else 'M' if re.search(M,co) else 'L'
+def brand(co):
+    for r,b in B:
+        if re.search(r,co): return b
+    s=re.sub(r"\s+(Inc|INC|LLC|Ltd|LTD|Ltee|L L C|CORP|Corporation|Corp|LP|LC)\.?$|\(.*?\)|,.*$",'',co).strip(); return ' '.join(w.capitalize() if w.isupper() and len(w)>3 else w for w in s.split())[:22]
+def line(co):   # words for the card
+    k=kind(co)
+    if re.search(r'Videotron',co): return '手机或固话'
+    if re.search(r'TELEPORT|MCIMETRO',co): return '企业线路'
+    return {'V':'网络电话','M':'手机'}.get(k) or ('固话' if re.search(FIXED,co) else '固话或网络电话')
