@@ -5,7 +5,7 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "0.1"
+    MARKETING_VERSION: "0.2"
     CURRENT_PROJECT_VERSION: "1"
     TARGETED_DEVICE_FAMILY: "1"
     CODE_SIGN_STYLE: Automatic
@@ -15,39 +15,43 @@ targets:
     platform: iOS
     sources: [App, Shared, Resources]
     settings:
-      base: { PRODUCT_BUNDLE_IDENTIFIER: ca.callertest.app }
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ca.callertest.app
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
     info:
       path: Generated/App-Info.plist
       properties:
         CFBundleDisplayName: 来电测试
-        NSSupportsLiveActivities: true
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        ITSAppUsesNonExemptEncryption: false
+        UIRequiresFullScreen: true
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        SharedKeychainGroup: $(AppIdentifierPrefix)ca.callertest.shared
+    entitlements:
+      path: Generated/App.entitlements
+      properties:
+        keychain-access-groups: [$(AppIdentifierPrefix)ca.callertest.shared]
     dependencies:
       - target: CallDir
-      - target: Live
   CallDir:
     type: app-extension
     platform: iOS
-    sources: [CallDir, Shared/LabelStore.swift, Resources]
+    sources: [CallDir, Shared, Resources]
     settings:
       base: { PRODUCT_BUNDLE_IDENTIFIER: ca.callertest.app.calldir }
     info:
       path: Generated/CallDir-Info.plist
       properties:
         CFBundleDisplayName: 来电测试
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        SharedKeychainGroup: $(AppIdentifierPrefix)ca.callertest.shared
         NSExtension:
           NSExtensionPointIdentifier: com.apple.callkit.call-directory
           NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).CallDirectoryHandler
-  Live:
-    type: app-extension
-    platform: iOS
-    sources: [Live, Shared/CallerActivity.swift]
-    settings:
-      base: { PRODUCT_BUNDLE_IDENTIFIER: ca.callertest.app.live }
-    info:
-      path: Generated/Live-Info.plist
+    entitlements:
+      path: Generated/CallDir.entitlements
       properties:
-        CFBundleDisplayName: 来电测试
-        NSExtension:
-          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+        keychain-access-groups: [$(AppIdentifierPrefix)ca.callertest.shared]

@@ -6,7 +6,6 @@ rows=c.sql(f"""with t as (select regexp_replace(ph,'[^0-9]','','g') d,trim(name)
  r as (select d,n,row_number() over(partition by d order by (n ilike '%atm%')::int, k desc, cf desc, length(n)) rn from t where length(d)=11 and length(n)>0)
  select d,n from r where rn=1 and regexp_matches(d,'^1(604|778|236|672|250|257|800|833|844|855|866|877|888)[2-9]') order by d""").fetchall()
 d={int(a):re.sub(r'\s+',' ',b)[:60] for a,b in rows}
-d[17372508034]='测试成功 Twilio 来电'
 ks=sorted(d)
 with open(out,'wb') as f:
     f.write(struct.pack('<I',len(ks)))

@@ -1,0 +1,56 @@
+name: testflight
+on:
+  push:
+    paths: ["测试应用/**", ".github/workflows/testflight.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: testflight
+defaults:
+  run: { working-directory: 测试应用 }
+env:
+  ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+  ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      team: ${{ steps.asc.outputs.TEAM_ID }}
+      ready: ${{ steps.asc.outputs.APP_EXISTS }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Register bundle IDs
+        id: asc
+        env: { ASC_KEY_P8: "${{ secrets.ASC_KEY_P8 }}" }
+        run: |
+          if [ -z "$ASC_KEY_P8" ] || [ -z "$ASC_KEY_ID" ] || [ -z "$ASC_ISSUER_ID" ]; then echo "No App Store Connect key yet, nothing to upload."; exit 0; fi
+          export ASC_KEY_PATH="$RUNNER_TEMP/asc.p8"; (umask 077; printf '%s\n' "$ASC_KEY_P8" > "$ASC_KEY_PATH")
+          trap 'rm -f "$ASC_KEY_PATH"' EXIT
+          python3 -m venv "$RUNNER_TEMP/v" && "$RUNNER_TEMP/v/bin/pip" -q install "pyjwt[crypto]"
+          "$RUNNER_TEMP/v/bin/python" tools/asc_setup.py
+  upload:
+    needs: prepare
+    if: needs.prepare.outputs.ready == 'yes'
+    runs-on: macos-26
+    timeout-minutes: 25
+    env:
+      TEAM_ID: ${{ needs.prepare.outputs.team }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Archive and upload to TestFlight
+        env: { ASC_KEY_P8: "${{ secrets.ASC_KEY_P8 }}" }
+        run: |
+          set -euo pipefail
+          key="$RUNNER_TEMP/asc.p8"; (umask 077; printf '%s\n' "$ASC_KEY_P8" > "$key"); trap 'rm -f "$key"' EXIT
+          brew install xcodegen >/dev/null && xcodegen generate
+          auth=(-allowProvisioningUpdates -authenticationKeyPath "$key" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID")
+          xcodebuild archive -project CallerTest.xcodeproj -scheme CallerTest -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath /tmp/CallerTest.xcarchive \
+            DEVELOPMENT_TEAM="$TEAM_ID" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" "${auth[@]}" | tail -25
+          python3 - <<'P'
+          import os, plistlib
+          plistlib.dump({"method": "app-store-connect", "destination": "upload", "testFlightInternalTestingOnly": True,
+                         "teamID": os.environ["TEAM_ID"]}, open("/tmp/export.plist", "wb"))
+          P
+          xcodebuild -exportArchive -archivePath /tmp/CallerTest.xcarchive -exportOptionsPlist /tmp/export.plist -exportPath /tmp/export "${auth[@]}" | tail -25

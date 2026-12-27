@@ -1,30 +1,10 @@
-name: build-test-app
+name: check-test-app
 on:
   push:
     paths: ["测试应用/**", ".github/workflows/build-test-app.yml"]
 permissions:
   contents: read
 jobs:
-  build:
-    runs-on: macos-26
-    timeout-minutes: 20
-    defaults:
-      run: { working-directory: 测试应用 }
-    steps:
-      - uses: actions/checkout@v4
-      - run: xcodebuild -version && brew install xcodegen && xcodegen generate
-      - name: Build for iPhone, unsigned
-        run: |
-          set -o pipefail
-          xcodebuild -project CallerTest.xcodeproj -scheme CallerTest -configuration Release \
-            -destination 'generic/platform=iOS' -derivedDataPath /tmp/dd \
-            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build | grep -E "error|warning: |BUILD" || true
-          test -d /tmp/dd/Build/Products/Release-iphoneos/CallerTest.app
-          mkdir -p /tmp/out/Payload
-          cp -R /tmp/dd/Build/Products/Release-iphoneos/CallerTest.app /tmp/out/Payload/
-          cd /tmp/out && zip -qr CallerTest.ipa Payload && ls -la CallerTest.ipa && find Payload -name '*.appex'
-      - uses: actions/upload-artifact@v4
-        with: { name: CallerTest-ipa, path: /tmp/out/CallerTest.ipa }
   simulate:
     runs-on: macos-26
     timeout-minutes: 20
@@ -32,25 +12,22 @@ jobs:
       run: { working-directory: 测试应用 }
     steps:
       - uses: actions/checkout@v4
-      - run: brew install xcodegen && xcodegen generate
-      - name: Run on a simulated iPhone and take screenshots
+      - run: brew install xcodegen >/dev/null && xcodegen generate
+      - name: Run on a simulated iPhone
         run: |
           set -euo pipefail
           mkdir -p /tmp/shots
-          dev=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if 'iPhone' in x['name'] and 'Pro' in x['name']][-1])")
+          dev=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if 'iPhone' in x['name']][-1])")
           xcrun simctl boot "$dev"
           xcodebuild -project CallerTest.xcodeproj -scheme CallerTest -configuration Debug \
-            -destination "id=$dev" -derivedDataPath /tmp/dd build | tail -3
+            -destination "id=$dev" -derivedDataPath /tmp/dd build | grep -E "error:|warning: [^M]|BUILD" || true
           xcrun simctl bootstatus "$dev" -b | tail -1
           xcrun simctl install "$dev" /tmp/dd/Build/Products/Debug-iphonesimulator/CallerTest.app
-          xcrun simctl launch "$dev" ca.callertest.app
-          sleep 12
-          xcrun simctl io "$dev" screenshot /tmp/shots/1-app.png
-          xcrun simctl launch "$dev" com.apple.Preferences
-          sleep 8
-          xcrun simctl io "$dev" screenshot /tmp/shots/2-island.png
-          xcrun simctl spawn "$dev" launchctl list | grep -i callertest || echo "app process not listed"
-          xcrun simctl spawn "$dev" defaults read ca.callertest.app || true
+          xcrun simctl launch --stdout=/tmp/shots/log.txt "$dev" ca.callertest.app
+          for i in $(seq 1 15); do grep -q "CHECK done" /tmp/shots/log.txt && break; sleep 2; done
+          xcrun simctl io "$dev" screenshot /tmp/shots/app.png
+          cat /tmp/shots/log.txt
+          grep -q "CHECK done" /tmp/shots/log.txt && ! grep -q "CHECK FAILED" /tmp/shots/log.txt
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: screenshots, path: /tmp/shots }
+        with: { name: check, path: /tmp/shots }
