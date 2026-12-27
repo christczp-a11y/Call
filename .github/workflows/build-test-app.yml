@@ -53,11 +53,19 @@ jobs:
         continue-on-error: true
         timeout-minutes: 9
         run: |
+          xcrun simctl spawn "$dev" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true
+          # Turns every file the test writes into a notice, as if a call came in.
+          ( while sleep 0.2; do for f in /tmp/shots/push-*.json; do
+              [ -f "$f" ] || continue
+              echo "$(date +%T) $f $(xcrun simctl push "$dev" ca.callertest.app "$f" 2>&1)" >> /tmp/shots/push.log; mv "$f" "${f%.json}.sent"
+            done; done ) & sender=$!
           xcodebuild -project CallerTest.xcodeproj -scheme CallerTest -destination "id=$dev" -derivedDataPath /tmp/dd \
             test-without-building > /tmp/shots/uitest.log 2>&1 && ok=1 || ok=0
-          grep -E "error:|REFUSED|Test Case" /tmp/shots/uitest.log | cut -c1-260 | tail -25
+          kill $sender
+          grep -E "error:|SHOWN|NOT FOUND|FAILED|Test Case" /tmp/shots/uitest.log | cut -c1-300 | tail -40
+          cat /tmp/shots/push.log || true
           # Why the system refused, if it did: its own log about this app, and crash reports.
-          xcrun simctl spawn "$dev" log show --last 6m --info --style compact --predicate 'process IN {"Shortcuts","siriactionsd","linkd","CallerTest","BackgroundShortcutRunner"} OR eventMessage CONTAINS[c] "callertest"' > /tmp/shots/system.log 2>&1 || true
+          xcrun simctl spawn "$dev" log show --last 8m --info --style compact --predicate 'process IN {"Shortcuts","siriactionsd","linkd","CallerTest","BackgroundShortcutRunner"} OR eventMessage CONTAINS[c] "callertest"' > /tmp/shots/system.log 2>&1 || true
           find ~/Library/Logs/DiagnosticReports "$HOME/Library/Developer/CoreSimulator/Devices/$dev/data/Library/Logs/CrashReporter" -name "*.ips" -mmin -15 -exec cp {} /tmp/shots/ \; 2>/dev/null || true
           ls -la /tmp/shots | awk '{print $5, $9}' | tail -60
           [ "$ok" = 1 ]

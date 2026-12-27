@@ -1,5 +1,6 @@
 import BackgroundTasks
 import SwiftUI
+import UserNotifications
 
 @main
 struct CallerTestApp: App {
@@ -104,6 +105,8 @@ struct HomeView: View {
         .task {
             model.reload()
             #if targetEnvironment(simulator)
+            // On the build machine this app plays the Phone app: it has to be allowed to show notices.
+            if UserDefaults.standard.bool(forKey: "notices") { _ = try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]); return }
             await SelfCheck.run()
             model.reload()
             if let number = UserDefaults.standard.string(forKey: "typed") { model.typed = number }
