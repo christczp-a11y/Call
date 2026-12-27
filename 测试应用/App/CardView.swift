@@ -141,7 +141,7 @@ struct CardView: View {
         VStack(alignment: .leading, spacing: 0) {
             if !card.number.isEmpty {
                 HStack {
-                    Text(card.parts.count > 1 ? say("按号码推算，号码可伪造", "Worked out from the number, which can be faked") : say("号码可以伪造", "Numbers can be faked"))
+                    Text(card.parts.count > 1 ? say("按号码推算，号码可伪造", "From the number, which can be faked") : say("号码可以伪造", "Numbers can be faked"))
                     Spacer()
                     if card.rows.contains(where: { !$0.times.isEmpty }) { Text(say("骚扰号里多常见", "How common in spam")) }
                 }

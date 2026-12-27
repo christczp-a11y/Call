@@ -37,7 +37,7 @@ def compose(n,t,name=None,calls=1,today=1,en=0,flag=0):
     elif dead: head,sub=L('这个号段没人在用','Nobody has this number'),L('没分给任何电话公司，多半是伪造的','Not given to any phone company; likely faked')
     elif pager: head,sub=L('寻呼机的号码','The number of a pager'),L('寻呼机打不出电话，可能是伪造的','Pagers cannot call; it may be faked')
     elif f['own30']>=3: head,sub=L(f'这个号码 30 天被投诉 {f["own30"]} 次',f'{f["own30"]} complaints in 30 days'),''
-    elif name: head,sub=name,[L('地图资料这样登记','As listed on the map'),L('骗子常冒用这类号码','Scammers often copy numbers like this'),L('政府名单这样登记','As listed in a public register'),L('政府电话簿这样登记，骗子常冒用','Government line, often faked by scammers')][flag]
+    elif name: head,sub=name,L('号码是它的，打来的未必是它','Their number, but maybe not their call') if top==0 and flag in (0,2) else [L('地图资料这样登记','As listed on the map'),L('骗子常冒用这类号码','Scammers often copy numbers like this'),L('政府名单这样登记','As listed in a public register'),L('政府电话簿这样登记，骗子常冒用','Government line, often faked by scammers')][flag]
     elif top==0 and p[0]>=.5: head,sub=(L('可能是骚扰推销','Could be telemarketing') if b[0]<7 else L(('九成以上' if p[0]>=.95 else DIG[b[0]]+'成')+'像骚扰推销','Likely telemarketing')),''
     elif b[top]<5 or top==0 or (seg=='TF' and b[top]==5): head,sub=(L('推销或客服，各一半','Telemarketing or support') if seg=='TF' else L('三种都有可能','Could be any of these')),''
     else: head,sub=L(('九成以上' if p[top]>=.95 else DIG[b[top]]+'成')+'像'+('公司客服' if seg=='TF' else ['','店家或公司','私人电话'][top]),['','Likely a business','Likely a person'][top]),''

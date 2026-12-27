@@ -167,7 +167,7 @@ struct NumberFacts {
 
         // 0. What the web said.
         var looked: Bool?, lookUp: [Row] = [], blamed = (host: "", times: 0)       // true = somebody names the owner, false = nobody does, nil = no answer, or none to rely on; blamed: what a site that collects reports says
-        var owner: (name: String, headline: String, note: String)?, imitated = false       // imitated: the owner is of a kind whose numbers scammers like to copy
+        var owner: (name: String, headline: String, note: String)?, imitated = false, site = ""       // imitated: the owner is of a kind whose numbers scammers like to copy; site: the page that names the owner
         if listed == nil, official == nil, let online {
             let ordinary = (prior.1 * Self.printed.shop + prior.2 * Self.printed.person) / (prior.1 + prior.2)
             func row(_ value: String) -> Row {
@@ -176,11 +176,12 @@ struct NumberFacts {
             switch online {
             case .web(let t):
                 looked = t.sites > 0
-                var found = t.sites == 0 ? say("没有网页写它是谁", "Nobody names it") : say("\(t.host ?? "") 上有它", "On \(t.host ?? "")")
+                var found = t.sites == 0 ? say("没有网页写它是谁", "Nobody names it") : say("\(t.host ?? "") 上有它", "\(t.host ?? "") lists it")
                 if let name = t.name, let host = t.host {
                     switch lent(name, t) {
                     case nil:
                         owner = (name, name, t.own ? say("它的网站印着这个号码：", "Printed on its website: ") + host : say("网上这样写：", "As written on ") + host)
+                        site = host
                         found = say("\(t.sites) 个网站写着它", t.sites == 1 ? "1 site names it" : "\(t.sites) sites name it")
                     case true?:
                         owner = (name, name, say("骗子常冒用这类号码", "Scammers often copy numbers like this"))
@@ -196,7 +197,7 @@ struct NumberFacts {
                 looked = true
                 imitated = lent(name, WebTrace()) != nil
                 owner = (name, name, imitated ? say("苹果地图这样登记，骗子常冒用", "On Apple Maps, often copied by scammers") : say("苹果地图这样登记", "As listed on Apple Maps"))
-                lookUp = [row(say("苹果地图上有它", "On Apple Maps"))]
+                lookUp = [row(say("苹果地图上有它", "Apple Maps lists it"))]
             case .failed: lookUp = [row(say("没连上", "No connection"))]
             case .asking: lookUp = [row(say("正在查", "Looking"))]
             }
@@ -216,13 +217,22 @@ struct NumberFacts {
             // Three reports or more on such a site weigh no more than one complaint in our own table: what they are really worth is not measured.
             if mine.year > 0 { s += mine.year == 1 ? 4.0 : 5.3 } else if blamed.times >= 3 { s += 4.0 }
             if listed != nil || vouched { s += group == "biz" ? -3.4 : 1.6 }
-            if let looked { let p = Self.printed, own = group == "biz" ? p.shop : p.person; s += looked ? log(p.spam / own) : log((1 - p.spam) / (1 - own)) }
+            if let looked {
+                // One complaint against a number whose owner is known: in half a year of real complaints only 1.3 times as common in spam as among shops (joint.py). Multiplying the two clues as if they had nothing to do with each other gives 5 to 6; so the owner then counts as much as one on the map.
+                // Toll-free numbers: 4 times, which multiplying gets right. From the second complaint on: 20 times and more, right as well.
+                let p = Self.printed, own = group == "biz" ? p.shop : p.person, once = !tollFree && (mine.year == 1 || (mine.year == 0 && blamed.times >= 3))
+                s += !looked ? log((1 - p.spam) / (1 - own)) : once ? (group == "biz" ? -3.4 : 1.6) : log(p.spam / own)
+            }
             return s
         }
 
         // 2. Three shares that add up to one.
         let shopPart = prior.1 * exp(-(score("biz") ?? 0)), personPart = tollFree ? 0 : prior.2 * exp(-(score("ppl") ?? 0)), all = prior.0 + shopPart + personPart
         let p = [prior.0 / all, shopPart / all, personPart / all], top = p[1] > p[0] ? (p[2] > p[1] ? 2 : 1) : (p[2] > p[0] ? 2 : 0), t = Self.tenths(p)
+
+        // A known owner over mostly black squares: the card says how both can be true, and the row says where the name stands.
+        let doubted = top == 0 && !imitated && (owner.map { $0.headline == $0.name } ?? (listed.map { !$0.source.copied } ?? false)), doubt = say("号码是它的，打来的未必是它", "Their number, but maybe not their call")
+        if doubted, !site.isEmpty { lookUp[0] = Row(label: lookUp[0].label, value: say("\(site) 上有它", "\(site) lists it"), times: lookUp[0].times) }
 
         // 3. Words.
         let missing = known == nil || (region == .ca && b == nil && !prefixes.contains(prefix))
@@ -244,13 +254,12 @@ struct NumberFacts {
         else if let listed {
             headline = listed.name
             switch listed.source {
-            case .map: note = say("地图资料这样登记", "As listed on the map")
+            case .map, .register: note = doubted ? doubt : listed.source == .map ? say("地图资料这样登记", "As listed on the map") : say("政府名单这样登记", "As listed in a public register")
             case .mapCopied: note = say("骗子常冒用这类号码", "Scammers often copy numbers like this")
-            case .register: note = say("政府名单这样登记", "As listed in a public register")
             case .directory: note = say("政府电话簿这样登记，骗子常冒用", "Government line, often faked by scammers")
             }
         }
-        else if let owner { headline = owner.headline; note = owner.note }
+        else if let owner { headline = owner.headline; note = doubted ? doubt : owner.note }
         else if blamed.times >= 3 { headline = say("网上有 \(blamed.times) 次举报", "\(blamed.times) reports online"); note = say("记在 ", "Listed on ") + blamed.host }
         // For toll-free numbers "nobody names it" alone lifts many an honest company over one half, so the word comes a little later there.
         else if top == 0, p[0] >= (tollFree && looked != nil ? 0.6 : 0.5) { headline = t[0] < 7 ? say("可能是骚扰推销", "Could be telemarketing") : say(Self.share(p[0], t[0]) + "像骚扰推销", "Likely telemarketing"); note = "" }
