@@ -4,6 +4,8 @@ import UIKit
 /// The tables that come with the app, plus the complaint list that the phone extends by itself.
 enum Library {
     static let folder = Bundle.main.url(forResource: "Data", withExtension: nil)!
+    /// How many numbers this phone can name, or knows a web page of, without a connection.
+    static let known = (try? NameList(file: folder.appending(path: "names.bin")))?.count
     private static let own = URL.applicationSupportDirectory.appending(path: "complaints.bin")
 
     /// The newer of the list that came with the app and the one this phone has extended.
@@ -28,14 +30,15 @@ final class Analyst {
     /// Numbers from outside North America; opened only when one rings.
     private lazy var world = try? World(folder: Library.folder.appending(path: "world"))
 
-    init(english: Bool) throws {
-        facts = try NumberFacts(folder: Library.folder, complaints: Library.complaints(), english: english)
-        names = try? NameList(file: Library.folder.appending(path: "names.bin"))
+    /// `home`: the provinces the phone is in, read off its clock. It stays on the phone like everything else. `book`: false leaves the list of owners closed, for tests of what the web brings.
+    init(english: Bool, home: Set<String>? = NumberFacts.home(), book: Bool = true) throws {
+        facts = try NumberFacts(folder: Library.folder, complaints: Library.complaints(), english: english, home: home)
+        names = book ? try? NameList(file: Library.folder.appending(path: "names.bin")) : nil
     }
 
-    /// The number to ask the web about. Nil where that would be pointless: the owner is known, nobody can hold the number, or there is none.
+    /// The number to ask the web about. Nil where that would be pointless: the owner's name is known, nobody can hold the number, or there is none.
     func question(_ reading: Caller.Reading) -> String? {
-        guard case .number(let digits) = reading.caller, !reading.missed, names?.entry(for: digits) == nil, facts.asks(digits) else { return nil }
+        guard case .number(let digits) = reading.caller, !reading.missed, (names?.entry(for: digits)?.source ?? .seen) == .seen, facts.asks(digits) else { return nil }
         return digits
     }
 

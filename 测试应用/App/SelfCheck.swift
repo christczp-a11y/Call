@@ -66,7 +66,7 @@ enum SelfCheck {
     private static func compare() throws {
         let list = try Complaints(data: Data(contentsOf: Library.folder.appending(path: "complaints.bin"))), now = Date(timeIntervalSince1970: 1_798_481_100)
         let names = try NameList(file: Library.folder.appending(path: "names.bin")), world = try World(folder: Library.folder.appending(path: "world"))
-        let facts = try [false, true].map { try NumberFacts(folder: Library.folder, complaints: list, today: 2553, english: $0) }
+        let facts = try [false, true].map { try NumberFacts(folder: Library.folder, complaints: list, today: 2553, english: $0, home: NumberFacts.home(TimeZone(identifier: $0 ? "America/Toronto" : "America/Vancouver")!)) }
         let lines = try String(contentsOf: documents.appending(path: "cases.tsv"), encoding: .utf8).split(separator: "\n")
         var wrong = 0, clocks = 0, tallest = (CGFloat(0), "")
         for l in lines {
@@ -105,7 +105,7 @@ enum SelfCheck {
     }
 
     private static func draw() throws {
-        let folder = documents.appending(path: "cards"), facts = try [false, true].map { try Analyst(english: $0) }
+        let folder = documents.appending(path: "cards"), facts = try [false, true].map { try Analyst(english: $0, home: [$0 ? "ON" : "BC"]) }, bare = try [false, true].map { try Analyst(english: $0, home: ["BC"], book: false) }
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         let texts = ["(236) 709-0043", "(217) 863-7204", "(604) 228-1533", "(604) 646-9999", "(604) 717-3321", "(833) 977-8287", "(604) 555-0142", "(888) 920-4401", "(876) 555-0123", "+44 20 7946 0958", "+222 45 25 10 10",
                      "No Caller ID", "Unknown", "Mom", "(604) 681-0137", "(672) 255-0137", "(855) 433-0137", "911", "(604) 875-4111\nLikely Spam"]
@@ -123,7 +123,7 @@ enum SelfCheck {
                                                                     ("map", .map("Eagleson Place Physiotherapy and Sports Clinic"), grey), ("bank", .map("RBC Royal Bank"), grey)]
             for (name, online, map) in answers {
                 for label in ["", "\nLikely Spam"] {
-                    let card = facts[english ? 1 : 0].card(Caller.read("(613) 663-4560" + label), calls: 2, today: 2, online: online)
+                    let card = bare[english ? 1 : 0].card(Caller.read("(613) 663-4560" + label), calls: 2, today: 2, online: online)
                     try picture((english ? "en-" : "zh-") + name + (label.isEmpty ? "" : "-label"), card, english, map)
                 }
             }
@@ -139,8 +139,8 @@ enum SelfCheck {
 
     /// Asks the real services the way a ring does. This machine shares its address with many others: a refusal is written down and is no fault of the app.
     private static func look() async throws {
-        let analyst = try Analyst(english: false)
-        check("the web is not asked about a known owner, an unused number or a hidden one", ["(604) 717-3321", "(604) 555-0142", "No Caller ID", "+44 20 7946 0958"].allSatisfy { analyst.question(Caller.read($0)) == nil })
+        let full = try Analyst(english: false), analyst = try Analyst(english: false, home: nil, book: false)       // without the book, or its next edition knows these companies and nothing is left to ask
+        check("the web is not asked about a known owner, an unused number or a hidden one", ["(604) 717-3321", "(604) 555-0142", "No Caller ID", "+44 20 7946 0958"].allSatisfy { full.question(Caller.read($0)) == nil })
         for (name, text) in [("web", "(613) 663-4560"), ("map", "(604) 267-9952"), ("nobody", "(236) 709-0043")] {
             let reading = Caller.read(text)
             guard let digits = analyst.question(reading) else { check("\(text) is worth asking", false); continue }

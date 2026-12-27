@@ -259,7 +259,7 @@ struct WebTrace: Equatable {
         String(String.UnicodeScalarView(text.unicodeScalars.filter { !(0x200B...0x200F).contains($0.value) && $0.value != 0xFEFF && $0.value != 0xAD })).replacingOccurrences(of: "&amp;", with: "&").replacingOccurrences(of: "&#39;", with: "'")
     }
     private static func fold(_ text: String) -> String { text.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: Locale(identifier: "en")).lowercased() }
-    private static func words(_ text: String) -> [String] { fold(text).split { !$0.isLetterOrDigit }.map(String.init) }
+    static func words(_ text: String) -> [String] { fold(text).split { !$0.isLetterOrDigit }.map(String.init) }
 
     /// How much of a web address the beginnings of these words spell out, in order: "uvic" is all of "University of Victoria".
     static func cover(_ label: String, _ name: String) -> Double {

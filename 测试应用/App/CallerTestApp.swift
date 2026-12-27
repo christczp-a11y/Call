@@ -215,6 +215,9 @@ struct HomeView: View {
                 let day = list.until.formatted(.dateTime.month().day().locale(Locale(identifier: model.english ? "en_CA" : "zh_CN")))
                 Text(say("骚扰投诉更新到 \(day)，\(list.count.formatted()) 条，存在手机里。", "Complaints up to \(day): \(list.count.formatted()), kept on this phone.")).font(.system(size: 15)).padding(.vertical, 10)
             }
+            if let known = Library.known {
+                Text(say("认得 \(known.formatted()) 个号码的主人或网页：公开地图、政府名单、店家自己的网站。都在手机里查，不用上网。", "Knows the owner or web page of \(known.formatted()) numbers, from the open map, public lists and companies' own websites. All on this phone, no connection needed.")).font(.system(size: 15)).padding(.bottom, 10)
+            }
             if let problem = model.problem { Text(problem).font(.system(size: 15, weight: .semibold)).padding(.bottom, 10) }
             Button(model.updating ? say("正在更新", "Updating") : say("现在更新", "Update now")) { Task { await model.update(force: true) } }
                 .font(.system(size: 15, weight: .semibold)).underline().disabled(model.updating)

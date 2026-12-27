@@ -2,7 +2,7 @@ import Foundation
 // The app's own check without the drawing: usage: r PACK PACKWORLD CASES. Prints every card that differs from the reference program.
 let a = CommandLine.arguments, folder = URL(fileURLWithPath: a[1]), now = Date(timeIntervalSince1970: 1_798_481_100)
 let list = try Complaints(data: Data(contentsOf: folder.appendingPathComponent("complaints.bin"))), names = try NameList(file: folder.appendingPathComponent("names.bin")), world = try World(folder: URL(fileURLWithPath: a[2]))
-let facts = try [false, true].map { try NumberFacts(folder: folder, complaints: list, today: 2553, english: $0) }
+let facts = try [false, true].map { try NumberFacts(folder: folder, complaints: list, today: 2553, english: $0, home: NumberFacts.home(TimeZone(identifier: $0 ? "America/Toronto" : "America/Vancouver")!)) }
 var wrong = 0, clocks = 0, marked = 0
 let lines = try String(contentsOf: URL(fileURLWithPath: a[3]), encoding: .utf8).split(separator: "\n")
 for l in lines {

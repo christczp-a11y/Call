@@ -29,7 +29,5 @@ for n,o in reg.items():
 k1=len(R)
 for n,o in D.items():
     if re.fullmatch('[2-9][0-9]{2}[2-9][0-9]{6}',n): R[n]=(dep(o),3)
-k=array.array('Q'); o=array.array('I'); f=bytearray(); b=bytearray()
-for n in sorted(R): nm,g=R[n]; k.append(int(n)); o.append(len(b)); f.append(g); b+=re.sub(r'\s+',' ',nm).encode()[:120].decode('utf8','ignore').encode()
-o.append(len(b)); open('pack/names.bin','wb').write(struct.pack('<Q',len(R))+k.tobytes()+o.tobytes()+bytes(f)+bytes(b))
-import collections; print('map',k0,'with registers',k1,'with the federal directory',len(R),'flags',collections.Counter(f),'bytes',8+len(R)*13+4+len(b),round(time.time()-t0,1))
+open('soc/names_ca.tsv','w').write(''.join(n+chr(9)+re.sub(r'\s+',' ',R[n][0]).strip()+chr(9)+str(R[n][1])+chr(10) for n in sorted(R)))
+import collections; print('map',k0,'with registers',k1,'with the federal directory',len(R),collections.Counter(v[1] for v in R.values()),round(time.time()-t0,1))

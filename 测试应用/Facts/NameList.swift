@@ -1,30 +1,92 @@
 import Foundation
 
-/// Names from the map and from public government lists, sorted by number: UInt64 count, UInt64 numbers, UInt32 offsets (one more than the numbers), UInt8 flags, UTF-8 text.
+/// Who holds a number: names from the map, from public government lists, and from companies' own websites. Made by book.py.
+///
+/// "BOK2", then UInt32: numbers, six-digit beginnings, checkpoints, bytes of text. Then, one after the other:
+/// UInt32 per beginning, sorted; UInt32 first number of each beginning, and one more; UInt32 where the text of every 32nd number starts; UInt16 last four digits; UInt8 source and flags; UInt8 length of the text;
+/// 255 pieces of 8 bytes and their 255 lengths; the text. One byte of text stands for a piece of up to eight letters, 255 for the letter that follows.
 struct NameList {
     enum Source: UInt8 {
         case map, mapCopied, register, directory
+        /// The company's own website prints the number.
+        case site
+        /// Some website prints the number and does not say clearly whose it is.
+        case seen
         /// Police, banks and government: criminals show exactly these numbers, so the card must not vouch for the caller.
         var copied: Bool { self == .mapCopied || self == .directory }
     }
-    struct Entry: Equatable { let name: String; let source: Source }
-    private let data: Data, count: Int
+    struct Entry: Equatable {
+        let name: String, source: Source
+        /// The website that prints the number.
+        var site = ""
+        /// The owner has a public Facebook page with this number on it.
+        var page = false
+    }
+    /// How many numbers it knows.
+    let count: Int
+    private let data: Data, heads: Int, checks: Int
+    /// Where each part of the file starts.
+    private let starts: Int, marks: Int, last: Int, flags: Int, lengths: Int, pieces: Int, text: Int
 
     init(file: URL) throws {
         data = try Data(contentsOf: file, options: .alwaysMapped)
-        count = data.withUnsafeBytes { Int(UInt64(littleEndian: $0.loadUnaligned(as: UInt64.self))) }
+        let head = data.withUnsafeBytes { raw in (0..<5).map { raw.count < 20 ? 0 : Int(UInt32(littleEndian: raw.loadUnaligned(fromByteOffset: $0 * 4, as: UInt32.self))) } }
+        guard head[0] == 0x324B_4F42 else { throw CocoaError(.fileReadCorruptFile) }
+        (count, heads, checks) = (head[1], head[2], head[3])
+        starts = 20 + heads * 4; marks = starts + (heads + 1) * 4; last = marks + checks * 4; flags = last + count * 2
+        lengths = flags + count; pieces = lengths + count; text = pieces + 255 * 9
+        guard data.count == text + head[4] else { throw CocoaError(.fileReadCorruptFile) }
     }
 
     func entry(for digits: String) -> Entry? {
-        guard digits.count == 10, let key = UInt64(digits) else { return nil }
+        guard digits.utf8.count == 10, let key = Int(digits) else { return nil }
         return data.withUnsafeBytes { raw in
-            func number(_ i: Int) -> UInt64 { UInt64(littleEndian: raw.loadUnaligned(fromByteOffset: 8 + i * 8, as: UInt64.self)) }
-            var lo = 0, hi = count
-            while lo < hi { let mid = (lo + hi) / 2; if number(mid) < key { lo = mid + 1 } else { hi = mid } }
-            guard lo < count, number(lo) == key else { return nil }
-            let offsets = 8 + count * 8, flags = offsets + (count + 1) * 4, text = flags + count
-            func offset(_ i: Int) -> Int { Int(UInt32(littleEndian: raw.loadUnaligned(fromByteOffset: offsets + i * 4, as: UInt32.self))) }
-            return Entry(name: String(decoding: UnsafeRawBufferPointer(rebasing: raw[(text + offset(lo))..<(text + offset(lo + 1))]), as: UTF8.self), source: Source(rawValue: raw[flags + lo]) ?? .map)
+            func four(_ at: Int) -> Int { Int(UInt32(littleEndian: raw.loadUnaligned(fromByteOffset: at, as: UInt32.self))) }
+            guard let h = find(key / 10_000, in: 0..<heads, { four(20 + $0 * 4) }), let i = find(key % 10_000, in: four(starts + h * 4)..<four(starts + h * 4 + 4), { Int(UInt16(littleEndian: raw.loadUnaligned(fromByteOffset: last + $0 * 2, as: UInt16.self))) }) else { return nil }
+            var at = text + four(marks + i / 32 * 4), out: [UInt8] = []
+            for k in (i / 32 * 32)..<i { at += Int(raw[lengths + k]) }
+            let end = at + Int(raw[lengths + i])
+            while at < end {
+                let c = Int(raw[at])
+                if c == 255 { out.append(raw[at + 1]); at += 2; continue }
+                out += raw[(pieces + c * 8)..<(pieces + c * 8 + Int(raw[pieces + 255 * 8 + c]))]
+                at += 1
+            }
+            let source = Source(rawValue: raw[flags + i] & 7) ?? .map, parts = String(decoding: out, as: UTF8.self).split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
+            return Entry(name: source == .seen ? "" : parts[0], source: source, site: source == .seen ? parts[0] : parts.count > 1 ? parts[1] : "", page: raw[flags + i] & 8 != 0)
         }
     }
+}
+
+/// A plain set of numbers, about one byte each. Made by book.py as well: "NUM1", then UInt32 numbers, beginnings, bytes; the beginnings; where each one's steps start; the steps from one number to the next.
+struct NumberSet {
+    private let data: Data, heads: Int
+
+    init(file: URL) throws {
+        data = try Data(contentsOf: file, options: .alwaysMapped)
+        let head = data.withUnsafeBytes { raw in (0..<4).map { raw.count < 16 ? 0 : Int(UInt32(littleEndian: raw.loadUnaligned(fromByteOffset: $0 * 4, as: UInt32.self))) } }
+        guard head[0] == 0x314D_554E, data.count == 16 + (head[2] * 2 + 1) * 4 + head[3] else { throw CocoaError(.fileReadCorruptFile) }
+        heads = head[2]
+    }
+
+    func contains(_ digits: String) -> Bool {
+        guard digits.utf8.count == 10, let key = Int(digits) else { return false }
+        return data.withUnsafeBytes { raw in
+            func four(_ at: Int) -> Int { Int(UInt32(littleEndian: raw.loadUnaligned(fromByteOffset: at, as: UInt32.self))) }
+            guard let h = find(key / 10_000, in: 0..<heads, { four(16 + $0 * 4) }) else { return false }
+            let steps = 16 + (heads * 2 + 1) * 4, starts = 16 + heads * 4, end = steps + four(starts + h * 4 + 4)
+            var at = steps + four(starts + h * 4), number = -1
+            while at < end, number < key % 10_000 {
+                if raw[at] < 255 { number += Int(raw[at]) + 1; at += 1 } else { number += Int(UInt16(littleEndian: raw.loadUnaligned(fromByteOffset: at + 1, as: UInt16.self))) + 1; at += 3 }
+            }
+            return number == key % 10_000
+        }
+    }
+}
+
+/// The place of `key` in a sorted row of numbers.
+private func find(_ key: Int, in range: Range<Int>, _ number: (Int) -> Int) -> Int? {
+    var lo = range.lowerBound, hi = range.upperBound
+    while lo < hi { let mid = (lo + hi) / 2; if number(mid) < key { lo = mid + 1 } else { hi = mid } }
+    return lo < range.upperBound && number(lo) == key ? lo : nil
 }

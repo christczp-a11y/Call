@@ -14,7 +14,7 @@ with tempfile.TemporaryDirectory() as tmp:
     ents = plistlib.loads(subprocess.run(["codesign", "-d", "--entitlements", "-", "--xml", app], capture_output=True, check=True).stdout)
     assert ents["application-identifier"].startswith(team + "."), "wrong team"
     assert not ents.get("get-task-allow"), "development build"
-    names = ["blocks.bin", "combos.bin", "shops.bin", "complaints.bin", "names.bin", "model.json", "official.tsv", "holders.txt", "cities.txt", "areas.txt", "prefixes.txt", "world/world.json", "world/places.bin"]
+    names = ["blocks.bin", "combos.bin", "shops.bin", "us.bin", "complaints.bin", "names.bin", "model.json", "official.tsv", "holders.txt", "cities.txt", "areas.txt", "prefixes.txt", "world/world.json", "world/places.bin"]
     missing = [n for n in names if not (app / "Data" / n).is_file()]
     assert not missing, f"tables missing: {missing}"
     assert (app / "Metadata.appintents").is_dir(), "the shortcut action is missing"
