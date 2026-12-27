@@ -27,8 +27,13 @@ def read(text):
     if any(l in HIDDEN for l in low): return ('hidden','',label,missed)
     if any(l in MISSING for l in low): return ('missing','',label,missed)
     return ('name',ls[0] if ls else '',label,missed)
+def first(d,kind,label,en=0):      # The phone company calls it spam and the number alone does not say so: the phone company goes first. It sees how many calls leave a number; a phone does not.
+    if not d or not label or len(d.get('parts',[]))==1 or d.get('pp',[0])[0]>=.5 and not d['sub']: return d
+    fraud=re.search('fraud|scam',label,re.I); own=d['head']
+    return dict(d,head=('Carrier: likely '+('fraud' if fraud else 'spam')) if en else '电话公司说可能是'+('诈骗' if fraud else '骚扰'),sub=own if kind in ('hidden','missing','name') else ('By the number alone: ' if en else '光看号码：')+own)
 def called(calls,today,L): return [[L('打给你','Called you'),L(f'今天第 {today} 次',f'{today} times today') if today>1 else L(f'第 {calls} 次',f'{calls} times'),'']] if calls>1 else []
-def other(kind,text,label,now,calls=1,today=1,en=0):      # not for kind 'number'
+def other(kind,text,label,now,calls=1,today=1,en=0): return first(plain(kind,text,label,now,calls,today,en),kind,label,en)      # not for kind 'number'
+def plain(kind,text,label,now,calls,today,en):
     L=lambda zh,e: e if en else zh; mark=[[L('电话公司标记','Phone company says'),label,'']] if label else []; no=L('没有号码，不猜','No number, so no guess')
     def card(head,sub,num,rows,foot): return dict(num=num,head=head,sub=sub,rows=mark+rows+called(calls,today,L),foot=foot)
     if kind=='abroad': d=world(text,now,en); return card(d['head'],d['sub'],text,d['rows'],d['foot'])
@@ -36,4 +41,4 @@ def other(kind,text,label,now,calls=1,today=1,en=0):      # not for kind 'number
     if kind=='hidden': return card(L('对方藏了号码','Hidden number'),L('是对方自己关掉的','The caller switched it off'),'',[[L('会这样打的','Who calls this way'),L('部分医院和警察局','Some hospitals and police'),''],[L('正规推销','Lawful telemarketers'),L('按规定要显示号码','Must show a number'),'']],no)
     if kind=='missing': return card(L('没收到号码','No number received'),L('线路没把号码传过来','The network passed none on'),'',[[L('跟藏号码不同','Not the same as hidden'),L('不一定是对方故意的','May not be on purpose'),'']],no)
     if not label: return None
-    return dict(num='' if text==label else text,head=L('电话公司标成','Marked as')+' '+label,sub=L('通知里没有号码','No number in the notice'),rows=[],foot=no)
+    return card(L('通知里没有号码','No number in the notice'),'','' if text==label else text,[],no)

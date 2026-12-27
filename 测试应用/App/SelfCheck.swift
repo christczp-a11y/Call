@@ -46,7 +46,9 @@ enum SelfCheck {
         let g = try ring("+86 10 6512 3456", 3600)
         check("abroad: \(g.card.headline), \(g.card.rows.map(\.value))", g.card.number == "+86 10 6512 3456" && !g.card.rows.isEmpty)
         let h = try ring("(604) 646-9999\nLikely Spam", 4200)
-        check("label of the phone company: \(h.card.rows.first?.value ?? "")", h.card.rows.first?.value == "Likely Spam")
+        check("label of the phone company goes first: \(h.card.headline), \(h.card.note)", h.card.rows.first?.value == "Likely Spam" && h.card.headline == "电话公司说可能是骚扰" && h.card.note == "光看号码：Burnaby RCMP")
+        let i = try ring("Likely Fraud", 4500)
+        check("label without a number: \(i.card.headline), \(i.card.note)", i.card.headline == "电话公司说可能是诈骗" && i.card.note == "通知里没有号码")
         check("time per card noted", CallLog.load().rings.allSatisfy { $0.took != nil })
         var again = [Double]()
         for i in 0..<20 { let t = ContinuousClock.now; _ = try ring("(604) 681-1\(100 + i)", 5000 + Double(i) * 60); again.append((ContinuousClock.now - t) / .milliseconds(1)) }

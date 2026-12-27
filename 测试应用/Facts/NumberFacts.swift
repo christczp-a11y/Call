@@ -12,8 +12,9 @@ struct NumberFacts {
     struct Part: Equatable { let name: String; let tenths: Int }
     struct Row: Equatable { let label: String; let value: String; let times: String }
     struct Card {
-        let headline: String, note: String, number: String
-        let parts: [Part]; var rows: [Row]
+        var headline: String, note: String
+        let number: String, parts: [Part]
+        var rows: [Row]
         let spam: Double, shop: Double, person: Double
         /// False when the ten squares would say nothing useful: nobody holds the number, it is abroad, or an organisation has published it.
         let showsParts: Bool

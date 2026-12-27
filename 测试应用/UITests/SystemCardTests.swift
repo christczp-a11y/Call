@@ -123,11 +123,14 @@ final class SystemCardTests: XCTestCase {
     // MARK: Three ways
 
     func testSpotlight() {
-        XCUIDevice.shared.press(.home)
-        sleep(1)
-        board.swipeDown()
         let spotlight = XCUIApplication(bundleIdentifier: "com.apple.Spotlight"), field = spotlight.textFields.firstMatch
-        guard field.waitForExistence(timeout: 5) else { shoot("no-search", board); return XCTFail("no search field") }
+        for _ in 0..<3 where !field.exists {
+            XCUIDevice.shared.press(.home)
+            sleep(2)
+            board.swipeDown()
+            _ = field.waitForExistence(timeout: 4)
+        }
+        guard field.exists else { shoot("no-search", board); return XCTFail("no search field") }
         field.tap()
         passWelcome(spotlight)
         field.typeText("样卡")
@@ -170,7 +173,11 @@ final class SystemCardTests: XCTestCase {
         for _ in 0..<8 where !(row.exists && row.isHittable) { shortcuts.swipeUp(velocity: .slow) }
         guard tap("Notification", in: shortcuts, first: true) else { return XCTFail("no automation for notices") }
         shoot("trigger", shortcuts)
-        guard tap("News", in: shortcuts) else { return XCTFail("no program to choose") }
+        // An empty slot named "App", or the first program of the list where one is already filled in.
+        let program = shortcuts.buttons.matching(NSPredicate(format: "identifier == %@ OR label IN %@", "enum", ["App", "News"])).firstMatch
+        guard program.waitForExistence(timeout: 5) else { return XCTFail("no program to choose") }
+        program.tap()
+        sleep(3)
         shoot("programs", shortcuts)
         if let search = reach("Search", in: shortcuts, wait: 3) { search.tap(); shortcuts.typeText("来电测试"); sleep(2) }
         guard tap("来电测试", in: shortcuts) else { return XCTFail("the test app is not in the list") }

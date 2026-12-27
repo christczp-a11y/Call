@@ -83,6 +83,19 @@ enum Caller: Equatable {
 extension NumberFacts {
     /// Every ring gets a card. Nil only for a name, because a name is not a number that could be analysed.
     func card(for reading: Caller.Reading, names: NameList?, world: () -> World?, now: Date = Date(), calls: Int = 1, today: Int = 1) -> Card? {
+        guard var card = unmarked(reading, names, world, now, calls, today) else { return nil }
+        // The phone company calls it spam and the number alone does not say so: the phone company goes first. It sees how many calls leave a number; a phone does not.
+        guard let label = reading.label, card.parts.count != 1, card.spam < 0.5 || !card.note.isEmpty else { return card }
+        let fraud = label.range(of: "fraud|scam", options: [.regularExpression, .caseInsensitive]) != nil
+        switch reading.caller {
+        case .hidden, .missing, .name: card.note = card.headline
+        case .number, .abroad, .odd: card.note = (english ? "By the number alone: " : "光看号码：") + card.headline
+        }
+        card.headline = english ? "Carrier: likely " + (fraud ? "fraud" : "spam") : "电话公司说可能是" + (fraud ? "诈骗" : "骚扰")
+        return card
+    }
+
+    private func unmarked(_ reading: Caller.Reading, _ names: NameList?, _ world: () -> World?, _ now: Date, _ calls: Int, _ today: Int) -> Card? {
         func say(_ zh: String, _ en: String) -> String { english ? en : zh }
         let mark = reading.label.map { Row(label: say("电话公司标记", "Phone company says"), value: $0, times: "") }
         func plain(_ headline: String, _ note: String, _ number: String, _ rows: [(String, String)], blank: String) -> Card {
@@ -103,7 +116,7 @@ extension NumberFacts {
             return plain(say("没收到号码", "No number received"), say("线路没把号码传过来", "The network passed none on"), "", [(say("跟藏号码不同", "Not the same as hidden"), say("不一定是对方故意的", "May not be on purpose"))], blank: say("没有号码，不猜", "No number, so no guess"))
         case .name(let name):
             guard let mark else { return nil }
-            return Card(headline: say("电话公司标成", "Marked as") + " " + mark.value, note: say("通知里没有号码", "No number in the notice"), number: name == mark.value ? "" : name, parts: [], rows: [], spam: 0, shop: 0, person: 0, showsParts: false, blank: say("没有号码，不猜", "No number, so no guess"))
+            return plain(say("通知里没有号码", "No number in the notice"), "", name == mark.value ? "" : name, [], blank: say("没有号码，不猜", "No number, so no guess"))
         }
     }
 }
