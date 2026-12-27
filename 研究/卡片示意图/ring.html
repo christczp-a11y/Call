@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf8"><link rel="stylesheet" href="base.css"><style>
+body{background:#d9d6cf}
+.page{width:2040px;box-sizing:border-box;padding:70px 64px 60px}
+h1{font:900 62px/1.15 var(--zh);letter-spacing:-1px;color:#161513}
+.lead{font:500 27px/1.5 var(--zh);color:#4b4841;margin:14px 0 46px}
+.g{display:grid;grid-template-columns:repeat(4,428px);column-gap:66px;row-gap:54px}
+.cap{height:auto;margin:0 0 24px}.cap b{font:800 29px/1.25 var(--zh)}.cap span{font:450 18px/1.45 var(--zh);margin-top:4px}
+.cut{height:612px;overflow:hidden;margin:0 -13px;padding:13px 13px 0}.cut .phone{box-shadow:0 0 0 11px #17181a,0 0 0 13px #4a4d52}
+.sys{position:absolute;left:8px;top:45px;width:412px;border-radius:44px;background:linear-gradient(170deg,#8d8f92 0,#a3a4a4 40%,#97989a 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 12px 40px rgba(0,0,0,.35);z-index:6;padding-bottom:15px}
+.sys p{height:59px;padding:22px 27px 0;font:400 20px/24px var(--ui);color:#0b0b0b;border-bottom:1px solid rgba(0,0,0,.28);white-space:nowrap;margin-bottom:7px}
+.sys img{display:block;width:391px;margin:0 auto 22px;border-radius:17px}
+.sys .dn{height:54px;border-radius:27px;background:#2f6bd8;margin:0 15px;color:#fff;font:600 18px/54px var(--ui);text-align:center}
+.foot{margin-top:34px;font:450 18px/1.6 var(--zh);color:#5a564e}
+</style><body><div class="page" id="s"><h1>电话一响，成分就在屏幕上</h1><div class="lead">不用接，不用碰手机。不管什么号码打来，都有一张。</div><div class="g" id="g"></div>
+<div class="foot">白色标签是应用在 iOS 27 上画出来的原图，来电画面是照你手机的截图画的。成分由公开数据算出，数据截至 2026 年 12 月 26 日。</div></div>
+<script>
+const S=[['zh01','网络电话','被投诉过一次，同号段还有三个','来电成分表　(236) 709-0043'],['zh16','普通手机','没人投诉过，像私人电话','来电成分表　(672) 255-••••'],['zh03','店家','公开地图上有这个号码','来电成分表　(604) 228-1533'],['zh04','被骗子冒用的警察局','号码是真的，人不一定是','来电成分表　(604) 646-9999'],
+['zh07','没人在用的号码','没分给电话公司，多半是伪造的','来电成分表　(604) 555-0142'],['zh08','骗子的号码','被冒充的机构自己点名的','来电成分表　1 (888) 920-4401'],['zh10','国外','告诉你哪里的、什么线路，不猜','来电成分表　+44 20 7946 0958'],['zh12','藏起来的号码','说清楚是对方自己藏的','来电成分表']];
+g.innerHTML=S.map(([f,a,b,t])=>`<div><div class="cap"><b>${a}</b><span>${b}</span></div><div class="cut"><div class="phone"><div class="notch"></div><div class="st"><span>8:35</span><i>5G</i></div><div class="sys"><p>${t}</p><img src="cards/${f}.png"><div class="dn">Done</div></div></div></div></div>`).join('');
+</script>
