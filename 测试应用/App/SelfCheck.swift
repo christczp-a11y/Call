@@ -114,10 +114,10 @@ enum SelfCheck {
                 let now = Date(timeIntervalSince1970: 1_798_481_100), card = facts[english ? 1 : 0].card(Caller.read(text), now: now, calls: i == 1 ? 3 : 1, today: i == 1 ? 2 : 1)
                 try picture(String(format: "%@%02d", english ? "en" : "zh", i + 1), card, english)
             }
-            // What the web can bring: the owner's own site, somebody else's page with a long name, a page without a name, nobody, no answer, a borrowed name, and names that come with a map.
+            // What the web can bring: the owner's own site, somebody else's page with a long name, a page without a name, nobody, a site that counts reports, no answer, a borrowed name, and names that come with a map.
             let own = WebTrace(name: "PiShop.ca", host: "pishop.ca", own: true, sites: 3), other = WebTrace(name: "Fédération des maisons d'hébergement pour…", host: "trouverunentrepreneur.com", sites: 1)
             let grey = UIGraphicsImageRenderer(size: Lookup.mapSize).image { UIColor(white: 0.8, alpha: 1).setFill(); $0.fill(CGRect(origin: .zero, size: Lookup.mapSize)) }
-            let answers: [(String, NumberFacts.Online, UIImage?)] = [("own", .web(own), nil), ("other", .web(other), nil), ("page", .web(WebTrace(host: "saint-camille.ca", sites: 1)), nil), ("nobody", .web(WebTrace(reported: "whocallingyou.com")), nil),
+            let answers: [(String, NumberFacts.Online, UIImage?)] = [("own", .web(own), nil), ("other", .web(other), nil), ("page", .web(WebTrace(host: "saint-camille.ca", sites: 1)), nil), ("nobody", .web(WebTrace(reported: "whocallingyou.com")), nil), ("blamed", .web(WebTrace(reported: "reportedcalls.com", reports: 902)), nil),
                                                                     ("failed", .failed, nil), ("borrowed", .web(WebTrace(name: "Microsoft Support", host: "microsoft-help-desk.com", own: true, sites: 1)), nil),
                                                                     ("map", .map("Eagleson Place Physiotherapy and Sports Clinic"), grey), ("bank", .map("RBC Royal Bank"), grey)]
             for (name, online, map) in answers {

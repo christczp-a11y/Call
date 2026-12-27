@@ -11,8 +11,8 @@ struct WebTrace: Equatable {
     var own = false
     /// How many different sites print the number. Lists of reported numbers do not count: anybody's number can end up there.
     var sites = 0
-    /// A site that lists the number as reported.
-    var reported: String?
+    /// A site that lists the number as reported, and how often.
+    var reported: String?, reports = 0
 
     // MARK: The question
 
@@ -56,8 +56,9 @@ struct WebTrace: Equatable {
 
     static func read(_ digits: String, _ pages: [Page]) -> WebTrace {
         var trace = WebTrace()
-        let printed = pages.compactMap { p in place(of: digits, in: p).map { (page: p, at: $0) } }, real = printed.filter { !aboutNumbers($0.page) && !classified($0.page) }
-        trace.reported = printed.first { aboutNumbers($0.page) && reports($0.page, $0.at) }?.page.host
+        let printed = pages.compactMap { p in place(of: digits, in: p).map { (page: p, at: $0) } }, real = printed.filter { !aboutNumbers($0.page, digits) && !classified($0.page) }
+        let lists = printed.filter { aboutNumbers($0.page, digits) }.map { (host: $0.page.host, times: reports($0.page, $0.at, digits)) }
+        if let most = lists.max(by: { $0.times < $1.times }), most.times > 0 { trace.reported = most.host; trace.reports = most.times }
         let sites = Dictionary(grouping: real) { site($0.page.host) }, titles = real.flatMap { names(in: $0.page.title) }
         trace.sites = sites.count
         var claims: [Claim] = []
@@ -74,21 +75,46 @@ struct WebTrace: Equatable {
         return trace
     }
 
-    /// Where all ten digits stand together, written as phone numbers are written.
+    /// All ten digits together, written as phone numbers are written.
+    private static func written(_ d: String) -> String {
+        let a = d.prefix(3), b = d.dropFirst(3).prefix(3), c = d.suffix(4), gap = #"[\s.\-\u2010-\u2015\\/]*"#
+        return "(?<![0-9])(?:\\+?1\(gap))?\\(?\(a)\\)?\(gap)\(b)\(gap)\(c)(?![0-9])"
+    }
     private static func place(of d: String, in page: Page) -> Range<String.Index>? {
-        let a = d.prefix(3), b = d.dropFirst(3).prefix(3), c = d.suffix(4), gap = #"[\s.\-\u2010-\u2015\\/]*"#, rule = "(?<![0-9])(?:\\+?1\(gap))?\\(?\(a)\\)?\(gap)\(b)\(gap)\(c)(?![0-9])"
-        if let r = page.text.range(of: rule, options: .regularExpression) { return r }
-        return page.title.range(of: rule, options: .regularExpression) == nil ? nil : page.text.startIndex..<page.text.startIndex
+        let rule = written(d)
+        var from = page.text.startIndex, abroad = false
+        while let r = page.text.range(of: rule, options: .regularExpression, range: from..<page.text.endIndex) {
+            if !foreign(page.text[..<r.lowerBound]) { return r }
+            abroad = true; from = r.upperBound
+        }
+        return abroad || page.title.range(of: rule, options: .regularExpression) == nil ? nil : page.text.startIndex..<page.text.startIndex
+    }
+    /// The same ten digits after another country's code are another number: "+49 (0) 431 880-5084", "+7 705 653 4110"
+    private static func foreign(_ before: Substring) -> Bool {
+        before.suffix(14).range(of: #"(\+|(?<![0-9])00)\s?\(?(?!1(?![0-9]))[1-9][0-9]{0,2}\)?[\s.\-\u2010-\u2015\\/]*(\(0\))?[\s.\-\u2010-\u2015\\/]*$"#, options: .regularExpression) != nil
     }
 
-    /// Pages that collect numbers: complaint lists, area codes, look-up services, directories of people. They name no owner, or a private person.
-    private static func aboutNumbers(_ page: Page) -> Bool {
-        page.title.range(of: #"(?i)area code \d{3}|\b\d{3} area code|reverse (phone|lookup)|phone (number )?lookup|caller id|who call(s|ed)|reported numbers|spam call|(stop|block) calls|calls? from \(?\d{3}|(?<!\d)\d{3}-\d{3}(?!-?\d)"#, options: .regularExpression) != nil
-            || !directories.contains(site(page.host)) && page.host.range(of: "caller|callfilter|callingyou|phone|800notes|lookup|whocall|spam|scam|robokiller|trustornah|canadial|fullreveal|tellows|shouldianswer|whitepages|peoplesearch|411\\.|spokeo|radaris|beenverified|anywho|thatsthem|canadapages|clustrmaps", options: .regularExpression) != nil
+    /// Pages that collect numbers: complaint lists, area codes, look-up services, sellers of numbers, directories of people, stories about scams. They name no owner, or a private person.
+    private static func aboutNumbers(_ page: Page, _ digits: String) -> Bool {
+        let subject = page.path + " " + page.title
+        if page.title.range(of: #"(?i)area code \d{3}|\b\d{3} area code|reverse (phone|lookup)|phone (number )?lookup|caller id|who(se number| call(s|ed))|who is (this |calling from )?\(?\d{3}|(reports|comments) (for|about|on) \(?\d{3}|received call|reported numbers|(stop|block) calls|calls? from \(?\d{3}|(?<!\d)\d{3}-\d{3}(?!-?\d)|\b(buy|available|vanity)\b.*\bnumber"#, options: .regularExpression) != nil
+            || subject.range(of: #"(?i)\bscams?\b|scamtracker|\bspam|robo-?call|\barnaque|\.(csv|tsv|xlsx?|json|xml)( |$)"#, options: .regularExpression) != nil { return true }
+        if directories.contains(site(page.host)) { return false }
+        if page.host.range(of: #"caller|callfilter|callingyou|calls?\.|phone|800notes|lookup|numlook|number|whocall|spam|scam|robocall|robokiller|nomorobo|youmail|dialer|trustornah|canadial|fullreveal|tellows|shouldianswer|whitepages|peoplesearch|411\.|spokeo|radaris|beenverified|anywho|thatsthem|canadapages|clustrmaps|ringboost|tollfree"#, options: .regularExpression) != nil { return true }
+        // The number itself is what the page is about: any look-up site, also one never seen before. Its address is nothing but the number, or people complain on it.
+        if page.path.split(separator: "/").contains(where: { $0.range(of: "^" + written(digits) + #"(\.[a-z]+)?$"#, options: .regularExpression) != nil }) { return true }
+        return subject.range(of: written(digits), options: .regularExpression) != nil
+            && (subject + "\n" + page.text).range(of: #"(?i)complain|\breported\b|\breports? (for|of|about|from)\b|user reports?|spam|scam|robo-?call|caller|who called|look ?up|telemarket|unwanted|nuisance|unsafe"#, options: .regularExpression) != nil
     }
-    /// The number stands in the list with how often it was reported.
-    private static func reports(_ page: Page, _ at: Range<String.Index>) -> Bool {
-        page.text[at.lowerBound...].prefix(130).range(of: #"(?i)(?<![0-9-])[1-9]\d{0,3} (complaint|report)s?\b"#, options: .regularExpression) != nil
+    /// How often the number was reported, as the site says it: next to the number in a list, anywhere on a page of its own. 0 when it does not say.
+    private static func reports(_ page: Page, _ at: Range<String.Index>, _ digits: String) -> Int {
+        func times(_ text: String, _ rule: String) -> Int? {
+            text.range(of: rule, options: .regularExpression).flatMap { Int(text[$0].prefix { $0.isNumber || $0 == "," }.filter(\.isNumber)) }
+        }
+        let count = #"(?<![0-9,.\-])[1-9][0-9]{0,2}(,[0-9]{3})*"#
+        guard (page.path + " " + page.title).range(of: written(digits), options: .regularExpression) != nil else { return times(String(page.text[at.lowerBound...].prefix(130)), "(?i)" + count + #" (complaint|report)s?\b"#) ?? 0 }
+        let rule = "(?i)" + count + #"((?= times?\b)(?<=reported [0-9,]{1,7})| ([a-z/]+ ){0,3}(complaint|report)s?\b)"#
+        return times(page.title, rule) ?? times(page.text, rule) ?? 0
     }
     /// Somebody sells a used car: a private person's name, and none of our business.
     private static func classified(_ page: Page) -> Bool {
@@ -106,7 +132,8 @@ struct WebTrace: Equatable {
         }
         if profiles.contains(host), let first = parts.first, !category(first) { return [(first, false, 2.4)] }
         var out: [(String, Bool, Double)] = []
-        let listing = directories.contains(host) || (page.host + page.path).range(of: #"annuaire|director|yellow|registry|npi|opengov|member|membre|commerce|/biz|/bus/|compan|firm|profile|organi[sz]ation|provider|entrepreneur|contractor|broker|courtier|repertoire|bottin|/stores?/"#, options: .regularExpression) != nil
+        let listing = directories.contains(host) || page.host.range(of: "annuaire|directory|directories|yellow|registry|npi|opengov|repertoire|bottin|companies|contractors|providers|chamber", options: .regularExpression) != nil
+            || page.path.range(of: #"annuaire|director|yellow|registry|npi|member|membre|commerce|/biz|/bus/|compan|firm|profile|organi[sz]ation|provider|entrepreneur|contractor|broker|courtier|repertoire|bottin|/stores?/"#, options: .regularExpression) != nil
         let theirs = page.path.split(separator: "/").count <= 1 || (page.path + " " + page.title).range(of: "(?i)contact|about|propos|joindre|location|privacy|terms", options: .regularExpression) != nil || page.text.range(of: "@" + host, options: .caseInsensitive) != nil
         // The owner's own site: its name spells the web address, and the page is one where people put their own number.
         if let brand, theirs || again, !listing, others <= 12 { out.append((brand, true, theirs ? (others <= 4 ? 3 : 2.7) : 2.4)) }
@@ -123,9 +150,14 @@ struct WebTrace: Equatable {
     private static func brand(_ site: String, _ titles: [String], _ pages: [Page]) -> String? {
         let label = String(site.prefix { $0 != "." }.filter(\.isLetterOrDigit)), enough = label.count <= 5 ? 0.75 : 0.5
         func best(_ names: [String], _ enough: Double) -> String? {
-            names.map { ($0, cover(label, $0)) }.filter { $0.1 >= enough }.max { ($0.1, -$0.0.count) < ($1.1, -$1.0.count) }.map { $0.0.count > 44 ? spelled(label, $0.0) : $0.0 }
+            // The name that most pages of the site carry: "Université Laval" before "FSA ULaval"
+            let often = Dictionary(names.map { ($0, 1) }, uniquingKeysWith: +)
+            return often.map { (name: $0.key, spells: cover(label, $0.key), times: $0.value) }.filter { $0.spells >= enough }
+                .max { (($0.spells * 10).rounded(), $0.times, -$0.name.count, $0.name) < (($1.spells * 10).rounded(), $1.times, -$1.name.count, $1.name) }.map { $0.name.count > 44 ? spelled(label, $0.name) : $0.name }
         }
-        return best(pages.flatMap { names(in: $0.title) }, enough) ?? best(titles, 0.75) ?? best(pages.flatMap { headings($0.text) }, enough)
+        // What an article is about is not the name of the site: "Korean Fashion" at fashionvise.com/korean-fashion-trends
+        func subject(_ name: String, _ page: Page) -> Bool { cover(label, name) < 0.75 && telling(name).isSubset(of: Set(words(page.path))) }
+        return best(pages.flatMap { p in names(in: p.title).filter { !subject($0, p) } }, enough) ?? best(titles, 0.75) ?? best(pages.flatMap { headings($0.text) }, enough)
     }
 
     /// "maple.example.qc.ca" -> "example.qc.ca"
@@ -238,7 +270,12 @@ struct WebTrace: Equatable {
     /// Words that head a page or a paragraph and name nobody.
     private static func generic(_ text: String) -> Bool {
         let w = words(text)
-        return w.isEmpty || text.rangeOfCharacter(from: .letters) == nil || w.allSatisfy { empty.contains($0) || $0.count < 2 || Int($0) != nil }
+        return w.isEmpty || text.rangeOfCharacter(from: .letters) == nil || w.allSatisfy { empty.contains($0) || $0.count < 2 || Int($0) != nil } || place(text)
+    }
+    /// A state or a province, alone or after a town: "Illinois", "Seymour, Illinois"
+    private static func place(_ text: String) -> Bool {
+        let parts = text.split(separator: ",").map { words(String($0)).joined(separator: " ") }.filter { !$0.isEmpty && !["usa", "us", "united states", "canada"].contains($0) }
+        return parts.isEmpty || parts.count < 4 && regions.contains(parts.last!)
     }
     private static let empty = Set(fold("""
         home accueil contact contacts contactez contacter nous joindre about propos us our notre nos votre your you welcome bienvenue page pages phone phones telephone tel number numbers numero call text sms fax email mail courriel
@@ -248,6 +285,12 @@ struct WebTrace: Equatable {
         get touch send message form request quote free appointment book today now open closed monday tuesday wednesday thursday friday saturday sunday lundi mardi mercredi jeudi vendredi samedi dimanche facebook twitter instagram linkedin youtube show less other
         under construction coming soon toll cell mobile direct prices price warehouse outbound sales hotline ext extension customer client clients care option options where when who what how why days week by per see canada ontario quebec alberta manitoba toronto montreal vancouver calgary edmonton ottawa laval
         """).split { $0 == " " || $0 == "\n" }.map(String.init))
+
+    private static let regions = Set("""
+        alabama,alaska,arizona,arkansas,california,colorado,connecticut,delaware,district of columbia,florida,georgia,hawaii,idaho,illinois,indiana,iowa,kansas,kentucky,louisiana,maine,maryland,massachusetts,michigan,minnesota,mississippi,missouri,montana
+        nebraska,nevada,new hampshire,new jersey,new mexico,new york,north carolina,north dakota,ohio,oklahoma,oregon,pennsylvania,puerto rico,rhode island,south carolina,south dakota,tennessee,texas,utah,vermont,virginia,washington,west virginia,wisconsin,wyoming
+        british columbia,colombie britannique,alberta,saskatchewan,manitoba,ontario,quebec,new brunswick,nouveau brunswick,nova scotia,nouvelle ecosse,prince edward island,newfoundland and labrador,newfoundland,yukon,northwest territories,nunavut
+        """.split { $0 == "," || $0 == "\n" }.map { $0.trimmingCharacters(in: .whitespaces) })
 
     private static let directories = Set("""
         yellowpages.ca pagesjaunes.ca yellowpages.com bbb.org zoominfo.com yelp.com yelp.ca facebook.com linkedin.com instagram.com opengovca.com opencorporates.com dnb.com mapquest.com chamberofcommerce.com construction411.com

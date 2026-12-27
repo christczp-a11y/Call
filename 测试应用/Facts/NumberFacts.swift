@@ -165,7 +165,7 @@ struct NumberFacts {
         let prior = tollFree ? (0.40, 0.60, 0.0) : (0.25, 0.35, 0.40)
 
         // 0. What the web said.
-        var looked: Bool?, lookUp: [Row] = []       // true = somebody names the owner, false = nobody does, nil = no answer, or none to rely on
+        var looked: Bool?, lookUp: [Row] = [], blamed = (host: "", times: 0)       // true = somebody names the owner, false = nobody does, nil = no answer, or none to rely on; blamed: what a site that collects reports says
         var owner: (name: String, headline: String, note: String)?, imitated = false       // imitated: the owner is of a kind whose numbers scammers like to copy
         if listed == nil, official == nil, let online {
             let ordinary = (prior.1 * Self.printed.shop + prior.2 * Self.printed.person) / (prior.1 + prior.2)
@@ -190,7 +190,7 @@ struct NumberFacts {
                     }
                 }
                 lookUp = [row(found)]
-                if let host = t.reported { lookUp.append(Row(label: say("举报网站上有它", "On a report site"), value: host, times: "")) }
+                if let host = t.reported { blamed = (host, t.reports); lookUp.append(Row(label: say("举报网站上有它", "On a report site"), value: host + (t.reports > 1 ? say("，\(t.reports) 次", ", \(t.reports) times") : ""), times: "")) }
             case .map(let name):
                 looked = true
                 imitated = lent(name, WebTrace()) != nil
@@ -212,7 +212,8 @@ struct NumberFacts {
             var s = 0.0
             for (name, value) in facts { s += w[name]?[value] ?? 0 }
             s += start
-            if mine.year > 0 { s += mine.year == 1 ? 4.0 : 5.3 }
+            // Three reports or more on such a site weigh no more than one complaint in our own table: what they are really worth is not measured.
+            if mine.year > 0 { s += mine.year == 1 ? 4.0 : 5.3 } else if blamed.times >= 3 { s += 4.0 }
             if listed != nil || vouched { s += group == "biz" ? -3.4 : 1.6 }
             if let looked { let p = Self.printed, own = group == "biz" ? p.shop : p.person; s += looked ? log(p.spam / own) : log((1 - p.spam) / (1 - own)) }
             return s
@@ -249,6 +250,7 @@ struct NumberFacts {
             }
         }
         else if let owner { headline = owner.headline; note = owner.note }
+        else if blamed.times >= 3 { headline = say("网上有 \(blamed.times) 次举报", "\(blamed.times) reports online"); note = say("记在 ", "Listed on ") + blamed.host }
         // For toll-free numbers "nobody names it" alone lifts many an honest company over one half, so the word comes a little later there.
         else if top == 0, p[0] >= (tollFree && looked != nil ? 0.6 : 0.5) { headline = t[0] < 7 ? say("可能是骚扰推销", "Could be telemarketing") : say(Self.share(p[0], t[0]) + "像骚扰推销", "Likely telemarketing"); note = "" }
         else if t[top] < 5 || top == 0 || (tollFree && t[top] == 5) { headline = tollFree ? say("推销或客服，各一半", "Telemarketing or support") : say("三种都有可能", "Could be any of these"); note = "" }
