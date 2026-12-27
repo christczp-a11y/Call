@@ -2,7 +2,7 @@ import UIKit
 import Vision
 import XCTest
 
-/// Lets the system itself show the card, in three ways, and photographs every step. A way passes only when the card's words can be read off the screen.
+/// Lets the system itself show the card, in several ways, and photographs every step. A way passes only when the card's words can be read off the screen.
 /// Simulator programs can write to the Mac's own folders, so the pictures land in /tmp/shots.
 @MainActor
 final class SystemCardTests: XCTestCase {
@@ -15,7 +15,7 @@ final class SystemCardTests: XCTestCase {
 
     private func shoot(_ name: String, _ app: XCUIApplication? = nil) {
         step += 1
-        let way = self.name.contains("Notice") ? "notice" : self.name.contains("Own") ? "own" : "spot"
+        let way = self.name.contains("Notice") ? "notice" : self.name.contains("Own") ? "own" : self.name.contains("Time") ? "time" : "spot"
         let file = URL(fileURLWithPath: String(format: "/tmp/shots/ui-%@-%02d-%@", way, step, name))
         try? XCUIScreen.main.screenshot().pngRepresentation.write(to: file.appendingPathExtension("png"))
         if let app { try? app.debugDescription.write(to: file.appendingPathExtension("txt"), atomically: true, encoding: .utf8) }
@@ -112,7 +112,7 @@ final class SystemCardTests: XCTestCase {
         return true
     }
 
-    // MARK: Three ways
+    // MARK: Ways to the card
 
     func testSpotlight() {
         let spotlight = XCUIApplication(bundleIdentifier: "com.apple.Spotlight"), field = spotlight.textFields.firstMatch
@@ -208,37 +208,40 @@ final class SystemCardTests: XCTestCase {
         shoot("end", board)
     }
 
-    /// Runs after testNotice, whose shortcut stays on the phone. Tries what App/Trial.swift describes.
-    func testTrials() {
+    /// The card that takes itself away ("#q12": after 12 seconds). Runs after testNotice, whose shortcut stays on the phone.
+    func testTimeUp() {
         XCUIDevice.shared.press(.home)
         sleep(2)
         clear()
-        for (way, number, seconds) in [("#b", "(604) 681-1101", 9.0), ("#c", "(604) 681-1102", 9), ("#f", "(604) 646-9999", 22), ("#g", "(604) 717-3321", 22), ("#e", "(833) 977-8287", 22)] {
-            send(number, way)
-            watch(way, seconds)
-            clear()
-        }
-        // Closed by hand before the app wants to take it away: nothing may pop up afterwards.
-        for (way, number) in [("#h", "(604) 681-1104"), ("#k", "(604) 681-1105")] {
-            send(number, way)
-            for _ in 0..<24 where !done.exists { usleep(300_000) }
-            clear()
-            watch(way, 13)
-            clear()
-        }
-        send("(604) 681-1106", "#d")
-        watch("#d", 10)
-        send("(236) 709-0043", "#d")
-        watch("#d-next", 10)
+        // Nobody touches the phone, and somebody else rings while the first card is still there.
+        send("(604) 646-9999", "#q12")
+        watch("q-first", 8)
+        shoot("first", board)
+        send("(236) 709-0043", "#q12")
+        watch("q-second", 27)
+        // Longer than the half minute the system gives an action.
+        send("(217) 863-7204", "#q45")
+        watch("q-long", 56)
+        shoot("long", board)
         clear()
-        send("(604) 646-9999", "#i")
-        watch("#i", 30)
+        // Closed by hand: nothing may pop up when the time is up.
+        send("(833) 977-8287", "#q14")
+        press("关闭")
+        watch("q-closed", 16)
+        // Kept: it comes back as a card with "Done".
+        send("(604) 717-3321", "#q14")
+        press("留着")
+        watch("q-kept", 16)
+        shoot("kept", board)
         clear()
         lock()
         sleep(3)
         lock()
-        send("(604) 555-0142", "#d")
-        watch("#d-locked", 12)
+        send("+44 20 7946 0958", "#q12")
+        watch("q-dark", 9)
+        shoot("dark", board)
+        watch("q-dark-later", 9)
+        shoot("end", board)
     }
 
     // MARK: Notices
@@ -250,14 +253,22 @@ final class SystemCardTests: XCTestCase {
         for _ in 0..<4 where done.waitForExistence(timeout: 1.5) { if done.isHittable { done.tap() }; sleep(1) }
     }
 
+    private func press(_ word: String) {
+        let button = board.buttons[word].firstMatch
+        for _ in 0..<40 where !(button.exists && button.isHittable) { usleep(250_000) }
+        guard button.exists, button.isHittable else { print("NOT FOUND \(word)"); return shoot("no-\(word)", board) }
+        button.tap()
+        print("PRESSED \(word)")
+    }
+
     private func lock() { XCUIDevice.shared.perform(NSSelectorFromString("pressLockButton")) }
 
-    /// The line at the top of every card on the screen, and "Done" if the system's button is there. Any other message about the shortcut shows up here too.
+    /// The line at the top of every card on the screen, and the buttons under it. Any other message about the shortcut shows up here too.
     private var cards: [String] {
         guard let root = try? board.snapshot() else { return ["unreadable"] }
         var found: [String] = []
         func walk(_ e: XCUIElementSnapshot) {
-            if e.elementType == .button, e.label == "Done" { found.append("Done") }
+            if e.elementType == .button, ["Done", "关闭", "留着", "Cancel", "Continue", "OK"].contains(e.label) { found.append(e.label) }
             if e.elementType == .staticText, e.label.count < 90, ["来电成分表", "刚才没接", "(604)", "(236)", "(217)", "(833)", "+44", "hortcut", "utomation", "rror", "problem"].contains(where: { e.label.contains($0) }) { found.append(e.label) }
             e.children.forEach(walk)
         }

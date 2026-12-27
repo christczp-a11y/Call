@@ -88,7 +88,6 @@ jobs:
               echo "$(date +%T) $f $(xcrun simctl push "$dev" ca.callertest.app "$f" 2>&1)" >> /tmp/shots/push.log; mv "$f" "${f%.json}.sent"
             done; done ) & sender=$!
           xcodebuild -project CallerTest.xcodeproj -scheme CallerTest -destination "id=$dev" -derivedDataPath /tmp/dd \
-            -only-testing:CallerUITests/SystemCardTests/testNotice -only-testing:CallerUITests/SystemCardTests/testTrials \
             test-without-building > /tmp/shots/uitest.log 2>&1 && ok=1 || ok=0
           kill $sender
           grep -E "error:|SHOWN|WATCH|NOT FOUND|FAILED|Test Case" /tmp/shots/uitest.log | cut -c1-260 | tail -150

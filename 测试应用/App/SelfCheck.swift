@@ -52,7 +52,7 @@ enum SelfCheck {
         check("missed while the phone was off: \(e.title), \(e.card.headline)", e.title.hasPrefix("刚才没接的电话"))
         let i = try ring("Likely Fraud", 4500)
         check("label without a number: \(i.card.headline), \(i.card.note)", i.card.headline == "电话公司说可能是诈骗" && i.card.note == "通知里没有号码")
-        check("time per card noted", CallLog.load().rings.allSatisfy { $0.took != nil })
+        check("time per card noted", CallLog.load().rings.allSatisfy { $0.took != nil || $0.key == nil })
         var again = [Double](), last = h
         for i in 0..<20 { let t = ContinuousClock.now; last = try ring("(604) 681-1\(100 + i)", 5000 + Double(i) * 60); again.append((ContinuousClock.now - t) / .milliseconds(1)) }
         check("other numbers of the same block: \(last.card.rows.first?.value ?? "")", last.card.rows.first?.value == "另外 19 个号码" && a.card.rows.allSatisfy { $0.label != "同号段打过你" })

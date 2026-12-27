@@ -15,12 +15,10 @@ struct ShowCallerIntent: AppIntent {
 
     @MainActor
     func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog & ShowsSnippetView {
-        #if targetEnvironment(simulator)
-        if let shown = try Trial.begin(number) { return .result(value: "", dialog: "\(shown.empty ? "" : shown.title)", view: SystemCard(card: shown.card, english: shown.english, empty: shown.empty)) }
-        #endif
         let ring = try Ringing.show(number)
         Updater.runInBackground()
         guard let shown = ring else { throw Quiet.end }
+        if let seconds = SelfClosing.seconds(number), await !SelfClosing.keep(shown, self, seconds) { throw Quiet.end }
         return .result(value: shown.card.headline, dialog: "\(shown.title)", view: SystemCard(card: shown.card, english: shown.english))
     }
 }
@@ -55,7 +53,7 @@ struct SampleCallIntent: AppIntent {
 
 /// From the text of a notification to a card.
 enum Ringing {
-    struct Shown { let title: String, card: NumberFacts.Card, english: Bool; var empty = false }
+    struct Shown { let title: String, card: NumberFacts.Card, english: Bool }
 
     /// Nil where a card would only be in the way. The system keeps a card on the screen until it is closed by hand, and holds back the next call's card until then.
     /// So a call gets one card: none for the notice that it was missed. And none for a name: the phone shows it, and the card would cover it.

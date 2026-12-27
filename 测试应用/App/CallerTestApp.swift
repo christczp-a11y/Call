@@ -27,6 +27,7 @@ struct CallerTestApp: App {
 final class HomeModel: ObservableObject {
     @Published var typed = "" { didSet { if typed != oldValue { work() } } }
     @Published var english = Language.english { didSet { Language.english = english; reload() } }
+    @Published var selfClosing = SelfClosing.on { didSet { SelfClosing.on = selfClosing } }
     @Published private(set) var card: NumberFacts.Card?
     @Published private(set) var rings: [CallLog.Ring] = []
     @Published private(set) var list: (count: Int, until: Date)?
@@ -94,6 +95,7 @@ struct HomeView: View {
                     samples
                 }
                 calls
+                setting
                 data
             }
             .foregroundStyle(.black).tint(.black)
@@ -156,6 +158,15 @@ struct HomeView: View {
             if !model.rings.isEmpty {
                 Button(say("清除这些记录", "Clear this list")) { model.clearCalls() }.font(.system(size: 15, weight: .semibold)).underline().padding(.top, 10)
             }
+        }
+    }
+
+    private var setting: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            title(say("来电卡片", "The card"))
+            row(say("40 秒后自己收起", "Goes away after 40 seconds"), model.selfClosing ? say("开", "On") : say("关", "Off")) { model.selfClosing.toggle() }
+                .accessibilityIdentifier("selfClosing")
+            Text(say("打开后不用点 Done。还在试：万一来电时不弹卡片，关掉它就好。", "No need to press Done. Still being tried: if no card comes up, switch it off.")).font(.system(size: 15)).padding(.vertical, 10)
         }
     }
 

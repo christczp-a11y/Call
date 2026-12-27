@@ -149,11 +149,10 @@ struct CardView: View {
 /// The label inside the system's own card, which appears over the ringing call.
 struct SystemCard: View {
     let card: NumberFacts.Card, english: Bool
-    var empty = false
     /// On an iPhone 13 Pro Max the system shows this much of the card; the rest would be under its "Done" button.
     static let room: CGFloat = 339.5
     var body: some View {
-        if !empty { CardView(card: card.short(english), english: english).padding(.horizontal, 10).padding(.vertical, 3) }
+        CardView(card: card.short(english), english: english).padding(.horizontal, 10).padding(.vertical, 3)
     }
 }
 
