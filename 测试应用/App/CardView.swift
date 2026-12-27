@@ -29,14 +29,14 @@ struct CardView: View {
             if !card.note.isEmpty {
                 Text(card.note).font(.system(size: 15, weight: .semibold)).lineLimit(2).padding(.top, 2)
             }
-            if card.showsParts || !card.blank.isEmpty { squares.padding(.top, 9) }
+            if card.showsParts || !card.blank.isEmpty { squares.padding(.top, 8) }
             Rectangle().frame(height: 4).padding(.top, 9)
             if !card.rows.isEmpty { facts }
         }
         // Always as high as the text needs. Without this, a height rounded down by a fraction of a point made the system shrink the small text by a quarter.
         .fixedSize(horizontal: false, vertical: true)
         .foregroundStyle(.black)
-        .padding(EdgeInsets(top: 14, leading: 16, bottom: 10, trailing: 16))
+        .padding(EdgeInsets(top: 13, leading: 16, bottom: 8, trailing: 16))
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(.white, in: RoundedRectangle(cornerRadius: 16))
         .environment(\.colorScheme, .light)
@@ -47,6 +47,7 @@ struct CardView: View {
     /// As large as fits on one line; long shop names go down to 25 points and then take two lines.
     private var headlineSize: CGFloat { min(34, max(25, 340 / max(Self.width(card.headline), 1))) }
     static func takesTwoLines(_ headline: String) -> Bool { width(headline) * 25 > 340 }
+    static func noteTakesTwoLines(_ note: String) -> Bool { width(note) * 15 > 350 }
     private static func width(_ headline: String) -> CGFloat {
         headline.unicodeScalars.reduce(CGFloat(0)) { $0 + ($1.value > 0x2E7F ? 1 : $1.properties.isUppercase ? 0.72 : 0.58) }
     }
@@ -139,7 +140,7 @@ struct CardView: View {
                     Spacer(minLength: 4)
                     if !card.rows[i].times.isEmpty { Text(card.rows[i].times).fontWeight(.heavy).layoutPriority(1) }
                 }
-                .font(.system(size: 15)).lineLimit(1).padding(.vertical, 4.5)
+                .font(.system(size: 15)).lineLimit(1).padding(.vertical, 4)
             }
         }
     }
@@ -148,14 +149,20 @@ struct CardView: View {
 /// The label inside the system's own card, which appears over the ringing call.
 struct SystemCard: View {
     let card: NumberFacts.Card, english: Bool
-    var body: some View { CardView(card: card.short(english), english: english).padding(.horizontal, 10).padding(.vertical, 6) }
+    var empty = false
+    /// On an iPhone 13 Pro Max the system shows this much of the card; the rest would be under its "Done" button.
+    static let room: CGFloat = 339.5
+    var body: some View {
+        if !empty { CardView(card: card.short(english), english: english).padding(.horizontal, 10).padding(.vertical, 3) }
+    }
 }
 
 extension NumberFacts.Card {
-    /// At most six facts, or five when there is a line under the headline or the headline takes two lines: more would push the card down to the answer buttons.
+    /// At most six facts, one less for every further line of text above them: the system shows only so much of the card.
     /// The place goes first; then facts that are as common among ordinary numbers. How often this caller rang stays.
     func short(_ english: Bool) -> NumberFacts.Card {
-        let most = note.isEmpty && !CardView.takesTwoLines(headline) ? 6 : 5, place = english ? "From" : "归属地", same = english ? "Same" : "差不多"
+        let lines = (note.isEmpty ? 0 : CardView.noteTakesTwoLines(note) ? 2 : 1) + (CardView.takesTwoLines(headline) ? 1 : 0)
+        let most = 6 - lines, place = english ? "From" : "归属地", same = english ? "Same" : "差不多"
         var card = self
         if card.rows.count > most, let i = card.rows.firstIndex(where: { $0.label == place }) { card.rows.remove(at: i) }
         while card.rows.count > most { card.rows.remove(at: card.rows.lastIndex { $0.times == same } ?? card.rows.count - 2) }

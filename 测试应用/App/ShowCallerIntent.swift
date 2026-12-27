@@ -15,10 +15,19 @@ struct ShowCallerIntent: AppIntent {
 
     @MainActor
     func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog & ShowsSnippetView {
-        let shown = try Ringing.show(number)
+        #if targetEnvironment(simulator)
+        if let shown = try Trial.begin(number) { return .result(value: "", dialog: "\(shown.empty ? "" : shown.title)", view: SystemCard(card: shown.card, english: shown.english, empty: shown.empty)) }
+        #endif
+        let ring = try Ringing.show(number)
         Updater.runInBackground()
+        guard let shown = ring else { throw Quiet.end }
         return .result(value: shown.card.headline, dialog: "\(shown.title)", view: SystemCard(card: shown.card, english: shown.english))
     }
+}
+
+/// Ends a run without a card and without an error message: to the system it looks as if the person had cancelled it.
+enum Quiet {
+    static let end = CocoaError(.userCancelled)
 }
 
 struct CallerShortcuts: AppShortcutsProvider {
@@ -38,7 +47,7 @@ struct SampleCallIntent: AppIntent {
 
     @MainActor
     func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog & ShowsSnippetView {
-        let shown = try Ringing.show("(236) 709-0043")
+        guard let shown = try Ringing.show("(236) 709-0043") else { throw Quiet.end }
         return .result(value: shown.card.headline, dialog: "\(shown.title)", view: SystemCard(card: shown.card, english: shown.english))
     }
 }
@@ -46,17 +55,24 @@ struct SampleCallIntent: AppIntent {
 
 /// From the text of a notification to a card.
 enum Ringing {
-    struct Shown { let title: String, card: NumberFacts.Card, english: Bool }
+    struct Shown { let title: String, card: NumberFacts.Card, english: Bool; var empty = false }
 
-    static func show(_ text: String, at now: Date = .now) throws -> Shown {
+    /// Nil where a card would only be in the way. The system keeps a card on the screen until it is closed by hand, and holds back the next call's card until then.
+    /// So a call gets one card: none for the notice that it was missed. And none for a name: the phone shows it, and the card would cover it.
+    static func show(_ text: String, at now: Date = .now) throws -> Shown? {
         let start = ContinuousClock.now, english = Language.english, reading = Caller.read(text)
         var log = CallLog.load()
-        let ring = log.note(reading, text, at: now), count = log.count(ring)
-        // The notice of a missed call without a number shows the caller who rang just before it.
-        let about = reading.caller.key == nil && reading.missed && ring.key != nil ? Caller.read(ring.text) : reading
-        let card = try Analyst(english: english).card(about, now: now, calls: count.calls, today: count.today)
+        let before = log.rings.last, ring = log.note(reading, text, at: now), count = log.count(ring)
+        defer { log.save() }
+        if case .name = reading.caller, reading.label == nil { return nil }
+        if reading.missed, log.rings.last == before { return nil }
+        var card = try Analyst(english: english).card(reading, now: now, calls: count.calls, today: count.today)
+        let others = log.neighbours(ring)
+        if others > 0 {
+            let row = NumberFacts.Row(label: english ? "Same block called you" : "同号段打过你", value: english ? "\(others) other number\(others == 1 ? "" : "s")" : "另外 \(others) 个号码", times: "")
+            card.rows.insert(row, at: reading.label == nil ? 0 : 1)
+        }
         if ring.took == nil { log.took((ContinuousClock.now - start) / .seconds(1), ring) }
-        log.save()
         let name = reading.missed ? (english ? "Missed call" : "刚才没接的电话") : (english ? "Caller Facts" : "来电成分表")
         return Shown(title: card.number.isEmpty ? name : name + "　" + card.number, card: card, english: english)
     }

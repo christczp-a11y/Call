@@ -21,14 +21,6 @@ final class SystemCardTests: XCTestCase {
         if let app { try? app.debugDescription.write(to: file.appendingPathExtension("txt"), atomically: true, encoding: .utf8) }
     }
 
-    /// Pictures one after the other, to see when the card came.
-    private func film(seconds: Double) -> [(at: Double, picture: Data)] {
-        let start = Date.now
-        var all: [(Double, Data)] = []
-        while Date.now.timeIntervalSince(start) < seconds { all.append((Date.now.timeIntervalSince(start), XCUIScreen.main.screenshot().pngRepresentation)) }
-        return all
-    }
-
     /// What can be read on the screen, whichever program drew it.
     private func words(on file: Data? = nil) -> String {
         guard let picture = (file.flatMap(UIImage.init(data:)) ?? XCUIScreen.main.screenshot().image).cgImage else { return "" }
@@ -189,29 +181,115 @@ final class SystemCardTests: XCTestCase {
         shoot("built", shortcuts)
         XCUIDevice.shared.press(.home)
         sleep(3)
-        send(1, "(236) 709-0043", "")
-        let pictures = film(seconds: 9)
-        expect(["骚扰推销", "709-0043"], "ringing")
-        if let first = pictures.first(where: { words(on: $0.picture).contains("骚扰推销") }) {
-            print("SHOWN first picture with the card: \(String(format: "%.1f", first.at)) s after the notice was written; \(pictures.count) pictures in all")
-            try? first.picture.write(to: URL(fileURLWithPath: "/tmp/shots/ui-notice-first.png"))
-        }
-        sleep(2)
-        send(2, "Texas", "Martindale, TX, United States\nMissed call")
-        expect(["刚才没接的电话", "709-0043"], "missed")
-        send(3, "+44 20 7946 0958", "")
-        expect(["7946 0958", "英国"], "abroad")
-        send(4, "No Caller ID", "")
-        expect(["藏了号码"], "hidden")
-        XCUIDevice.shared.perform(NSSelectorFromString("pressLockButton"))
-        sleep(3)
-        send(5, "(217) 863-7204", "")
-        expect(["863-7204", "投诉"], "locked")
+        send("(236) 709-0043")
+        watch("ringing", 14)
+        check("ringing", shows: "709-0043")
+        clear()
+        send("Texas", "Martindale, TX, United States\nMissed call")
+        watch("missed", 9)
+        check("missed", shows: nil)
+        send("Mom")
+        watch("contact", 7)
+        check("contact", shows: nil)
+        send("+44 20 7946 0958")
+        watch("abroad", 9)
+        check("abroad", shows: "7946 0958")
+        clear()
+        // Nobody touches the phone: the screen goes dark with the card still on it. Then somebody else rings, which lights it up again.
+        send("(604) 717-3321")
+        watch("untouched", 8)
+        lock()
+        sleep(5)
+        lock()
+        send("(217) 863-7204")
+        watch("locked", 12)
+        check("locked", shows: "863-7204")
+        clear()
+        shoot("end", board)
     }
 
+    /// Runs after testNotice, whose shortcut stays on the phone. Tries what App/Trial.swift describes.
+    func testTrials() {
+        XCUIDevice.shared.press(.home)
+        sleep(2)
+        clear()
+        for (way, number, seconds) in [("#b", "(604) 681-1101", 9.0), ("#c", "(604) 681-1102", 9), ("#f", "(604) 646-9999", 22), ("#g", "(604) 717-3321", 22), ("#e", "(833) 977-8287", 22)] {
+            send(number, way)
+            watch(way, seconds)
+            clear()
+        }
+        // Closed by hand before the app wants to take it away: nothing may pop up afterwards.
+        for (way, number) in [("#h", "(604) 681-1104"), ("#k", "(604) 681-1105")] {
+            send(number, way)
+            for _ in 0..<24 where !done.exists { usleep(300_000) }
+            clear()
+            watch(way, 13)
+            clear()
+        }
+        send("(604) 681-1106", "#d")
+        watch("#d", 10)
+        send("(236) 709-0043", "#d")
+        watch("#d-next", 10)
+        clear()
+        send("(604) 646-9999", "#i")
+        watch("#i", 30)
+        clear()
+        lock()
+        sleep(3)
+        lock()
+        send("(604) 555-0142", "#d")
+        watch("#d-locked", 12)
+    }
+
+    // MARK: Notices
+
+    private var done: XCUIElement { board.buttons["Done"].firstMatch }
+
+    /// Closes whatever cards are on the screen.
+    private func clear() {
+        for _ in 0..<4 where done.waitForExistence(timeout: 1.5) { if done.isHittable { done.tap() }; sleep(1) }
+    }
+
+    private func lock() { XCUIDevice.shared.perform(NSSelectorFromString("pressLockButton")) }
+
+    /// The line at the top of every card on the screen, and "Done" if the system's button is there. Any other message about the shortcut shows up here too.
+    private var cards: [String] {
+        guard let root = try? board.snapshot() else { return ["unreadable"] }
+        var found: [String] = []
+        func walk(_ e: XCUIElementSnapshot) {
+            if e.elementType == .button, e.label == "Done" { found.append("Done") }
+            if e.elementType == .staticText, e.label.count < 90, ["来电成分表", "刚才没接", "(604)", "(236)", "(217)", "(833)", "+44", "hortcut", "utomation", "rror", "problem"].contains(where: { e.label.contains($0) }) { found.append(e.label) }
+            e.children.forEach(walk)
+        }
+        walk(root)
+        return found
+    }
+
+    /// Looks every two seconds what is on the screen, and keeps small pictures.
+    private func watch(_ name: String, _ seconds: Double) {
+        let start = Date.now
+        repeat {
+            let at = Date.now.timeIntervalSince(start), image = XCUIScreen.main.screenshot().image, size = CGSize(width: 321, height: 695)
+            let small = UIGraphicsImageRenderer(size: size, format: { let f = UIGraphicsImageRendererFormat(); f.scale = 1; return f }()).image { _ in image.draw(in: CGRect(origin: .zero, size: size)) }
+            try? small.jpegData(compressionQuality: 0.6)?.write(to: URL(fileURLWithPath: "/tmp/shots/w-\(name.replacingOccurrences(of: "#", with: "way-"))-\(String(format: "%04.1f", at)).jpg"))
+            print("WATCH \(name) \(String(format: "%.1f", at)) s: \(cards)")
+            usleep(900_000)
+        } while Date.now.timeIntervalSince(start) < seconds
+    }
+
+    private func check(_ name: String, shows wanted: String?) {
+        let now = cards
+        let ok = wanted.map { w in now.contains { $0.contains("成分表") && $0.contains(w) } } ?? !now.contains("Done")
+        print("\(ok ? "SHOWN" : "NOT SHOWN") \(name): wanted \(wanted ?? "no card"), there is \(now)")
+        shoot(name + (ok ? "" : "-wrong"), board)
+        if !ok { XCTFail("\(name): wanted \(wanted ?? "no card")") }
+    }
+
+    private static var sent = 0
     /// The build script waits for these files and turns each into a notice of the test app.
-    private func send(_ n: Int, _ title: String, _ body: String) {
+    private func send(_ title: String, _ body: String = "") {
+        Self.sent += 1
         let notice = ["aps": ["alert": ["title": title, "body": body], "sound": "default"]]
-        try? JSONSerialization.data(withJSONObject: notice).write(to: URL(fileURLWithPath: "/tmp/shots/push-\(n).json"), options: .atomic)
+        try? JSONSerialization.data(withJSONObject: notice).write(to: URL(fileURLWithPath: "/tmp/shots/push-\(Self.sent).json"), options: .atomic)
     }
 }

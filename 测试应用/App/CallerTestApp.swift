@@ -50,7 +50,7 @@ final class HomeModel: ObservableObject {
     }
 
     func headline(_ ring: CallLog.Ring) -> String {
-        guard ring.key != nil else { return english ? "In your contacts" : "通讯录里的人" }
+        guard ring.key != nil else { return english ? "Had a name, no card" : "有名字，没弹卡" }
         return analyst?.card(Caller.read(ring.text)).headline ?? ""
     }
 
@@ -150,7 +150,8 @@ struct HomeView: View {
                 Text(say("还没有。下一个电话响的时候，这里会多一行。", "None yet. The next ringing call adds a line here.")).font(.system(size: 15)).padding(.vertical, 10)
             }
             ForEach(model.rings.prefix(30)) { r in
-                row(model.headline(r), r.at.formatted(.dateTime.month(.defaultDigits).day().hour().minute())) { if r.key != nil { model.typed = Caller.clean(r.text).components(separatedBy: "\n")[0] } }
+                let number = r.key == nil ? "" : Caller.clean(r.text).components(separatedBy: "\n")[0]
+                row(model.headline(r), r.at.formatted(.dateTime.month(.defaultDigits).day().hour().minute()), number) { if !number.isEmpty { model.typed = number } }
             }
             if !model.rings.isEmpty {
                 Button(say("清除这些记录", "Clear this list")) { model.clearCalls() }.font(.system(size: 15, weight: .semibold)).underline().padding(.top, 10)
@@ -175,11 +176,14 @@ struct HomeView: View {
         VStack(alignment: .leading, spacing: 6) { Text(text).font(.system(size: 19, weight: .black)); Rectangle().frame(height: 5) }
     }
 
-    private func row(_ left: String, _ right: String, _ action: @escaping () -> Void) -> some View {
+    private func row(_ left: String, _ right: String, _ below: String = "", _ action: @escaping () -> Void) -> some View {
         Button(action: action) {
             VStack(spacing: 0) {
                 HStack(alignment: .firstTextBaseline) {
-                    Text(left).font(.system(size: 16, weight: .bold)).lineLimit(1).minimumScaleFactor(0.7)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(left).font(.system(size: 16, weight: .bold)).lineLimit(1).minimumScaleFactor(0.7)
+                        if !below.isEmpty { Text(below).font(.system(size: 14, weight: .medium)).lineLimit(1) }
+                    }
                     Spacer(minLength: 10)
                     Text(right).font(.system(size: 15, weight: .medium)).lineLimit(1)
                 }

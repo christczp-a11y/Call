@@ -28,30 +28,34 @@ enum SelfCheck {
         var empty = CallLog()
         empty.clear(); empty.save()
         let start = Date(timeIntervalSince1970: 1_798_480_800)       // 28 December 2026, 10:00 in Vancouver
-        func ring(_ text: String, _ after: Double) throws -> Ringing.Shown { try Ringing.show(text, at: start.addingTimeInterval(after)) }
+        struct NothingShown: Error { let text: String }
+        func quiet(_ text: String, _ after: Double) throws -> Bool { try Ringing.show(text, at: start.addingTimeInterval(after)) == nil }
+        func ring(_ text: String, _ after: Double) throws -> Ringing.Shown {
+            guard let shown = try Ringing.show(text, at: start.addingTimeInterval(after)) else { throw NothingShown(text: text) }
+            return shown
+        }
         let clock = ContinuousClock.now, a = try ring("(236) 709-0043", 0), first = (ContinuousClock.now - clock) / .milliseconds(1)
         check("first card \(a.title): \(a.card.headline), \(String(format: "%.0f", first)) ms", a.card.number == "(236) 709-0043" && a.card.showsParts)
         _ = try ring("(236) 709-0043", 5)
         check("second notice of the same ring is not a new call", CallLog.load().rings.count == 1)
-        let b = try ring("British Columbia\nVancouver, BC, Canada\nMissed call", 40)
-        check("missed call without a number shows the caller again: \(b.title)", b.card.headline == a.card.headline && b.title.contains("(236) 709-0043") && CallLog.load().rings.count == 1)
+        check("one call, one card: none when it is reported as missed", try quiet("British Columbia\nVancouver, BC, Canada\nMissed call", 40) && quiet("(236) 709-0043\nMissed call", 42) && CallLog.load().rings.count == 1)
         let c = try ring("(236) 709-0043", 1800)
         check("second call today: \(c.card.rows.last?.value ?? "")", c.card.rows.last?.value == "今天第 2 次")
-        let d = try ring("Mom", 2400)
-        check("contact: \(d.title), \(d.card.headline)", d.card.headline == "通讯录里的人" && CallLog.load().rings.last?.text == "")
-        let e = try ring("Mom\nMissed call", 2430)
-        check("missed call of a contact: \(e.card.headline)", e.card.headline == "通讯录里的人" && CallLog.load().rings.count == 3)
+        check("a name gets no card, and is not kept", try quiet("Mom", 2400) && quiet("Mom\nMissed call", 2430) && CallLog.load().rings.count == 3 && CallLog.load().rings.last?.text == "")
         let f = try ring("No Caller ID", 3000)
         check("hidden number: \(f.card.headline)", f.card.headline == "对方藏了号码")
         let g = try ring("+86 10 6512 3456", 3600)
         check("abroad: \(g.card.headline), \(g.card.rows.map(\.value))", g.card.number == "+86 10 6512 3456" && !g.card.rows.isEmpty)
         let h = try ring("(604) 646-9999\nLikely Spam", 4200)
         check("label of the phone company goes first: \(h.card.headline), \(h.card.note)", h.card.rows.first?.value == "Likely Spam" && h.card.headline == "电话公司说可能是骚扰" && h.card.note == "光看号码：Burnaby RCMP")
+        let e = try ring("(250) 555-0143\nMissed call", 4400)
+        check("missed while the phone was off: \(e.title), \(e.card.headline)", e.title.hasPrefix("刚才没接的电话"))
         let i = try ring("Likely Fraud", 4500)
         check("label without a number: \(i.card.headline), \(i.card.note)", i.card.headline == "电话公司说可能是诈骗" && i.card.note == "通知里没有号码")
         check("time per card noted", CallLog.load().rings.allSatisfy { $0.took != nil })
-        var again = [Double]()
-        for i in 0..<20 { let t = ContinuousClock.now; _ = try ring("(604) 681-1\(100 + i)", 5000 + Double(i) * 60); again.append((ContinuousClock.now - t) / .milliseconds(1)) }
+        var again = [Double](), last = h
+        for i in 0..<20 { let t = ContinuousClock.now; last = try ring("(604) 681-1\(100 + i)", 5000 + Double(i) * 60); again.append((ContinuousClock.now - t) / .milliseconds(1)) }
+        check("other numbers of the same block: \(last.card.rows.first?.value ?? "")", last.card.rows.first?.value == "另外 19 个号码" && a.card.rows.allSatisfy { $0.label != "同号段打过你" })
         check("later cards \(String(format: "%.1f", again.sorted()[10])) ms", again.sorted()[10] < 300)
     }
 
@@ -84,10 +88,10 @@ enum SelfCheck {
             if wrong <= 5 { log += "APP \(out)\nREF \(f[4])\n" }
         }
         check("\(lines.count) cards equal to the reference program, \(wrong) different, \(clocks) with another clock", wrong == 0 && clocks < 5 && lines.count > 500)
-        check("the tallest of these cards is \(Int(tallest.0)) points: \(tallest.1)", tallest.0 > 60 && tallest.0 <= 400)
+        check("the tallest of these cards is \(tallest.0) points: \(tallest.1)", tallest.0 > 60 && tallest.0 <= SystemCard.room)
     }
 
-    /// Pictures to look at. The height counts: the system starts its card 45 points from the top and adds 142 points of its own, and the first button on the ringing screen is at 629.
+    /// Pictures to look at. The height counts: what does not fit ends up under the system's "Done" button.
     private static func draw() throws {
         let folder = documents.appending(path: "cards"), facts = try [false, true].map { try Analyst(english: $0) }
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
@@ -100,7 +104,7 @@ enum SelfCheck {
                 picture.scale = 2
                 guard let image = picture.uiImage, let png = image.pngData() else { check("picture of \(text)", false); continue }
                 try png.write(to: folder.appending(path: String(format: "%@%02d.png", english ? "en" : "zh", i + 1)))
-                if image.size.height > 400 || image.size.height < 60 { check("height of \(text): \(image.size.height)", false) }
+                if image.size.height > SystemCard.room || image.size.height < 60 { check("height of \(text): \(image.size.height)", false) }
                 log += "CARD \(english ? "en" : "zh") \(Int(image.size.height)) pt | \(card.headline) | \(card.note) | \(card.blank) | \(card.rows.map { "\($0.label) \($0.value) \($0.times)" }.joined(separator: " · "))\n"
             }
         }

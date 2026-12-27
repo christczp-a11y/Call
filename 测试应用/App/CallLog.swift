@@ -47,5 +47,11 @@ struct CallLog: Codable, Equatable {
         return (max(same.count, 1), max(same.filter { Calendar.current.isDate($0.at, inSameDayAs: ring.at) }.count, 1))
     }
 
+    /// How many other numbers with the same first seven digits have rung here in the past year. A campaign often walks through one block.
+    func neighbours(_ ring: Ring) -> Int {
+        guard let key = ring.key, key.hasPrefix("+1"), key.count == 12 else { return 0 }
+        return Set(rings.filter { $0.at <= ring.at && ring.at.timeIntervalSince($0.at) < 365 * 86400 }.compactMap(\.key).filter { $0 != key && $0.hasPrefix(key.prefix(9)) }).count
+    }
+
     mutating func clear() { rings = [] }
 }
