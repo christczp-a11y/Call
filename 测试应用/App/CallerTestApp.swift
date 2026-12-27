@@ -94,7 +94,12 @@ struct SetupView: View {
             }
             .navigationTitle("来电测试")
         }
-        .task { await model.refresh() }
+        .task {
+            await model.refresh()
+            #if targetEnvironment(simulator)
+            await model.tryNow()
+            #endif
+        }
         .onChange(of: phase) { _, new in if new == .active { Task { await model.refresh() } } }
     }
 }
