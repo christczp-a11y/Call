@@ -104,10 +104,11 @@ struct SetupView: View {
 }
 
 #if targetEnvironment(simulator)
-/// Runs on the build machine only and prints one line per check.
+/// Runs on the build machine only and writes one line per check to Documents/check.txt.
 enum SelfCheck {
     static func run() async {
-        func check(_ name: String, _ ok: Bool) { print("CHECK \(ok ? "ok" : "FAILED") \(name)") }
+        var log = ""
+        func check(_ name: String, _ ok: Bool) { log += "CHECK \(ok ? "ok" : "FAILED") \(name)\n" }
         check("normalize local", LabelStore.normalize("(604) 224-9376") == 16042249376)
         check("normalize +1 with second line", LabelStore.normalize("+1 (604) 224-9376\nMissed call") == 16042249376)
         check("contact name is skipped", LabelStore.normalize("Mom") == nil)
@@ -128,7 +129,8 @@ enum SelfCheck {
         check("unknown number gets no invented name", unknown == CallerDisplay.unknown && SharedNames.found.isEmpty)
         let contact = await CallerDisplay.show("Mom")
         check("contact: \(contact)", contact == "通讯录里的人")
-        print("CHECK done")
+        log += "CHECK done\n"
+        try? log.write(to: URL.documentsDirectory.appending(path: "check.txt"), atomically: true, encoding: .utf8)
     }
 }
 #endif

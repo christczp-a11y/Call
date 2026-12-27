@@ -23,11 +23,12 @@ jobs:
             -destination "id=$dev" -derivedDataPath /tmp/dd build | grep -E "error:|warning: [^M]|BUILD" || true
           xcrun simctl bootstatus "$dev" -b | tail -1
           xcrun simctl install "$dev" /tmp/dd/Build/Products/Debug-iphonesimulator/CallerTest.app
-          xcrun simctl launch --stdout=/tmp/shots/log.txt "$dev" ca.callertest.app
-          for i in $(seq 1 15); do grep -q "CHECK done" /tmp/shots/log.txt && break; sleep 2; done
+          xcrun simctl launch "$dev" ca.callertest.app
+          log="$(xcrun simctl get_app_container "$dev" ca.callertest.app data)/Documents/check.txt"
+          for i in $(seq 1 20); do [ -f "$log" ] && break; sleep 2; done
           xcrun simctl io "$dev" screenshot /tmp/shots/app.png
-          cat /tmp/shots/log.txt
-          grep -q "CHECK done" /tmp/shots/log.txt && ! grep -q "CHECK FAILED" /tmp/shots/log.txt
+          cat "$log"
+          grep -q "CHECK done" "$log" && ! grep -q "CHECK FAILED" "$log"
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: check, path: /tmp/shots }
