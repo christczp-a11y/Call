@@ -8,6 +8,7 @@ import XCTest
 final class SystemCardTests: XCTestCase {
     private let shortcuts = XCUIApplication(bundleIdentifier: "com.apple.shortcuts"), board = XCUIApplication(bundleIdentifier: "com.apple.springboard")
     private var step = 0
+    private static var built = false
 
     // MARK: Pictures
 
@@ -70,8 +71,15 @@ final class SystemCardTests: XCTestCase {
     private func addAction() -> Bool {
         guard tap("Search", in: shortcuts) else { return false }
         passWelcome(shortcuts)
-        shortcuts.typeText("显示来电")
-        sleep(3)
+        // A phone that has just been set up finds nothing at first: ask again.
+        let hit = shortcuts.cells.matching(NSPredicate(format: "label CONTAINS %@", "显示来电是谁")).firstMatch
+        for _ in 0..<5 {
+            shortcuts.typeText("显示来电")
+            if hit.waitForExistence(timeout: 10) { break }
+            shoot("nothing-found", shortcuts)
+            shortcuts.buttons["Clear text"].firstMatch.tap()
+            sleep(2)
+        }
         shoot("search", shortcuts)
         guard tap("显示来电是谁", in: shortcuts) else { return false }
         shoot("action", shortcuts)
@@ -111,6 +119,7 @@ final class SystemCardTests: XCTestCase {
         shoot("variables", shortcuts)
         guard tap("Notification", in: shortcuts) else { return XCTFail("the notice cannot be chosen") }
         shoot("built", shortcuts)
+        Self.built = true
         XCUIDevice.shared.press(.home)
         sleep(3)
         send("(236) 709-0043")
@@ -149,6 +158,7 @@ final class SystemCardTests: XCTestCase {
 
     /// The card that takes itself away ("#q12": after 12 seconds). Runs after testNotice, whose shortcut stays on the phone.
     func testNoticeTimeUp() {
+        guard Self.built else { return XCTFail("there is no shortcut to test with") }
         XCUIDevice.shared.press(.home)
         sleep(2)
         clear()
