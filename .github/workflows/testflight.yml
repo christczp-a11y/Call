@@ -31,11 +31,13 @@ jobs:
           "$RUNNER_TEMP/v/bin/python" tools/asc_setup.py
   upload:
     needs: prepare
-    if: needs.prepare.outputs.ready == 'yes'
+    if: needs.prepare.outputs.team != ''
     runs-on: macos-26
     timeout-minutes: 25
     env:
       TEAM_ID: ${{ needs.prepare.outputs.team }}
+      # Without an app record only signing is tried, nothing is uploaded.
+      DESTINATION: ${{ needs.prepare.outputs.ready == 'yes' && 'upload' || 'export' }}
     steps:
       - uses: actions/checkout@v4
       - name: Archive and upload to TestFlight
@@ -47,10 +49,10 @@ jobs:
           auth=(-allowProvisioningUpdates -authenticationKeyPath "$key" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID")
           xcodebuild archive -project CallerTest.xcodeproj -scheme CallerTest -configuration Release \
             -destination 'generic/platform=iOS' -archivePath /tmp/CallerTest.xcarchive \
-            DEVELOPMENT_TEAM="$TEAM_ID" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" "${auth[@]}" | tail -25
+            DEVELOPMENT_TEAM="$TEAM_ID" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" "${auth[@]}" | grep -E "error:|warning: [^M]|ARCHIVE|rror" | tail -25
           python3 - <<'P'
           import os, plistlib
-          plistlib.dump({"method": "app-store-connect", "destination": "upload", "testFlightInternalTestingOnly": True,
+          plistlib.dump({"method": "app-store-connect", "destination": os.environ["DESTINATION"], "testFlightInternalTestingOnly": True,
                          "teamID": os.environ["TEAM_ID"]}, open("/tmp/export.plist", "wb"))
           P
           xcodebuild -exportArchive -archivePath /tmp/CallerTest.xcarchive -exportOptionsPlist /tmp/export.plist -exportPath /tmp/export "${auth[@]}" | tail -25
