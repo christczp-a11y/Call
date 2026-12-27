@@ -1,6 +1,9 @@
 name: testflight-state
 # Asks App Store Connect whether the newest builds can be installed. Changes and uploads nothing.
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      build: { description: "Wait for this build number", required: false }
 permissions:
   contents: read
 jobs:
@@ -14,24 +17,25 @@ jobs:
       - uses: actions/checkout@v4
       - name: Wait until the newest build can be installed
         working-directory: 测试应用/tools
-        env: { ASC_KEY_P8: "${{ secrets.ASC_KEY_P8 }}" }
+        env: { ASC_KEY_P8: "${{ secrets.ASC_KEY_P8 }}", WANTED: "${{ inputs.build }}" }
         run: |
           export ASC_KEY_PATH="$RUNNER_TEMP/asc.p8"; (umask 077; printf '%s\n' "$ASC_KEY_P8" > "$ASC_KEY_PATH")
           trap 'rm -f "$ASC_KEY_PATH"' EXIT
           python3 -m venv "$RUNNER_TEMP/v" && "$RUNNER_TEMP/v/bin/pip" -q install "pyjwt[crypto]"
           "$RUNNER_TEMP/v/bin/python" - <<'PY'
-          import sys, time, urllib.parse
+          import os, sys, time, urllib.parse
           sys.path.insert(0, ".")
           from asc import call
           app = call("apps?" + urllib.parse.urlencode({"filter[bundleId]": "ca.callertest.app"}))["data"][0]["id"]
           for _ in range(20):
               got = call("builds?" + urllib.parse.urlencode({"filter[app]": app, "sort": "-uploadedDate", "limit": 3, "include": "buildBetaDetail"}))
               beta = {x["id"]: x["attributes"] for x in got.get("included", []) if x["type"] == "buildBetaDetails"}
-              for n, b in enumerate(got["data"]):
+              ready = not os.environ["WANTED"]
+              for b in got["data"]:
                   a, link = b["attributes"], (b["relationships"].get("buildBetaDetail", {}).get("data") or {}).get("id")
                   state = beta.get(link, {}).get("internalBuildState")
                   print("BUILD", a["version"], a["uploadedDate"], a["processingState"], state, flush=True)
-                  if n == 0: newest = a["processingState"]
-              if newest != "PROCESSING": break
+                  ready |= a["version"] == os.environ["WANTED"] and a["processingState"] != "PROCESSING"
+              if ready: break
               time.sleep(30)
           PY
