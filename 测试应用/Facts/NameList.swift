@@ -42,18 +42,24 @@ struct NameList {
         guard digits.utf8.count == 10, let key = Int(digits) else { return nil }
         return data.withUnsafeBytes { raw in
             func four(_ at: Int) -> Int { Int(UInt32(littleEndian: raw.loadUnaligned(fromByteOffset: at, as: UInt32.self))) }
-            guard let h = find(key / 10_000, in: 0..<heads, { four(20 + $0 * 4) }), let i = find(key % 10_000, in: four(starts + h * 4)..<four(starts + h * 4 + 4), { Int(UInt16(littleEndian: raw.loadUnaligned(fromByteOffset: last + $0 * 2, as: UInt16.self))) }) else { return nil }
-            var at = text + four(marks + i / 32 * 4), out: [UInt8] = []
-            for k in (i / 32 * 32)..<i { at += Int(raw[lengths + k]) }
+            func two(_ at: Int) -> Int { Int(UInt16(littleEndian: raw.loadUnaligned(fromByteOffset: at, as: UInt16.self))) }
+            guard let h = find(key / 10_000, in: 0..<heads, { four(20 + $0 * 4) }) else { return nil }
+            let first: Int = four(starts + h * 4), after: Int = four(starts + h * 4 + 4)
+            guard let i = find(key % 10_000, in: first..<after, { two(last + $0 * 2) }) else { return nil }
+            let block: Int = i / 32
+            var at: Int = text + four(marks + block * 4), out: [UInt8] = []
+            for k in (block * 32)..<i { at += Int(raw[lengths + k]) }
             let end = at + Int(raw[lengths + i])
             while at < end {
                 let c = Int(raw[at])
                 if c == 255 { out.append(raw[at + 1]); at += 2; continue }
-                out += raw[(pieces + c * 8)..<(pieces + c * 8 + Int(raw[pieces + 255 * 8 + c]))]
+                let from: Int = pieces + c * 8, size: Int = Int(raw[pieces + 2040 + c])      // 2040 = 255 pieces of 8 bytes
+                out.append(contentsOf: raw[from..<(from + size)])
                 at += 1
             }
             let source = Source(rawValue: raw[flags + i] & 7) ?? .map, parts = String(decoding: out, as: UTF8.self).split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
-            return Entry(name: source == .seen ? "" : parts[0], source: source, site: source == .seen ? parts[0] : parts.count > 1 ? parts[1] : "", page: raw[flags + i] & 8 != 0)
+            let second: String = parts.count > 1 ? parts[1] : "", page: Bool = raw[flags + i] & 8 != 0
+            return source == .seen ? Entry(name: "", source: source, site: parts[0], page: page) : Entry(name: parts[0], source: source, site: second, page: page)
         }
     }
 }
