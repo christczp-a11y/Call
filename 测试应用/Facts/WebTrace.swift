@@ -151,9 +151,18 @@ struct WebTrace: Equatable {
         let label = String(site.prefix { $0 != "." }.filter(\.isLetterOrDigit)), enough = label.count <= 5 ? 0.75 : 0.5
         func best(_ names: [String], _ enough: Double) -> String? {
             // The name that most pages of the site carry: "Université Laval" before "FSA ULaval"
-            let often = Dictionary(names.map { ($0, 1) }, uniquingKeysWith: +)
-            return often.map { (name: $0.key, spells: cover(label, $0.key), times: $0.value) }.filter { $0.spells >= enough }
-                .max { (($0.spells * 10).rounded(), $0.times, -$0.name.count, $0.name) < (($1.spells * 10).rounded(), $1.times, -$1.name.count, $1.name) }.map { $0.name.count > 44 ? spelled(label, $0.name) : $0.name }
+            var often: [String: Int] = [:]
+            for name in names { often[name, default: 0] += 1 }
+            var top: (name: String, rank: (Double, Int, Int, String))?
+            for (name, times) in often {
+                let spells = cover(label, name)
+                guard spells >= enough else { continue }
+                let rank: (Double, Int, Int, String) = ((spells * 10).rounded(), times, -name.count, name)
+                if let known = top, rank < known.rank { continue }
+                top = (name, rank)
+            }
+            guard let name = top?.name else { return nil }
+            return name.count > 44 ? spelled(label, name) : name
         }
         // What an article is about is not the name of the site: "Korean Fashion" at fashionvise.com/korean-fashion-trends
         func subject(_ name: String, _ page: Page) -> Bool { cover(label, name) < 0.75 && telling(name).isSubset(of: Set(words(page.path))) }
@@ -277,27 +286,36 @@ struct WebTrace: Equatable {
         let parts = text.split(separator: ",").map { words(String($0)).joined(separator: " ") }.filter { !$0.isEmpty && !["usa", "us", "united states", "canada"].contains($0) }
         return parts.isEmpty || parts.count < 4 && regions.contains(parts.last!)
     }
-    private static let empty = Set(fold("""
+    /// A list written as text: its parts, without the spaces around them.
+    private static func parted(_ list: String, at mark: Character) -> Set<String> {
+        var parts: Set<String> = []
+        for part in list.split(whereSeparator: { (c: Character) -> Bool in c == mark || c == "\n" }) {
+            let word = String(part).trimmingCharacters(in: .whitespaces)
+            if !word.isEmpty { parts.insert(word) }
+        }
+        return parts
+    }
+    private static let empty: Set<String> = parted(fold("""
         home accueil contact contacts contactez contacter nous joindre about propos us our notre nos votre your you welcome bienvenue page pages phone phones telephone tel number numbers numero call text sms fax email mail courriel
         address adresse adresses hours heures location locations map carte web website site online services service info information informations overview headquarters details more view visit menu search recherche find the and for with les des une a an of to in on at or
         la le de du et en au office offices bureau bureaux central main general inquiries inquiry support help aide faq login news events blog careers jobs privacy policy terms conditions copyright all rights reserved footer header navigation links quick follow social media
         directory directories profile business businesses company companies reviews review rating score description products gallery photos team staff people department departments mailing primary practice provider name names status active back top results result listing listings
         get touch send message form request quote free appointment book today now open closed monday tuesday wednesday thursday friday saturday sunday lundi mardi mercredi jeudi vendredi samedi dimanche facebook twitter instagram linkedin youtube show less other
         under construction coming soon toll cell mobile direct prices price warehouse outbound sales hotline ext extension customer client clients care option options where when who what how why days week by per see canada ontario quebec alberta manitoba toronto montreal vancouver calgary edmonton ottawa laval
-        """).split { $0 == " " || $0 == "\n" }.map(String.init))
+        """), at: " ")
 
-    private static let regions = Set("""
+    private static let regions: Set<String> = parted("""
         alabama,alaska,arizona,arkansas,california,colorado,connecticut,delaware,district of columbia,florida,georgia,hawaii,idaho,illinois,indiana,iowa,kansas,kentucky,louisiana,maine,maryland,massachusetts,michigan,minnesota,mississippi,missouri,montana
         nebraska,nevada,new hampshire,new jersey,new mexico,new york,north carolina,north dakota,ohio,oklahoma,oregon,pennsylvania,puerto rico,rhode island,south carolina,south dakota,tennessee,texas,utah,vermont,virginia,washington,west virginia,wisconsin,wyoming
         british columbia,colombie britannique,alberta,saskatchewan,manitoba,ontario,quebec,new brunswick,nouveau brunswick,nova scotia,nouvelle ecosse,prince edward island,newfoundland and labrador,newfoundland,yukon,northwest territories,nunavut
-        """.split { $0 == "," || $0 == "\n" }.map { $0.trimmingCharacters(in: .whitespaces) })
+        """, at: ",")
 
-    private static let directories = Set("""
+    private static let directories: Set<String> = parted("""
         yellowpages.ca pagesjaunes.ca yellowpages.com bbb.org zoominfo.com yelp.com yelp.ca facebook.com linkedin.com instagram.com opengovca.com opencorporates.com dnb.com mapquest.com chamberofcommerce.com construction411.com
         trouverunentrepreneur.com veriflicence.ca plombiersqc.ca annuaireplombiers.ca cshq.ca laconstruction.ca gaf.ca gaf.com portailconstructo.com construmd.com affairespublications.com kijiji.ca centris.ca realtor.ca npidb.org npiprofile.com
         fresha.com agencycanada.com medicare.gov tebra.com healthgrades.com webmd.com ratemds.com medicard.com cpsa.ca allbiz.com cylex.ca hotfrog.ca n49.com canpages.ca foursquare.com tripadvisor.ca tripadvisor.com
         indeed.com glassdoor.com crunchbase.com rocketreach.co signalhire.com pissedconsumer.com trustpilot.com mergr.com tradesverified.ca buildzoom.com houzz.com homestars.com thumbtack.com angi.com findhelp.org 211qc.ca
-        """.split { $0 == " " || $0 == "\n" }.map(String.init))
+        """, at: " ")
 
     /// One business per page, and its name opens the title.
     private static let profiles: Set<String> = ["facebook.com", "instagram.com", "linkedin.com", "zoominfo.com", "bbb.org", "rocketreach.co", "npidb.org", "dnb.com", "crunchbase.com", "npiprofile.com"]
