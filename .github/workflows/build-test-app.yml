@@ -6,7 +6,8 @@ permissions:
   contents: read
 jobs:
   simulate:
-    runs-on: macos-26
+    # The machine with iOS 27, which is what the test phone runs.
+    runs-on: xcode-27
     timeout-minutes: 25
     defaults:
       run: { working-directory: 测试应用 }
@@ -20,7 +21,9 @@ jobs:
           mkdir -p /tmp/shots
           python3 tools/unpack.py
           brew install xcodegen >/dev/null && xcodegen generate
-          dev=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if 'iPhone' in x['name'] and 'Pro Max' in x['name']][-1])")
+          # The model of the test phone: its screen has a notch, and the system puts the card somewhere else than on newer models.
+          runtime=$(xcrun simctl list runtimes -j | python3 -c "import json,sys; r=[x for x in json.load(sys.stdin)['runtimes'] if x['isAvailable'] and 'iOS' in x['identifier']]; print(max(r, key=lambda x: [int(v) for v in x['version'].split('.')])['identifier'])")
+          dev=$(xcrun simctl create test-phone com.apple.CoreSimulator.SimDeviceType.iPhone-13-Pro-Max "$runtime"); echo "$runtime $dev"
           echo "dev=$dev" >> "$GITHUB_ENV"
           xcrun simctl boot "$dev"
           xcodebuild -project CallerTest.xcodeproj -scheme CallerTest -configuration Debug \
@@ -40,17 +43,23 @@ jobs:
           cp -R "$docs/cards" /tmp/shots/ || true
           cat "$docs/check.txt" | tee /tmp/shots/check.txt
           xcrun simctl terminate "$dev" ca.callertest.app
-          xcrun simctl launch "$dev" ca.callertest.app -typed "(236) 709-0043"
+          xcrun simctl launch "$dev" ca.callertest.app -typed 236-709-0043
           sleep 4
           xcrun simctl io "$dev" screenshot /tmp/shots/home-typed.png
           grep -q "CHECK done" "$docs/check.txt" && ! grep -q "CHECK FAILED" "$docs/check.txt"
       - name: Let the system show the card
         if: always()
         continue-on-error: true
-        timeout-minutes: 6
+        timeout-minutes: 9
         run: |
           xcodebuild -project CallerTest.xcodeproj -scheme CallerTest -destination "id=$dev" -derivedDataPath /tmp/dd \
-            test-without-building > /tmp/shots/uitest.log 2>&1; grep -E "error:|Test Case|passed|failed" /tmp/shots/uitest.log | tail -15
+            test-without-building > /tmp/shots/uitest.log 2>&1 && ok=1 || ok=0
+          grep -E "error:|REFUSED|Test Case" /tmp/shots/uitest.log | cut -c1-260 | tail -25
+          # Why the system refused, if it did: its own log about this app, and crash reports.
+          xcrun simctl spawn "$dev" log show --last 6m --info --style compact --predicate 'process IN {"Shortcuts","siriactionsd","linkd","CallerTest","BackgroundShortcutRunner"} OR eventMessage CONTAINS[c] "callertest"' > /tmp/shots/system.log 2>&1 || true
+          find ~/Library/Logs/DiagnosticReports "$HOME/Library/Developer/CoreSimulator/Devices/$dev/data/Library/Logs/CrashReporter" -name "*.ips" -mmin -15 -exec cp {} /tmp/shots/ \; 2>/dev/null || true
+          ls -la /tmp/shots | awk '{print $5, $9}' | tail -60
+          [ "$ok" = 1 ]
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: check, path: /tmp/shots }

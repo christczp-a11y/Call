@@ -59,7 +59,7 @@ enum SelfCheck {
         let names = try NameList(file: Library.folder.appending(path: "names.bin")), world = try World(folder: Library.folder.appending(path: "world"))
         let facts = try [false, true].map { try NumberFacts(folder: Library.folder, complaints: list, today: 2553, english: $0) }
         let lines = try String(contentsOf: documents.appending(path: "cases.tsv"), encoding: .utf8).split(separator: "\n")
-        var wrong = 0, clocks = 0
+        var wrong = 0, clocks = 0, tallest = (CGFloat(0), "")
         for l in lines {
             let f = l.split(separator: "\t", omittingEmptySubsequences: false).map(String.init), r = Caller.read(f[3].replacingOccurrences(of: "\\n", with: "\n")), kind: String
             switch r.caller {
@@ -73,6 +73,8 @@ enum SelfCheck {
             var out = "\(kind)|\(r.label ?? "")|\(r.missed ? 1 : 0)|"
             if let c = facts[Int(f[0])!].card(for: r, names: names, world: { world }, now: now, calls: Int(f[1])!, today: Int(f[2])!) {
                 out += ([c.headline, c.note, c.number, c.parts.map { "\($0.name)\($0.tenths)" }.joined(separator: ","), c.blank] + c.rows.map { "\($0.label)/\($0.value)/\($0.times)" }).joined(separator: "|")
+                let height = UIHostingController(rootView: SystemCard(card: c, english: f[0] == "1")).sizeThatFits(in: CGSize(width: 411, height: 2000)).height
+                if height > tallest.0 { tallest = (height, "\(c.headline), \(c.note)") }
             } else { out += "none" }
             if out == f[4] { continue }
             if kind.hasPrefix("abroad"), out.split(separator: "|").count == f[4].split(separator: "|").count, zip(out.split(separator: "|"), f[4].split(separator: "|")).filter({ $0 != $1 }).count == 1 { clocks += 1; log += "CLOCK \(out)\n      \(f[4])\n"; continue }
@@ -80,6 +82,7 @@ enum SelfCheck {
             if wrong <= 5 { log += "APP \(out)\nREF \(f[4])\n" }
         }
         check("\(lines.count) cards equal to the reference program, \(wrong) different, \(clocks) with another clock", wrong == 0 && clocks < 5 && lines.count > 500)
+        check("the tallest of these cards is \(Int(tallest.0)) points: \(tallest.1)", tallest.0 > 60 && tallest.0 <= 340)
     }
 
     /// Pictures to look at. The height counts: a card over 340 points would reach the answer buttons.

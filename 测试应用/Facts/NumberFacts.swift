@@ -13,7 +13,7 @@ struct NumberFacts {
     struct Row: Equatable { let label: String; let value: String; let times: String }
     struct Card {
         let headline: String, note: String, number: String
-        let parts: [Part], rows: [Row]
+        let parts: [Part]; var rows: [Row]
         let spam: Double, shop: Double, person: Double
         /// False when the ten squares would say nothing useful: nobody holds the number, it is abroad, or an organisation has published it.
         let showsParts: Bool
@@ -197,11 +197,11 @@ struct NumberFacts {
         if let label { rows.insert(label, at: 0) }
         if calls > 1 { rows = Array(rows.prefix(label == nil ? 4 : 5)) + [called(calls, today)] }
         let names = tollFree ? [say("骚扰推销", "Telemarketing"), say("公司客服", "Support")] : [say("骚扰推销", "Telemarketing"), say("店家公司", "Business"), say("个人", "Person")]
-        // Fake: nobody can hold the number, or its owner says it never calls from it. Nine squares; one stays blank as always.
+        // Fake: nobody can hold the number, or its owner says it never calls from it. Named: an organisation says in public that it is a scammer's. Nine squares; one stays blank as always.
         // Real, but often copied: the number is genuine, the caller may not be, so there are no shares.
         let fake = (missing && official == nil) || official?.kind == .never, copied = !fake && (listed?.source.copied == true && official == nil || official?.kind == .copied), named = official?.kind == .fake
-        let parts = fake ? [Part(name: say("假号码", "Fake number"), tenths: 9)] : pager || copied || named ? [] : zip(names, t).map { Part(name: $0, tenths: $1) }
-        let blank = pager ? say("寻呼机号段没有来电数据，不猜", "No call data for pagers, so no guess") : copied ? say("号码是真的，打来的人不一定是", "The number is real; the caller may not be") : named ? say("被公开点名的号码，不用猜", "Named in public, no guess needed") : ""
+        let parts = fake ? [Part(name: say("假号码", "Fake number"), tenths: 9)] : named ? [Part(name: say("骗子号码", "Scammer's number"), tenths: 9)] : pager || copied ? [] : zip(names, t).map { Part(name: $0, tenths: $1) }
+        let blank = pager ? say("寻呼机号段没有来电数据，不猜", "No call data for pagers, so no guess") : copied ? say("号码是真的，打来的人不一定是", "The number is real; the caller may not be") : ""
         return Card(headline: headline, note: note, number: shown, parts: parts, rows: rows, spam: p[0], shop: p[1], person: p[2], showsParts: !parts.isEmpty, blank: blank)
     }
 

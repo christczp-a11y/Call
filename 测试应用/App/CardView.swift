@@ -43,9 +43,10 @@ struct CardView: View {
     }
 
     /// As large as fits on one line; long shop names go down to 25 points and then take two lines.
-    private var headlineSize: CGFloat {
-        let units = card.headline.unicodeScalars.reduce(CGFloat(0)) { $0 + ($1.value > 0x2E7F ? 1 : $1.properties.isUppercase ? 0.72 : 0.58) }
-        return min(34, max(25, 340 / max(units, 1)))
+    private var headlineSize: CGFloat { min(34, max(25, 340 / max(Self.width(card.headline), 1))) }
+    static func takesTwoLines(_ headline: String) -> Bool { width(headline) * 25 > 340 }
+    private static func width(_ headline: String) -> CGFloat {
+        headline.unicodeScalars.reduce(CGFloat(0)) { $0 + ($1.value > 0x2E7F ? 1 : $1.properties.isUppercase ? 0.72 : 0.58) }
     }
 
     // MARK: Ten squares
@@ -120,17 +121,19 @@ struct CardView: View {
 
     private var facts: some View {
         VStack(alignment: .leading, spacing: 0) {
-            HStack {
-                Text(card.parts.count > 1 ? say("按号码推算，号码可伪造", "Worked out from the number, which can be faked") : card.number.isEmpty ? "" : say("号码可以伪造", "Numbers can be faked"))
-                Spacer()
-                if card.rows.contains(where: { !$0.times.isEmpty }) { Text(say("骚扰号里多常见", "How common in spam")) }
+            if !card.number.isEmpty {
+                HStack {
+                    Text(card.parts.count > 1 ? say("按号码推算，号码可伪造", "Worked out from the number, which can be faked") : say("号码可以伪造", "Numbers can be faked"))
+                    Spacer()
+                    if card.rows.contains(where: { !$0.times.isEmpty }) { Text(say("骚扰号里多常见", "How common in spam")) }
+                }
+                .font(.system(size: 11, weight: .medium)).lineLimit(1).minimumScaleFactor(0.8).padding(.top, 4)
             }
-            .font(.system(size: 11, weight: .medium)).lineLimit(1).minimumScaleFactor(0.8).padding(.top, 4)
             ForEach(card.rows.indices, id: \.self) { i in
                 if i > 0 { Rectangle().frame(height: 0.7) }
                 HStack(alignment: .firstTextBaseline, spacing: 9) {
                     Text(card.rows[i].label).fontWeight(.heavy).layoutPriority(1)
-                    Text(card.rows[i].value).fontWeight(.medium).minimumScaleFactor(0.7)
+                    Text(card.rows[i].value).font(.system(size: 13, weight: .medium)).minimumScaleFactor(0.75).layoutPriority(0.5)
                     Spacer(minLength: 4)
                     if !card.rows[i].times.isEmpty { Text(card.rows[i].times).fontWeight(.heavy).layoutPriority(1) }
                 }
@@ -143,5 +146,17 @@ struct CardView: View {
 /// The label inside the system's own card, which appears over the ringing call.
 struct SystemCard: View {
     let card: NumberFacts.Card, english: Bool
-    var body: some View { CardView(card: card, english: english).padding(.horizontal, 10).padding(.vertical, 6) }
+    var body: some View { CardView(card: card.short(english), english: english).padding(.horizontal, 10).padding(.vertical, 6) }
+}
+
+extension NumberFacts.Card {
+    /// At most five facts, or four when there is a line under the headline or the headline takes two lines: more would push the card down to the answer buttons.
+    /// The place goes first, because the phone shows it by itself while it rings; then facts that are as common among ordinary numbers. How often this caller rang stays.
+    func short(_ english: Bool) -> NumberFacts.Card {
+        let most = note.isEmpty && !CardView.takesTwoLines(headline) ? 5 : 4, place = english ? "From" : "归属地", same = english ? "Same" : "差不多"
+        var card = self
+        if card.rows.count > most, let i = card.rows.firstIndex(where: { $0.label == place }) { card.rows.remove(at: i) }
+        while card.rows.count > most { card.rows.remove(at: card.rows.lastIndex { $0.times == same } ?? card.rows.count - 2) }
+        return card
+    }
 }

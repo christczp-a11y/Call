@@ -134,7 +134,7 @@ struct HomeView: View {
     /// Numbers of institutions, numbers reserved for examples, and numbers from public complaints. None belongs to a private person.
     private struct Example: Identifiable { let zh: String, en: String, number: String; var id: String { number } }
     private static let examples = [
-        Example(zh: "加拿大被投诉过的号码", en: "Reported, Canada", number: "(236) 709-0043"), Example(zh: "本月被投诉最多的号码", en: "Most reported this month", number: "(217) 863-7204"),
+        Example(zh: "加拿大被投诉过的号码", en: "Reported, Canada", number: "(236) 709-0043"), Example(zh: "被投诉多次的号码", en: "Reported many times", number: "(217) 863-7204"),
         Example(zh: "警察局，号码被冒用", en: "Police, being copied", number: "(604) 646-9999"), Example(zh: "警察局，从不用它打出", en: "Police, never calls from it", number: "(604) 717-3321"),
         Example(zh: "政府机构", en: "Government", number: "(833) 977-8287"), Example(zh: "没人在用的号码", en: "Not in use", number: "(604) 555-0142"),
         Example(zh: "英国", en: "United Kingdom", number: "+44 20 7946 0958"), Example(zh: "藏起来的号码", en: "Hidden number", number: "No Caller ID")
