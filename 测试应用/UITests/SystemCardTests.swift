@@ -22,6 +22,14 @@ final class SystemCardTests: XCTestCase {
 
     // MARK: Fingers
 
+    /// The test tool waits until every animation has ended, for up to a minute before and after each touch.
+    /// In the Shortcuts app one sometimes never ends, and the whole test runs out of time. This is the tool's own limit, only without a public name.
+    private func patience(_ seconds: Double) {
+        guard let limit = dlsym(UnsafeMutableRawPointer(bitPattern: -2), "_XCTSetApplicationStateTimeout") else { return print("PATIENCE cannot be set") }
+        unsafeBitCast(limit, to: (@convention(c) (Double) -> Void).self)(seconds)
+        print("PATIENCE \(seconds) s")
+    }
+
     private func passWelcome(_ app: XCUIApplication) {
         for word in ["Continue", "Get Started", "Done", "Allow"] where app.buttons[word].firstMatch.exists { app.buttons[word].firstMatch.tap(); sleep(1) }
     }
@@ -54,6 +62,7 @@ final class SystemCardTests: XCTestCase {
 
     private func newShortcut() -> Bool {
         shortcuts.launch()
+        patience(5)
         sleep(2)
         passWelcome(shortcuts)
         let add = shortcuts.buttons["main.button.newshortcut"].firstMatch
@@ -119,6 +128,7 @@ final class SystemCardTests: XCTestCase {
         shoot("variables", shortcuts)
         guard tap("Notification", in: shortcuts) else { return XCTFail("the notice cannot be chosen") }
         shoot("built", shortcuts)
+        patience(60)
         Self.built = true
         XCUIDevice.shared.press(.home)
         sleep(3)
