@@ -82,10 +82,10 @@ enum SelfCheck {
             if wrong <= 5 { log += "APP \(out)\nREF \(f[4])\n" }
         }
         check("\(lines.count) cards equal to the reference program, \(wrong) different, \(clocks) with another clock", wrong == 0 && clocks < 5 && lines.count > 500)
-        check("the tallest of these cards is \(Int(tallest.0)) points: \(tallest.1)", tallest.0 > 60 && tallest.0 <= 340)
+        check("the tallest of these cards is \(Int(tallest.0)) points: \(tallest.1)", tallest.0 > 60 && tallest.0 <= 400)
     }
 
-    /// Pictures to look at. The height counts: a card over 340 points would reach the answer buttons.
+    /// Pictures to look at. The height counts: the system starts its card 45 points from the top and adds 142 points of its own, and the first button on the ringing screen is at 629.
     private static func draw() throws {
         let folder = documents.appending(path: "cards"), facts = try [false, true].map { try Analyst(english: $0) }
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
@@ -98,7 +98,7 @@ enum SelfCheck {
                 picture.scale = 2
                 guard let image = picture.uiImage, let png = image.pngData() else { check("picture of \(text)", false); continue }
                 try png.write(to: folder.appending(path: String(format: "%@%02d.png", english ? "en" : "zh", i + 1)))
-                if image.size.height > 340 || image.size.height < 60 { check("height of \(text): \(image.size.height)", false) }
+                if image.size.height > 400 || image.size.height < 60 { check("height of \(text): \(image.size.height)", false) }
                 log += "CARD \(english ? "en" : "zh") \(Int(image.size.height)) pt | \(card.headline) | \(card.note) | \(card.blank) | \(card.rows.map { "\($0.label) \($0.value) \($0.times)" }.joined(separator: " · "))\n"
             }
         }

@@ -9,6 +9,8 @@ final class SystemCardTests: XCTestCase {
     private let shortcuts = XCUIApplication(bundleIdentifier: "com.apple.shortcuts"), board = XCUIApplication(bundleIdentifier: "com.apple.springboard")
     private var step = 0
 
+    override func setUp() async throws { _ = words() } // The first reading is slow; it should not count as waiting for the card.
+
     // MARK: Pictures
 
     private func shoot(_ name: String, _ app: XCUIApplication? = nil) {
@@ -19,9 +21,17 @@ final class SystemCardTests: XCTestCase {
         if let app { try? app.debugDescription.write(to: file.appendingPathExtension("txt"), atomically: true, encoding: .utf8) }
     }
 
+    /// Pictures one after the other, to see when the card came.
+    private func film(seconds: Double) -> [(at: Double, picture: Data)] {
+        let start = Date.now
+        var all: [(Double, Data)] = []
+        while Date.now.timeIntervalSince(start) < seconds { all.append((Date.now.timeIntervalSince(start), XCUIScreen.main.screenshot().pngRepresentation)) }
+        return all
+    }
+
     /// What can be read on the screen, whichever program drew it.
-    private func words() -> String {
-        guard let picture = XCUIScreen.main.screenshot().image.cgImage else { return "" }
+    private func words(on file: Data? = nil) -> String {
+        guard let picture = (file.flatMap(UIImage.init(data:)) ?? XCUIScreen.main.screenshot().image).cgImage else { return "" }
         let request = VNRecognizeTextRequest()
         request.recognitionLanguages = ["zh-Hans", "en-US"]
         do { try VNImageRequestHandler(cgImage: picture).perform([request]) } catch {
@@ -90,7 +100,9 @@ final class SystemCardTests: XCTestCase {
         let add = shortcuts.buttons["main.button.newshortcut"].firstMatch
         guard add.waitForExistence(timeout: 5) else { shoot("no-new-button", shortcuts); return false }
         add.tap()
-        sleep(3)
+        // Where the phone can write shortcuts from a description, the editor is behind a button.
+        let editor = shortcuts.buttons["Editor"].firstMatch
+        if editor.waitForExistence(timeout: 4) { editor.tap(); sleep(2) }
         passWelcome(shortcuts)
         shoot("editor", shortcuts)
         return true
@@ -136,7 +148,7 @@ final class SystemCardTests: XCTestCase {
         shortcuts.typeText("6046469999")
         shoot("number", shortcuts)
         for word in ["Done", "done", "return"] where shortcuts.keyboards.buttons[word].exists { shortcuts.keyboards.buttons[word].tap(); sleep(1); break }
-        let play = shortcuts.buttons.matching(NSPredicate(format: "label IN %@ OR identifier IN %@", ["Run", "Play", "Run Shortcut"], ["Run", "Play", "play", "play.fill"])).firstMatch
+        let play = shortcuts.buttons.matching(NSPredicate(format: "label IN %@", ["play", "Play", "Run", "Run Shortcut"])).firstMatch
         if play.exists && play.isHittable { play.tap() } else { shoot("no-play", shortcuts); shortcuts.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.939)).tap() }
         expect(["来电成分表", "646-9999"], "card")
     }
@@ -154,7 +166,8 @@ final class SystemCardTests: XCTestCase {
         passWelcome(shortcuts)
         shoot("panel", shortcuts)
         guard tap("Automation", in: shortcuts) else { return XCTFail("no list of automations") }
-        for _ in 0..<5 where !shortcuts.staticTexts["Notification"].firstMatch.isHittable { shortcuts.swipeUp(velocity: .slow) }
+        let row = shortcuts.staticTexts["Notification"].firstMatch
+        for _ in 0..<8 where !(row.exists && row.isHittable) { shortcuts.swipeUp(velocity: .slow) }
         guard tap("Notification", in: shortcuts, first: true) else { return XCTFail("no automation for notices") }
         shoot("trigger", shortcuts)
         guard tap("News", in: shortcuts) else { return XCTFail("no program to choose") }
@@ -170,7 +183,12 @@ final class SystemCardTests: XCTestCase {
         XCUIDevice.shared.press(.home)
         sleep(3)
         send(1, "(236) 709-0043", "")
+        let pictures = film(seconds: 9)
         expect(["骚扰推销", "709-0043"], "ringing")
+        if let first = pictures.first(where: { words(on: $0.picture).contains("骚扰推销") }) {
+            print("SHOWN first picture with the card: \(String(format: "%.1f", first.at)) s after the notice was written; \(pictures.count) pictures in all")
+            try? first.picture.write(to: URL(fileURLWithPath: "/tmp/shots/ui-notice-first.png"))
+        }
         sleep(2)
         send(2, "Texas", "Martindale, TX, United States\nMissed call")
         expect(["刚才没接的电话", "709-0043"], "missed")

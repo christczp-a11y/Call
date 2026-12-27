@@ -33,6 +33,8 @@ struct CardView: View {
             Rectangle().frame(height: 4).padding(.top, 9)
             if !card.rows.isEmpty { facts }
         }
+        // Always as high as the text needs. Without this, a height rounded down by a fraction of a point made the system shrink the small text by a quarter.
+        .fixedSize(horizontal: false, vertical: true)
         .foregroundStyle(.black)
         .padding(EdgeInsets(top: 14, leading: 16, bottom: 10, trailing: 16))
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -77,9 +79,9 @@ struct CardView: View {
                         }
                     }
                 }
-                .font(.system(size: 13.5)).lineLimit(1).minimumScaleFactor(0.7)
+                .font(.system(size: 14.5)).lineLimit(1).minimumScaleFactor(0.7)
             } else {
-                Text(card.blank).font(.system(size: 13.5, weight: .semibold))
+                Text(card.blank).font(.system(size: 14.5, weight: .semibold))
             }
         }
     }
@@ -127,13 +129,13 @@ struct CardView: View {
                     Spacer()
                     if card.rows.contains(where: { !$0.times.isEmpty }) { Text(say("骚扰号里多常见", "How common in spam")) }
                 }
-                .font(.system(size: 11, weight: .medium)).lineLimit(1).minimumScaleFactor(0.8).padding(.top, 4)
+                .font(.system(size: 12, weight: .medium)).lineLimit(1).minimumScaleFactor(0.8).padding(.top, 4)
             }
             ForEach(card.rows.indices, id: \.self) { i in
                 if i > 0 { Rectangle().frame(height: 0.7) }
                 HStack(alignment: .firstTextBaseline, spacing: 9) {
                     Text(card.rows[i].label).fontWeight(.heavy).layoutPriority(1)
-                    Text(card.rows[i].value).font(.system(size: 13, weight: .medium)).minimumScaleFactor(0.75).layoutPriority(0.5)
+                    Text(card.rows[i].value).fontWeight(.medium).minimumScaleFactor(0.75).layoutPriority(0.5)
                     Spacer(minLength: 4)
                     if !card.rows[i].times.isEmpty { Text(card.rows[i].times).fontWeight(.heavy).layoutPriority(1) }
                 }
@@ -150,10 +152,10 @@ struct SystemCard: View {
 }
 
 extension NumberFacts.Card {
-    /// At most five facts, or four when there is a line under the headline or the headline takes two lines: more would push the card down to the answer buttons.
-    /// The place goes first, because the phone shows it by itself while it rings; then facts that are as common among ordinary numbers. How often this caller rang stays.
+    /// At most six facts, or five when there is a line under the headline or the headline takes two lines: more would push the card down to the answer buttons.
+    /// The place goes first; then facts that are as common among ordinary numbers. How often this caller rang stays.
     func short(_ english: Bool) -> NumberFacts.Card {
-        let most = note.isEmpty && !CardView.takesTwoLines(headline) ? 5 : 4, place = english ? "From" : "归属地", same = english ? "Same" : "差不多"
+        let most = note.isEmpty && !CardView.takesTwoLines(headline) ? 6 : 5, place = english ? "From" : "归属地", same = english ? "Same" : "差不多"
         var card = self
         if card.rows.count > most, let i = card.rows.firstIndex(where: { $0.label == place }) { card.rows.remove(at: i) }
         while card.rows.count > most { card.rows.remove(at: card.rows.lastIndex { $0.times == same } ?? card.rows.count - 2) }

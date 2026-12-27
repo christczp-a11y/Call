@@ -5,8 +5,28 @@ on:
 permissions:
   contents: read
 jobs:
+  shipped:
+    # The same tools as for the version that goes to the phone.
+    runs-on: macos-26
+    timeout-minutes: 12
+    defaults:
+      run: { working-directory: 测试应用 }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the app the way it is shipped
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          python3 tools/unpack.py
+          brew install xcodegen >/dev/null && xcodegen generate
+          xcodebuild -project CallerTest.xcodeproj -scheme CallerTest -configuration Debug -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath /tmp/dd ARCHS=arm64 build > /tmp/build.log 2>&1 || { grep -E "error:|BUILD" /tmp/build.log; exit 1; }
+          ditto -c -k --keepParent /tmp/dd/Build/Products/Debug-iphonesimulator/CallerTest.app /tmp/app.zip
+      - uses: actions/upload-artifact@v4
+        with: { name: app, path: /tmp/app.zip, retention-days: 1 }
   simulate:
     # The machine with iOS 27, which is what the test phone runs.
+    needs: shipped
     runs-on: xcode-27
     timeout-minutes: 25
     defaults:
@@ -31,6 +51,14 @@ jobs:
             -destination "id=$dev" -derivedDataPath /tmp/dd build-for-testing > /tmp/shots/build.log 2>&1 || { grep -E "error:|warning: [^M]|BUILD" /tmp/shots/build.log; exit 1; }
           grep -E "warning: [^M]|BUILD" /tmp/shots/build.log | sort -u | head -20
           xcrun simctl bootstatus "$dev" -b | tail -1
+      - uses: actions/download-artifact@v4
+        with: { name: app, path: /tmp/app }
+      - name: Use the app built with the shipped tools
+        run: |
+          set -euo pipefail
+          cd /tmp/dd/Build/Products/Debug-iphonesimulator
+          rm -rf CallerTest.app && ditto -x -k /tmp/app/app.zip .
+          for key in DTXcodeBuild DTPlatformVersion; do echo "$key $(plutil -extract $key raw CallerTest.app/Info.plist)"; done
       - name: Compare the cards and draw them
         run: |
           set -euo pipefail
@@ -65,7 +93,7 @@ jobs:
           grep -E "error:|SHOWN|NOT FOUND|FAILED|Test Case" /tmp/shots/uitest.log | cut -c1-300 | tail -40
           cat /tmp/shots/push.log || true
           # Why the system refused, if it did: its own log about this app, and crash reports.
-          xcrun simctl spawn "$dev" log show --last 8m --info --style compact --predicate 'process IN {"Shortcuts","siriactionsd","linkd","CallerTest","BackgroundShortcutRunner"} OR eventMessage CONTAINS[c] "callertest"' > /tmp/shots/system.log 2>&1 || true
+          xcrun simctl spawn "$dev" log show --last 10m --info --style compact --predicate 'process IN {"Shortcuts","siriactionsd","linkd","CallerTest","BackgroundShortcutRunner"} OR eventMessage CONTAINS[c] "callertest"' > /tmp/shots/system.log 2>&1 || true
           find ~/Library/Logs/DiagnosticReports "$HOME/Library/Developer/CoreSimulator/Devices/$dev/data/Library/Logs/CrashReporter" -name "*.ips" -mmin -15 -exec cp {} /tmp/shots/ \; 2>/dev/null || true
           ls -la /tmp/shots | awk '{print $5, $9}' | tail -60
           [ "$ok" = 1 ]
