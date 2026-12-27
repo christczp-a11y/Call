@@ -1,14 +1,10 @@
 import AppIntents
-import CallKit
 import SwiftUI
-import UserNotifications
 
-/// Shows who is calling. Each place carries its own letter, so a test call tells which ones appear:
-/// A = name on the call screen from the first ring, B = name written to the call screen during the call,
-/// C = our own notification, D = the shortcut's result card.
+/// Runs when the phone rings. The shortcut on the phone refers to this type, its title and its parameter: they must not change.
 struct ShowCallerIntent: AppIntent {
     static let title: LocalizedStringResource = "显示来电是谁"
-    static let description = IntentDescription("查来电号码属于哪家公司，并显示出来。")
+    static let description = IntentDescription("分析来电号码的成分，并显示出来。")
     static let openAppWhenRun = false
     static let authenticationPolicy: IntentAuthenticationPolicy = .alwaysAllowed
 
@@ -17,98 +13,60 @@ struct ShowCallerIntent: AppIntent {
 
     static var parameterSummary: some ParameterSummary { Summary("显示 \(\.$number) 是谁") }
 
+    @MainActor
     func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog & ShowsSnippetView {
-        let name = await CallerDisplay.show(number)
-        return .result(value: name, dialog: "D · \(name)", view: CallerCard(name: name, number: number))
-    }
-}
-
-struct CallerCard: View {
-    let name: String
-    let number: String
-    var body: some View {
-        VStack(spacing: 4) {
-            Text("D · \(name)").font(.title2.bold())
-            Text(number).foregroundStyle(.secondary)
-        }
-        .padding()
+        let shown = try Ringing.show(number)
+        Updater.runInBackground()
+        return .result(value: shown.card.headline, dialog: "\(shown.title)", view: SystemCard(card: shown.card, english: shown.english))
     }
 }
 
 struct CallerShortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
-        AppShortcut(intent: ShowCallerIntent(), phrases: ["用\(.applicationName)查来电"],
-                    shortTitle: "显示来电是谁", systemImageName: "phone.badge.waveform")
+        AppShortcut(intent: ShowCallerIntent(), phrases: ["用\(.applicationName)查来电"], shortTitle: "显示来电是谁", systemImageName: "phone.badge.waveform")
+        #if targetEnvironment(simulator)
+        AppShortcut(intent: SampleCallIntent(), phrases: ["用\(.applicationName)看样卡"], shortTitle: "样卡", systemImageName: "phone")
+        #endif
     }
 }
 
-enum CallerDisplay {
-    static let unknown = "没查到，不代表安全"
-    private static let testKey = "testUntil"
+#if targetEnvironment(simulator)
+/// On the build machine only: the same card without having to type a number, to see how the system draws it.
+struct SampleCallIntent: AppIntent {
+    static let title: LocalizedStringResource = "样卡"
+    static let openAppWhenRun = false
 
-    /// Only while a test is on may an unknown number get a made-up name. Real callers never do.
-    static var testing: Bool { UserDefaults.standard.double(forKey: testKey) > Date.now.timeIntervalSince1970 }
-
-    static func startTest() {
-        UserDefaults.standard.set(Date.now.addingTimeInterval(15 * 60).timeIntervalSince1970, forKey: testKey)
+    @MainActor
+    func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog & ShowsSnippetView {
+        let shown = try Ringing.show("(236) 709-0043")
+        return .result(value: shown.card.headline, dialog: "\(shown.title)", view: SystemCard(card: shown.card, english: shown.english))
     }
+}
+#endif
 
-    /// Removes the names the test wrote, so the test can be repeated and leaves nothing behind.
-    static func endTest() async throws {
-        UserDefaults.standard.removeObject(forKey: testKey)
-        SharedNames.found = [:]
-        SharedNames.loadedVersion = nil
-        try await reloadDirectory()
+/// From the text of a notification to a card.
+enum Ringing {
+    struct Shown { let title: String, card: NumberFacts.Card, english: Bool }
+
+    static func show(_ text: String, at now: Date = .now) throws -> Shown {
+        let start = ContinuousClock.now, english = Language.english, reading = Caller.read(text)
+        var log = CallLog.load()
+        let ring = log.note(reading, text, at: now), count = log.count(ring)
+        // The notice of a missed call without a number shows the caller who rang just before it.
+        let about = reading.caller.key == nil && reading.missed && ring.key != nil ? Caller.read(ring.text) : reading
+        let card = try Analyst(english: english).card(about, now: now, calls: count.calls, today: count.today)
+        if ring.took == nil { log.took((ContinuousClock.now - start) / .seconds(1), ring) }
+        log.save()
+        let name = reading.missed ? (english ? "Missed call" : "刚才没接的电话") : (english ? "Caller Facts" : "来电成分表")
+        return Shown(title: card.number.isEmpty ? name : name + "　" + card.number, card: card, english: english)
     }
+}
 
-    static func show(_ text: String) async -> String {
-        // People in Contacts arrive as a name, not a number: leave those calls alone.
-        guard let number = LabelStore.normalize(text) else { return "通讯录里的人" }
-        let known = SharedNames.found[number] ?? (try? LabelStore().name(for: number)) ?? nil
-        let name = known ?? (testing ? "测试成功" : unknown)
-        await notify(name, text)
-        if known == nil, testing {
-            SharedNames.found[number] = name
-            do {
-                let start = Date.now
-                try await reloadDirectory()
-                record("B", String(format: "已写入，用了 %.1f 秒", Date.now.timeIntervalSince(start)))
-            } catch {
-                record("B", "没写入，错误 \((error as NSError).code)")
-            }
-        }
-        return name
-    }
-
-    static func reloadDirectory() async throws {
-        guard let id = directoryID else { throw LabelStore.Failure.missing }
-        try await CXCallDirectoryManager.sharedInstance.reloadExtension(withIdentifier: id)
-    }
-
-    static var directoryID: String? {
-        guard let folder = Bundle.main.builtInPlugInsURL,
-              let items = try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil) else { return nil }
-        return items.compactMap { Bundle(url: $0) }.first {
-            ($0.object(forInfoDictionaryKey: "NSExtension") as? [String: Any])?["NSExtensionPointIdentifier"] as? String == "com.apple.callkit.call-directory"
-        }?.bundleIdentifier
-    }
-
-    private static func notify(_ name: String, _ text: String) async {
-        let center = UNUserNotificationCenter.current()
-        guard await center.notificationSettings().authorizationStatus == .authorized else { return record("C", "没发出，通知没允许") }
-        let content = UNMutableNotificationContent()
-        content.title = "C · \(name)"
-        content.body = text
-        content.sound = .default
-        do {
-            try await center.add(UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: nil))
-            record("C", "已发出")
-        } catch {
-            record("C", "没发出")
-        }
-    }
-
-    private static func record(_ key: String, _ text: String) {
-        UserDefaults.standard.set("\(Date.now.formatted(date: .omitted, time: .standard)) \(text)", forKey: "last\(key)")
+enum Language {
+    private static let key = "english"
+    /// The language of the card. Chinese unless switched.
+    static var english: Bool {
+        get { UserDefaults.standard.bool(forKey: key) }
+        set { UserDefaults.standard.set(newValue, forKey: key) }
     }
 }

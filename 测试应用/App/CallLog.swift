@@ -1,0 +1,51 @@
+import Foundation
+
+/// The calls this phone has announced to the app. The list never leaves the phone.
+struct CallLog: Codable, Equatable {
+    struct Ring: Codable, Equatable, Identifiable {
+        var id: Date { at }
+        /// Nil when the phone showed a name: names are not kept.
+        let key: String?
+        /// The number as the phone wrote it, with a label of the phone company if there was one.
+        let text: String
+        let at: Date
+        /// Seconds the app needed to make the card.
+        var took: Double?
+    }
+    private(set) var rings: [Ring] = []
+
+    private static let file = URL.applicationSupportDirectory.appending(path: "calls.json")
+    static func load() -> CallLog { (try? JSONDecoder().decode(CallLog.self, from: Data(contentsOf: file))) ?? CallLog() }
+    func save() {
+        try? FileManager.default.createDirectory(at: .applicationSupportDirectory, withIntermediateDirectories: true)
+        try? JSONEncoder().encode(self).write(to: Self.file, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+    }
+
+    /// One call can bring several notices: while it rings, when it was missed, when a voicemail is left. They all belong to one entry.
+    /// A notice of a missed call often has no number at all; it then belongs to the call that rang a moment ago.
+    /// Returns the entry the notice belongs to.
+    mutating func note(_ reading: Caller.Reading, _ text: String, at now: Date) -> Ring {
+        let key = reading.caller.key, last = rings.last
+        if reading.missed {
+            if let key, let same = rings.last(where: { $0.key == key && now.timeIntervalSince($0.at) < 600 }) { return same }
+            if key == nil, let last, now.timeIntervalSince(last.at) < 600 { return last }
+        } else if let last, last.key == key, now.timeIntervalSince(last.at) < 45 { return last }
+        let ring = Ring(key: key, text: key == nil ? "" : text, at: now)
+        rings.append(ring)
+        if rings.count > 500 { rings.removeFirst(rings.count - 500) }
+        return ring
+    }
+
+    mutating func took(_ seconds: Double, _ ring: Ring) {
+        if let i = rings.lastIndex(where: { $0.at == ring.at }) { rings[i].took = seconds }
+    }
+
+    /// How many times this caller has rung up to and including this call, and how many of those on the same day.
+    func count(_ ring: Ring) -> (calls: Int, today: Int) {
+        guard let key = ring.key else { return (1, 1) }
+        let same = rings.filter { $0.key == key && $0.at <= ring.at }
+        return (max(same.count, 1), max(same.filter { Calendar.current.isDate($0.at, inSameDayAs: ring.at) }.count, 1))
+    }
+
+    mutating func clear() { rings = [] }
+}

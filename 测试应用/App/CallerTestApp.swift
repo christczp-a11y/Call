@@ -1,136 +1,190 @@
-import CallKit
+import BackgroundTasks
 import SwiftUI
-import UserNotifications
 
 @main
 struct CallerTestApp: App {
-    var body: some Scene { WindowGroup { SetupView() } }
+    @Environment(\.scenePhase) private var phase
+
+    var body: some Scene {
+        WindowGroup { HomeView() }
+            .onChange(of: phase) { _, now in if now == .background { Self.planUpdate() } }
+            .backgroundTask(.appRefresh(Self.updateTask)) {
+                await Self.planUpdate()
+                _ = try? await Updater.shared.run()
+            }
+    }
+
+    static let updateTask = "ca.callertest.app.update"
+    static func planUpdate() {
+        let request = BGAppRefreshTaskRequest(identifier: updateTask)
+        request.earliestBeginDate = .now.addingTimeInterval(8 * 3600)
+        try? BGTaskScheduler.shared.submit(request)
+    }
 }
 
 @MainActor
-final class SetupModel: ObservableObject {
-    @Published var switchOn = false
-    @Published var labelStatus = "正在检查…"
-    @Published var notificationsReady = false
-    @Published var testing = false
-    @Published var busy = false
-    @Published var history = ""
+final class HomeModel: ObservableObject {
+    @Published var typed = "" { didSet { if typed != oldValue { work() } } }
+    @Published var english = Language.english { didSet { Language.english = english; reload() } }
+    @Published private(set) var card: NumberFacts.Card?
+    @Published private(set) var rings: [CallLog.Ring] = []
+    @Published private(set) var list: (count: Int, until: Date)?
+    @Published private(set) var updating = false
+    @Published private(set) var problem: String?
+    private var analyst: Analyst?
 
-    func refresh() async {
-        let settings = await UNUserNotificationCenter.current().notificationSettings()
-        notificationsReady = settings.authorizationStatus == .authorized
-        testing = CallerDisplay.testing
-        let d = UserDefaults.standard
-        history = "上次来电：\nB \(d.string(forKey: "lastB") ?? "还没有")\nC \(d.string(forKey: "lastC") ?? "还没有")"
-        guard !busy else { return }
-        guard let id = CallerDisplay.directoryID else { labelStatus = "没找到号码库组件"; return }
+    func reload() {
         do {
-            switchOn = try await CXCallDirectoryManager.sharedInstance.enabledStatusForExtension(withIdentifier: id) == .enabled
-            let loaded = SharedNames.loadedVersion == SharedNames.libraryVersion
-            labelStatus = !switchOn ? "系统开关还没开" : loaded ? "已装好，\(libraryCount) 个号码" : "开关已开，还没装入"
-        } catch {
-            switchOn = false
-            labelStatus = "检查不了，错误 \((error as NSError).code)"
-        }
+            analyst = try Analyst(english: english)
+            let complaints = try Library.complaints()
+            list = (complaints.count, complaints.published)
+        } catch { problem = "\(error)" }
+        rings = CallLog.load().rings.reversed()
+        work()
     }
 
-    private var libraryCount: Int { (try? LabelStore().count) ?? 0 }
-
-    func load() async { await run("装入") { try await CallerDisplay.reloadDirectory() } }
-    func endTest() async { await run("清除") { try await CallerDisplay.endTest() } }
-
-    private func run(_ action: String, _ work: () async throws -> Void) async {
-        busy = true
-        labelStatus = "正在\(action)，可能要一两分钟…"
-        var failure: String?
-        do { try await work() } catch { failure = "\(action)失败，错误 \((error as NSError).code)" }
-        busy = false
-        await refresh()
-        if let failure { labelStatus = failure }
+    private func work() {
+        let text = typed.trimmingCharacters(in: .whitespacesAndNewlines)
+        card = text.isEmpty ? nil : analyst?.card(Caller.read(text))
     }
 
-    func openSettings() async { try? await CXCallDirectoryManager.sharedInstance.openSettings() }
-
-    func allowNotifications() async {
-        _ = try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])
-        await refresh()
+    func headline(_ ring: CallLog.Ring) -> String {
+        guard ring.key != nil else { return english ? "In your contacts" : "通讯录里的人" }
+        return analyst?.card(Caller.read(ring.text)).headline ?? ""
     }
 
-    func startTest() async {
-        CallerDisplay.startTest()
-        await refresh()
+    func update(force: Bool) async {
+        guard force || Updater.due, !updating else { return }
+        updating = true
+        problem = nil
+        do { try await Updater.shared.run() } catch { problem = english ? "Update failed. The list on this phone still works." : "这次没更新到。手机里已有的资料照常能用。" }
+        updating = false
+        reload()
+    }
+
+    func clearCalls() {
+        var log = CallLog.load()
+        log.clear()
+        log.save()
+        reload()
     }
 }
 
-struct SetupView: View {
-    @StateObject private var model = SetupModel()
+struct HomeView: View {
+    @StateObject private var model = HomeModel()
     @Environment(\.scenePhase) private var phase
+    @FocusState private var typing: Bool
+
+    private func say(_ zh: String, _ en: String) -> String { model.english ? en : zh }
 
     var body: some View {
-        NavigationStack {
-            List {
-                Section("第 1 步：号码库") {
-                    Text(model.labelStatus)
-                    Button("打开系统开关") { Task { await model.openSettings() } }
-                    Button("装入号码库") { Task { await model.load() } }.disabled(model.busy)
+        ScrollView {
+            VStack(alignment: .leading, spacing: 18) {
+                top
+                TextField(say("输入任意号码", "Type any number"), text: $model.typed)
+                    .font(.system(size: 24, weight: .bold)).keyboardType(.phonePad).focused($typing)
+                    .padding(.horizontal, 14).frame(height: 56)
+                    .overlay { RoundedRectangle(cornerRadius: 14).strokeBorder(.black, lineWidth: 2.5) }
+                    .accessibilityIdentifier("number")
+                if let card = model.card {
+                    CardView(card: card, english: model.english, header: say("来电成分表", "Caller Facts"))
+                    Button(say("清空", "Clear")) { model.typed = ""; typing = false }.font(.system(size: 16, weight: .bold))
+                } else {
+                    samples
                 }
-                Section("第 2 步：通知") {
-                    if model.notificationsReady { Text("已允许") } else {
-                        Button("允许通知") { Task { await model.allowNotifications() } }
-                    }
-                }
-                Section {
-                    if model.testing { Text("测试进行中，现在打电话") } else {
-                        Button("开始测试") { Task { await model.startTest() } }
-                    }
-                    Button("结束测试并清除") { Task { await model.endTest() } }.disabled(model.busy)
-                } header: {
-                    Text("第 3 步：测试")
-                } footer: {
-                    Text("15 分钟内，库里没有的号码会显示「测试成功」。")
-                }
-                Section { Text(model.history).font(.footnote).foregroundStyle(.secondary) }
+                calls
+                data
             }
-            .navigationTitle("来电测试")
+            .foregroundStyle(.black).tint(.black)
+            .padding(18)
         }
+        .scrollDismissesKeyboard(.immediately)
+        .background(Color(red: 0.865, green: 0.848, blue: 0.815))
+        .preferredColorScheme(.light)
         .task {
-            await model.refresh()
+            model.reload()
             #if targetEnvironment(simulator)
             await SelfCheck.run()
+            model.reload()
+            if let number = UserDefaults.standard.string(forKey: "typed") { model.typed = number }
             #endif
+            await model.update(force: false)
         }
-        .onChange(of: phase) { _, new in if new == .active { Task { await model.refresh() } } }
+        .onChange(of: phase) { _, now in
+            if now == .active { model.reload(); Task { await model.update(force: false) } }
+        }
     }
-}
 
-#if targetEnvironment(simulator)
-/// Runs on the build machine only and writes one line per check to Documents/check.txt.
-enum SelfCheck {
-    static func run() async {
-        var log = ""
-        func check(_ name: String, _ ok: Bool) { log += "CHECK \(ok ? "ok" : "FAILED") \(name)\n" }
-        check("normalize local", LabelStore.normalize("(604) 224-9376") == 16042249376)
-        check("normalize +1 with second line", LabelStore.normalize("+1 (604) 224-9376\nMissed call") == 16042249376)
-        check("contact name is skipped", LabelStore.normalize("Mom") == nil)
-        var previous: Int64 = 0, sorted = true, n = 0
-        try? LabelStore().forEach { number, name in
-            if number <= previous || name.isEmpty { sorted = false }
-            previous = number; n += 1
-            return true
+    private var top: some View {
+        HStack(alignment: .firstTextBaseline) {
+            Text(say("来电成分表", "Caller Facts")).font(.system(size: 32, weight: .black))
+            Spacer()
+            Button(model.english ? "中文" : "English") { model.english.toggle() }.font(.system(size: 16, weight: .bold)).underline()
         }
-        check("library sorted, \(n) entries", sorted && n > 200_000)
-        SharedNames.found = [17372508034: "测试成功"]
-        check("shared names are kept", SharedNames.found[17372508034] == "测试成功")
-        SharedNames.found = [:]
-        UserDefaults.standard.removeObject(forKey: "testUntil")
-        let known = await CallerDisplay.show("(604) 224-9376")
-        check("known number: \(known)", known.contains("Hydro"))
-        let unknown = await CallerDisplay.show("(604) 555-0100")
-        check("unknown number gets no invented name", unknown == CallerDisplay.unknown && SharedNames.found.isEmpty)
-        let contact = await CallerDisplay.show("Mom")
-        check("contact: \(contact)", contact == "通讯录里的人")
-        log += "CHECK done\n"
-        try? log.write(to: URL.documentsDirectory.appending(path: "check.txt"), atomically: true, encoding: .utf8)
+    }
+
+    private var samples: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            title(say("先试几个", "Try these"))
+            ForEach(Self.examples) { e in
+                row(say(e.zh, e.en), e.number) { model.typed = e.number }
+            }
+        }
+    }
+    /// Numbers of institutions, numbers reserved for examples, and numbers from public complaints. None belongs to a private person.
+    private struct Example: Identifiable { let zh: String, en: String, number: String; var id: String { number } }
+    private static let examples = [
+        Example(zh: "加拿大被投诉过的号码", en: "Reported, Canada", number: "(236) 709-0043"), Example(zh: "本月被投诉最多的号码", en: "Most reported this month", number: "(217) 863-7204"),
+        Example(zh: "警察局，号码被冒用", en: "Police, being copied", number: "(604) 646-9999"), Example(zh: "警察局，从不用它打出", en: "Police, never calls from it", number: "(604) 717-3321"),
+        Example(zh: "政府机构", en: "Government", number: "(833) 977-8287"), Example(zh: "没人在用的号码", en: "Not in use", number: "(604) 555-0142"),
+        Example(zh: "英国", en: "United Kingdom", number: "+44 20 7946 0958"), Example(zh: "藏起来的号码", en: "Hidden number", number: "No Caller ID")
+    ]
+
+    @ViewBuilder private var calls: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            title(say("打来过的电话", "Calls so far"))
+            if model.rings.isEmpty {
+                Text(say("还没有。下一个电话响的时候，这里会多一行。", "None yet. The next ringing call adds a line here.")).font(.system(size: 15)).padding(.vertical, 10)
+            }
+            ForEach(model.rings.prefix(30)) { r in
+                row(model.headline(r), r.at.formatted(.dateTime.month(.defaultDigits).day().hour().minute())) { if r.key != nil { model.typed = Caller.clean(r.text).components(separatedBy: "\n")[0] } }
+            }
+            if !model.rings.isEmpty {
+                Button(say("清除这些记录", "Clear this list")) { model.clearCalls() }.font(.system(size: 15, weight: .semibold)).underline().padding(.top, 10)
+            }
+        }
+    }
+
+    private var data: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            title(say("资料", "Data"))
+            if let list = model.list {
+                let day = list.until.formatted(.dateTime.month().day().locale(Locale(identifier: model.english ? "en_CA" : "zh_CN")))
+                Text(say("骚扰投诉更新到 \(day)，\(list.count.formatted()) 条。号码只在这部手机里分析。", "Complaints up to \(day): \(list.count.formatted()). Numbers are analysed on this phone only.")).font(.system(size: 15)).padding(.vertical, 10)
+            }
+            if let problem = model.problem { Text(problem).font(.system(size: 15, weight: .semibold)).padding(.bottom, 10) }
+            Button(model.updating ? say("正在更新", "Updating") : say("现在更新", "Update now")) { Task { await model.update(force: true) } }
+                .font(.system(size: 15, weight: .semibold)).underline().disabled(model.updating)
+        }
+    }
+
+    private func title(_ text: String) -> some View {
+        VStack(alignment: .leading, spacing: 6) { Text(text).font(.system(size: 19, weight: .black)); Rectangle().frame(height: 5) }
+    }
+
+    private func row(_ left: String, _ right: String, _ action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            VStack(spacing: 0) {
+                HStack(alignment: .firstTextBaseline) {
+                    Text(left).font(.system(size: 16, weight: .bold)).lineLimit(1).minimumScaleFactor(0.7)
+                    Spacer(minLength: 10)
+                    Text(right).font(.system(size: 15, weight: .medium)).lineLimit(1)
+                }
+                .padding(.vertical, 10)
+                Rectangle().frame(height: 0.7)
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
     }
 }
-#endif

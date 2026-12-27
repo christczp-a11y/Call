@@ -5,7 +5,7 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "0.2"
+    MARKETING_VERSION: "0.3"
     CURRENT_PROJECT_VERSION: "1"
     TARGETED_DEVICE_FAMILY: "1"
     CODE_SIGN_STYLE: Automatic
@@ -13,7 +13,11 @@ targets:
   CallerTest:
     type: application
     platform: iOS
-    sources: [App, Shared, Resources]
+    sources:
+      - App
+      - Facts
+      # Unpacked from Tables/*.xz by tools/unpack.py
+      - { path: Generated/Data, type: folder, buildPhase: resources }
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: ca.callertest.app
@@ -28,30 +32,18 @@ targets:
         UIRequiresFullScreen: true
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
-        SharedKeychainGroup: $(AppIdentifierPrefix)ca.callertest.shared
-    entitlements:
-      path: Generated/App.entitlements
-      properties:
-        keychain-access-groups: [$(AppIdentifierPrefix)ca.callertest.shared]
-    dependencies:
-      - target: CallDir
-  CallDir:
-    type: app-extension
+        UIBackgroundModes: [fetch]
+        BGTaskSchedulerPermittedIdentifiers: [ca.callertest.app.update]
+  CallerUITests:
+    type: bundle.ui-testing
     platform: iOS
-    sources: [CallDir, Shared, Resources]
+    sources: [UITests]
     settings:
-      base: { PRODUCT_BUNDLE_IDENTIFIER: ca.callertest.app.calldir }
-    info:
-      path: Generated/CallDir-Info.plist
-      properties:
-        CFBundleDisplayName: 来电测试
-        CFBundleShortVersionString: $(MARKETING_VERSION)
-        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
-        SharedKeychainGroup: $(AppIdentifierPrefix)ca.callertest.shared
-        NSExtension:
-          NSExtensionPointIdentifier: com.apple.callkit.call-directory
-          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).CallDirectoryHandler
-    entitlements:
-      path: Generated/CallDir.entitlements
-      properties:
-        keychain-access-groups: [$(AppIdentifierPrefix)ca.callertest.shared]
+      base: { PRODUCT_BUNDLE_IDENTIFIER: ca.callertest.app.uitests, GENERATE_INFOPLIST_FILE: YES }
+    dependencies:
+      - target: CallerTest
+schemes:
+  CallerTest:
+    build: { targets: { CallerTest: all, CallerUITests: [test] } }
+    test: { targets: [CallerUITests] }
+    archive: { config: Release }

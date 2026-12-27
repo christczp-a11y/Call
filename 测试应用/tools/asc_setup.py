@@ -1,11 +1,11 @@
-"""Registers the two bundle IDs and prints the team ID and whether the app record exists.
+"""Registers the bundle ID and prints the team ID and whether the app record exists.
 
 Writes TEAM_ID and APP_EXISTS to GITHUB_OUTPUT.
 """
 import os, urllib.parse
 from asc import call
 
-IDS = {"ca.callertest.app": "CallerTest", "ca.callertest.app.calldir": "CallerTest CallDir"}
+IDS = {"ca.callertest.app": "CallerTest"}
 
 team = None
 for identifier, name in IDS.items():

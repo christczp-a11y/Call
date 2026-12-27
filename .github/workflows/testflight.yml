@@ -1,7 +1,8 @@
 name: testflight
+# Runs only when a commit message says [testflight]: every upload is one more update on the tester's phone.
 on:
   push:
-    paths: ["测试应用/**", ".github/workflows/testflight.yml"]
+    paths: ["测试应用/**", ".github/workflows/**"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -13,6 +14,7 @@ env:
   ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
 jobs:
   prepare:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[testflight]')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
@@ -45,6 +47,7 @@ jobs:
         run: |
           set -euo pipefail
           key="$RUNNER_TEMP/asc.p8"; (umask 077; printf '%s\n' "$ASC_KEY_P8" > "$key"); trap 'rm -f "$key"' EXIT
+          python3 tools/unpack.py
           brew install xcodegen >/dev/null && xcodegen generate
           auth=(-allowProvisioningUpdates -authenticationKeyPath "$key" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID")
           archive=/tmp/CallerTest.xcarchive

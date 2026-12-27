@@ -7,28 +7,50 @@ permissions:
 jobs:
   simulate:
     runs-on: macos-26
-    timeout-minutes: 20
+    timeout-minutes: 25
     defaults:
       run: { working-directory: 测试应用 }
     steps:
       - uses: actions/checkout@v4
-      - run: brew install xcodegen >/dev/null && xcodegen generate
-      - name: Run on a simulated iPhone
+      - name: Show what the machine has
+        run: xcodebuild -version; ls -d /Applications/Xcode*.app; xcrun simctl list runtimes | grep iOS
+      - name: Build
         run: |
           set -euo pipefail
           mkdir -p /tmp/shots
-          dev=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if 'iPhone' in x['name']][-1])")
+          python3 tools/unpack.py
+          brew install xcodegen >/dev/null && xcodegen generate
+          dev=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if 'iPhone' in x['name'] and 'Pro Max' in x['name']][-1])")
+          echo "dev=$dev" >> "$GITHUB_ENV"
           xcrun simctl boot "$dev"
           xcodebuild -project CallerTest.xcodeproj -scheme CallerTest -configuration Debug \
-            -destination "id=$dev" -derivedDataPath /tmp/dd build | grep -E "error:|warning: [^M]|BUILD" || true
+            -destination "id=$dev" -derivedDataPath /tmp/dd build-for-testing > /tmp/shots/build.log 2>&1 || { grep -E "error:|warning: [^M]|BUILD" /tmp/shots/build.log; exit 1; }
+          grep -E "warning: [^M]|BUILD" /tmp/shots/build.log | sort -u | head -20
           xcrun simctl bootstatus "$dev" -b | tail -1
+      - name: Compare the cards and draw them
+        run: |
+          set -euo pipefail
           xcrun simctl install "$dev" /tmp/dd/Build/Products/Debug-iphonesimulator/CallerTest.app
+          docs="$(xcrun simctl get_app_container "$dev" ca.callertest.app data)/Documents"
+          mkdir -p "$docs" && python3 -c "import lzma,sys; open(sys.argv[2],'wb').write(lzma.open(sys.argv[1]).read())" tools/cases.tsv.xz "$docs/cases.tsv"
           xcrun simctl launch "$dev" ca.callertest.app
-          log="$(xcrun simctl get_app_container "$dev" ca.callertest.app data)/Documents/check.txt"
-          for i in $(seq 1 20); do [ -f "$log" ] && break; sleep 2; done
-          xcrun simctl io "$dev" screenshot /tmp/shots/app.png
-          cat "$log"
-          grep -q "CHECK done" "$log" && ! grep -q "CHECK FAILED" "$log"
+          for i in $(seq 1 45); do [ -f "$docs/check.txt" ] && break; sleep 2; done
+          sleep 2
+          xcrun simctl io "$dev" screenshot /tmp/shots/home.png
+          cp -R "$docs/cards" /tmp/shots/ || true
+          cat "$docs/check.txt" | tee /tmp/shots/check.txt
+          xcrun simctl terminate "$dev" ca.callertest.app
+          xcrun simctl launch "$dev" ca.callertest.app -typed "(236) 709-0043"
+          sleep 4
+          xcrun simctl io "$dev" screenshot /tmp/shots/home-typed.png
+          grep -q "CHECK done" "$docs/check.txt" && ! grep -q "CHECK FAILED" "$docs/check.txt"
+      - name: Let the system show the card
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 6
+        run: |
+          xcodebuild -project CallerTest.xcodeproj -scheme CallerTest -destination "id=$dev" -derivedDataPath /tmp/dd \
+            test-without-building > /tmp/shots/uitest.log 2>&1; grep -E "error:|Test Case|passed|failed" /tmp/shots/uitest.log | tail -15
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: check, path: /tmp/shots }
