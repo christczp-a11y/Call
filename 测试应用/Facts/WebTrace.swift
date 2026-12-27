@@ -130,19 +130,27 @@ struct WebTrace: Equatable {
             guard page.text.contains("NPI-2 Organization"), let line = page.text.split(whereSeparator: \.isNewline).first(where: { $0.hasPrefix("> ") && !generic(String($0)) }) else { return [] }
             return [(String(line.dropFirst(2)), false, 2.1)]
         }
+        if page.host == "canada.ca" {      // not the registers of companies on other machines of canada.ca
+            let office = page.path.split(separator: "/").lazy.compactMap { departments[String($0)] }.first
+            return [(office ?? "Government of Canada", true, 3)]
+        }
         if profiles.contains(host), let first = parts.first, !category(first) { return [(first, false, 2.4)] }
         var out: [(String, Bool, Double)] = []
         let listing = directories.contains(host) || page.host.range(of: "annuaire|directory|directories|yellow|registry|npi|opengov|repertoire|bottin|companies|contractors|providers|chamber", options: .regularExpression) != nil
             || page.path.range(of: #"annuaire|director|yellow|registry|npi|member|membre|commerce|/biz|/bus/|compan|firm|profile|organi[sz]ation|provider|entrepreneur|contractor|broker|courtier|repertoire|bottin|/stores?/"#, options: .regularExpression) != nil
-        let theirs = page.path.split(separator: "/").count <= 1 || (page.path + " " + page.title).range(of: "(?i)contact|about|propos|joindre|location|privacy|terms", options: .regularExpression) != nil || page.text.range(of: "@" + host, options: .caseInsensitive) != nil
+        // Not on a page that hands out other people's numbers: the tax office's at an accountant's.
+        let depth = page.path.split(separator: "/").count
+        let guest = parts.first { $0 != brand && words($0).count <= 4 && $0.range(of: office, options: .regularExpression) != nil }
+        if let guest { out.append((guest, false, 2.2)) }
+        let theirs = depth == 0 || depth == 1 && others <= 4 || (page.path + " " + page.title).range(of: "(?i)contact|about|propos|joindre|location|privacy|terms", options: .regularExpression) != nil || page.text.range(of: "@" + host, options: .caseInsensitive) != nil
         // The owner's own site: its name spells the web address, and the page is one where people put their own number.
-        if let brand, theirs || again, !listing, others <= 12 { out.append((brand, true, theirs ? (others <= 4 ? 3 : 2.7) : 2.4)) }
+        if let brand, theirs || again, !listing, guest == nil, others <= 12 { out.append((brand, true, theirs ? (others <= 4 ? 3 : 2.7) : 2.4)) }
         // A page about one business on another site: its title names the business, and the name comes again above the number.
         let titled = page.title.filter(\.isNumber).contains(digits)
         if let subject = parts.first(where: { $0 != brand && fits($0) && !category($0) && (titled || stands($0, in: above)) }) { out.append((subject, false, titled || listing || brand == nil ? 2.6 : 1.5)) }
         // A list: the name in the same row or line, or the closest one above.
         if let near = nameAbove(above, page.title), near != brand { out.append((near, false, listing ? 2 : 1.6)) }
-        if brand == nil, theirs, !listing, others <= 4 { out.append((page.host, true, 1.2)) }
+        if brand == nil, theirs, !listing, guest == nil, others <= 4 { out.append((page.host, true, 1.2)) }
         return out
     }
 
@@ -301,7 +309,7 @@ struct WebTrace: Equatable {
         la le de du et en au office offices bureau bureaux central main general inquiries inquiry support help aide faq login news events blog careers jobs privacy policy terms conditions copyright all rights reserved footer header navigation links quick follow social media
         directory directories profile business businesses company companies reviews review rating score description products gallery photos team staff people department departments mailing primary practice provider name names status active back top results result listing listings
         get touch send message form request quote free appointment book today now open closed monday tuesday wednesday thursday friday saturday sunday lundi mardi mercredi jeudi vendredi samedi dimanche facebook twitter instagram linkedin youtube show less other
-        under construction coming soon toll cell mobile direct prices price warehouse outbound sales hotline ext extension customer client clients care option options where when who what how why days week by per see canada ontario quebec alberta manitoba toronto montreal vancouver calgary edmonton ottawa laval
+        under construction coming soon toll cell mobile direct prices price warehouse outbound sales hotline ext extension customer client clients care option options where when who what how why days week by per see canada ontario quebec alberta manitoba toronto montreal vancouver calgary edmonton ottawa laval north south east west northern southern eastern western central island region zone district inquiry inquiries enquiry enquiries registration registrations registrar arrangement arrangements payment payments assessment individual individuals employer employers overpayment non emergency
         """), at: " ")
 
     private static let regions: Set<String> = parted("""
@@ -317,6 +325,17 @@ struct WebTrace: Equatable {
         indeed.com glassdoor.com crunchbase.com rocketreach.co signalhire.com pissedconsumer.com trustpilot.com mergr.com tradesverified.ca buildzoom.com houzz.com homestars.com thumbtack.com angi.com findhelp.org 211qc.ca
         """, at: " ")
 
+    /// Offices whose numbers other people put on their own sites.
+    private static let office = #"(?i)\b(canada revenue|revenue (agency|canada)|revenu (du )?(canada|québec|quebec)|agence du revenu|service canada|government of|gouvernement|ministry of|minist[eè]re|border services|police (department|service|station)|service de police|cra|irs|rcmp|grc)\b"#
+
+    /// Whose pages these are on canada.ca, in English and in French.
+    private static let departments: [String: String] = [
+        "revenue-agency": "Canada Revenue Agency", "agence-revenu": "Canada Revenue Agency",
+        "immigration-refugees-citizenship": "Immigration Canada (IRCC)", "immigration-refugies-citoyennete": "Immigration Canada (IRCC)",
+        "employment-social-development": "Service Canada", "emploi-developpement-social": "Service Canada",
+        "public-health": "Public Health Agency of Canada", "sante-publique": "Public Health Agency of Canada",
+        "health-canada": "Health Canada", "sante-canada": "Health Canada",
+    ]
     /// One business per page, and its name opens the title.
     private static let profiles: Set<String> = ["facebook.com", "instagram.com", "linkedin.com", "zoominfo.com", "bbb.org", "rocketreach.co", "npidb.org", "dnb.com", "crunchbase.com", "npiprofile.com"]
 

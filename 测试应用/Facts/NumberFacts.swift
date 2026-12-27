@@ -62,6 +62,7 @@ struct NumberFacts {
     /// Nil for an ordinary name. For one that scammers like to borrow: whether the page that gives it belongs to the organisation itself.
     private func lent(_ name: String, _ page: WebTrace) -> Bool? {
         let host = page.host ?? "", all = WebTrace.telling(name), words = all.subtracting(Self.desk)
+        if host == "canada.ca", page.own { return true }
         func theirs(_ sites: [String]) -> Bool { sites.contains { host == $0 || host.hasSuffix("." + $0) } }
         let known = Self.borrowed.filter { !$0.words.isEmpty && ($0.alone ? $0.words == words || $0.words == all : $0.words.isSubset(of: all)) }
         if !known.isEmpty { return known.contains { theirs($0.sites) } }
