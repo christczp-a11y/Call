@@ -1,5 +1,5 @@
 # Makes answers the way the search service would send them for a number that everybody complains about: only look-up sites, complaint lists and sellers of numbers.
-# The addresses and titles are real ones, found with a web search on 2026-12-27, with the number put in; the texts follow the wording of those pages.
+# The addresses and titles follow real sites as a web search showed them on 2026-12-27, with the number put in; somethingnew.com, somegov.fr and localnews.com are made up and stand for sites never seen before. The texts follow the wording of those pages.
 # Usage: python3 举报网站.py OUT_FOLDER ; then  read OUT_FOLDER/lookup_sites.jsonl  and  online PACK OUT_FOLDER/cards.jsonl
 # Right: no name and no site in any line of the first file; in the second what the comments at the end say.
 import json, os, sys

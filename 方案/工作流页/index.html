@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一响就上网查</title>
+<meta name="claude:search" content="来电识别的工作流说明页：陌生电话一响，iPhone 上的应用马上去公开网页、苹果地图和政府投诉资料查号码的主人，接之前就把卡片盖在来电画面上。页面有同一个号码上网前后的两台手机、2.5 秒时间轴、用 169 个小方格画的实测结果、前后准确率、费用、没证实的事和出处。蓝白橙配食品成分表的样子。又叫来电成分表、caller ID workflow。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@80..100,500..900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101215);--ink:light-dark(#0b0b0b,#f4f2ec);--dim:light-dark(#57534a,#aeaa9f);--hair:light-dark(#0b0b0b,#77736a);--blue:#1f5fd0;--mark:light-dark(#1f5fd0,#7eabff);--org:#f47a1f;--f:'Archivo','Noto Sans SC',-apple-system,'PingFang SC','Microsoft YaHei',sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--f);overflow-x:clip}
+section,header,footer{padding:clamp(36px,5vw,72px) max(5vw,18px)}
+section>*,header>*,footer>*{max-width:1180px;margin-inline:auto}
+h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0;padding:0}
+h1{font-weight:900;font-size:clamp(34px,5.4vw,52px);line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
+h2{font-weight:900;font-size:clamp(26px,3.6vw,38px);line-height:1.2;letter-spacing:-.015em;text-wrap:balance}
+h1,h2{word-break:keep-all;overflow-wrap:anywhere}
+h3{font-weight:900;font-size:19px;line-height:1.35}
+h2+p{margin-top:12px;max-width:42em;color:var(--dim)}p,small,li span{text-wrap:pretty}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--org);outline-offset:3px}
+small{font-size:14px;line-height:1.55;color:var(--dim)}
+
+/* the ringing phone */
+header{background:var(--blue);color:#fff;padding-bottom:0;overflow:hidden}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(28px,4vw,60px)}
+.hero>div:first-child{padding-bottom:clamp(28px,4vw,64px);align-self:center}
+.hero p{margin-top:18px;font-size:18px;max-width:25em}
+.hero small{display:block;margin-top:26px;color:#d6e3ff;max-width:30em}
+.phs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.4vw,34px)}
+.phs h3{color:#fff;padding-bottom:14px}
+.ph{container-type:inline-size;position:relative;aspect-ratio:454/772;overflow:hidden}
+.ph>div{--u:calc(100cqw/454);position:absolute;left:calc(13*var(--u));top:calc(13*var(--u));width:calc(428*var(--u));height:calc(926*var(--u));border-radius:calc(58*var(--u));background:radial-gradient(120% 60% at 100% 48%,#35444d 0,#2a323b 26%,#252729 52%,#1f2022 100%);box-shadow:0 0 0 calc(11*var(--u)) #17181a,0 0 0 calc(13*var(--u)) #6b7078;font-family:-apple-system,'Archivo','Noto Sans SC',sans-serif}
+.nt{position:absolute;left:calc(133*var(--u));top:0;width:calc(162*var(--u));height:calc(32*var(--u));background:#17181a;border-radius:0 0 calc(21*var(--u)) calc(21*var(--u))}
+.st{position:absolute;top:calc(13*var(--u));left:calc(42*var(--u));right:calc(34*var(--u));display:flex;justify-content:space-between;font-size:calc(16*var(--u));line-height:1.3;font-weight:600}
+.sys{position:absolute;left:calc(8*var(--u));top:calc(45*var(--u));width:calc(412*var(--u));border-radius:calc(44*var(--u));background:linear-gradient(170deg,#9a9c9f,#a8a9a9 40%,#9c9d9f);padding-bottom:calc(15*var(--u));box-shadow:0 calc(12*var(--u)) calc(40*var(--u)) rgba(0,0,0,.4)}
+.hero .sys p{margin:0 0 calc(7*var(--u));padding:calc(21*var(--u)) calc(27*var(--u)) calc(13*var(--u));font-size:calc(19*var(--u));line-height:calc(25*var(--u));color:#0b0b0b;border-bottom:1px solid rgba(0,0,0,.28);white-space:nowrap;max-width:none}
+.sys img{display:block;width:calc(391*var(--u));height:auto;margin:0 auto calc(20*var(--u));border-radius:calc(17*var(--u))}
+.sys b{display:block;margin:0 calc(15*var(--u));height:calc(54*var(--u));border-radius:calc(27*var(--u));background:#2f6bd8;font-size:calc(18*var(--u));line-height:calc(54*var(--u));font-weight:600;text-align:center}
+.sl{position:absolute;left:calc(36*var(--u));right:calc(36*var(--u));top:calc(640*var(--u));height:calc(92*var(--u));border-radius:calc(46*var(--u));background:rgba(255,255,255,.16);color:rgba(255,255,255,.75);font-size:calc(24*var(--u));line-height:calc(92*var(--u));text-align:center;padding-left:calc(70*var(--u))}
+.sl::before{content:"";position:absolute;left:calc(6*var(--u));top:calc(6*var(--u));width:calc(80*var(--u));height:calc(80*var(--u));border-radius:50%;background:#fff}
+
+/* the label */
+.lab{border-top:14px solid var(--ink);margin-top:28px}
+.lab>:last-child{border-bottom:14px solid var(--ink)}
+.wf li{list-style:none;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:6px 28px;padding:15px 0;border-top:1px solid var(--hair);align-items:center}
+.wf li:first-child{border-top:0}
+.wf li p{font-size:15px;line-height:1.55;color:var(--dim)}
+.bar{position:relative;height:30px;background:repeating-linear-gradient(90deg,var(--hair) 0 1px,transparent 1px 20%);border-right:1px solid var(--hair)}
+.bar i,.bar u{position:absolute;top:5px;height:20px;left:0;width:calc(var(--v)/2.5*100%)}
+.bar i{background:var(--mark);transition:width calc(var(--v)*1s) linear}
+.bar u{left:calc(var(--v)/2.5*100%);width:calc((var(--w) - var(--v))/2.5*100%);background:repeating-linear-gradient(-45deg,var(--mark) 0 3px,transparent 3px 7px);box-shadow:inset 0 0 0 2px var(--mark)}
+.bar em{position:absolute;top:0;left:calc(var(--w)/2.5*100% + 10px);font:900 17px/30px var(--f);white-space:nowrap;background:var(--bg);padding-right:8px}
+.bar.end i{background:var(--org)}.bar.end em{left:12px;background:none;color:#0b0b0b}
+.bar.un{background:none;border:2px dashed var(--dim)}.bar.un em{left:12px;font-size:15px;line-height:26px;font-weight:700;background:none}
+.zero i{width:0!important;transition:none!important}.zero u,.zero em{opacity:0}
+.bar u,.bar em{transition:opacity .15s}
+.ax{display:flex;justify-content:space-between;font-size:13px;color:var(--dim);grid-column:2}
+.wf li.head{padding:10px 0 4px}
+button{font:700 16px/1 var(--f);min-height:46px;padding:0 22px;border:0;border-radius:23px;background:var(--blue);color:#fff;cursor:pointer;margin-top:22px}
+button:hover{background:#174ba8}
+
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin-top:30px;align-items:start}
+.gal img{display:block;width:100%;height:auto;border:2px solid #0b0b0b;border-radius:14px;margin-bottom:14px}
+.gal p{font-size:15px;color:var(--dim);margin-top:4px}
+
+/* one square, one real number */
+.un5 dt{font-weight:900;font-size:18px;line-height:1.35}.un5 dt b{font-size:30px;line-height:1;display:block;margin-bottom:4px}
+.un5>div{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,7fr);gap:10px 28px;padding:16px 0;border-top:1px solid var(--hair);align-items:center}
+.un5>div:first-child{border-top:0}.un5>.bad{border-top:6px solid var(--ink)}
+.sq{display:flex;flex-wrap:wrap;gap:5px}
+.sq i{width:24px;height:24px;border:2px solid var(--ink);border-radius:5px}
+.sq .y{background:var(--mark);border-color:var(--mark)}.bad .sq .y{background:var(--org);border-color:var(--org)}
+.sq+p{margin-top:10px;font-size:15px;color:var(--dim)}
+
+.or{background:var(--org);color:#0b0b0b}.or h2+p{color:#2b1300}
+.ck{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 40px;margin-top:26px;border-top:14px solid #0b0b0b;border-bottom:14px solid #0b0b0b}
+.ck li{list-style:none;padding:16px 0;border-top:1px solid #0b0b0b;margin-top:-1px}.ck .out{background:#0b0b0b;color:#fff;padding:16px 18px}.ck p{margin-top:4px;font-size:15px}
+
+.ac{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3.4vw,48px);margin-top:28px}
+.ac>div{border-top:14px solid var(--ink);border-bottom:6px solid var(--ink);padding:14px 0 10px}
+.ac h3{font-size:22px;padding-bottom:4px}
+.ac dl div{border-top:1px solid var(--hair);padding:10px 0 14px}
+.ac dt{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:500}.ac dt b{font-weight:900;font-size:20px;white-space:nowrap}
+.dot{position:relative;height:14px;margin-top:8px;background:linear-gradient(var(--hair),var(--hair)) 0 50%/100% 1px no-repeat}
+.dot i{position:absolute;top:4px;height:6px;background:var(--mark)}
+.dot i::before,.dot i::after{content:"";position:absolute;top:-4px;width:14px;height:14px;border-radius:50%;box-sizing:border-box}
+.dot i::before{background:var(--bg);border:3px solid var(--dim)}.dot i::after{background:var(--mark)}
+.dot .up::before{left:-7px}.dot .up::after{right:-7px}.dot .dn::before{right:-7px}.dot .dn::after{left:-7px}
+.nt2{margin-top:20px}.nt2 small{display:block;max-width:62em}
+
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:clamp(30px,5vw,64px);align-items:start}
+.pr{border-top:14px solid var(--ink);margin-top:22px}
+.pr div{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:13px 0;border-top:1px solid var(--hair)}.pr div:first-child{border-top:0}
+.pr dt{font-size:15px;color:var(--dim)}.pr dt b{display:block;color:var(--ink);font-size:17px;font-weight:700}.pr dd{font-weight:900;font-size:26px;line-height:1.1;white-space:nowrap}
+.no{list-style:none;border-top:14px solid var(--ink);margin-top:22px}
+.no li{padding:13px 0;border-top:1px solid var(--hair)}.no li:first-child{border-top:0}.no b{font-weight:900}
+.no span{display:block;font-size:15px;color:var(--dim)}
+
+footer{background:var(--blue);color:#fff}
+footer ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:4px 40px;margin-top:20px}
+footer li{padding:9px 0;border-top:1px solid rgba(255,255,255,.45);font-size:15px}
+footer small{display:block;margin-top:26px;color:#d6e3ff}
+@media(max-width:1000px){.hero{grid-template-columns:minmax(0,1fr)}.hero>div:first-child{padding-bottom:0}.hero p{max-width:34em}}
+@media(max-width:940px){.gal{grid-template-columns:minmax(0,1fr)}.gal figure{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,9fr);column-gap:28px;grid-template-rows:auto 1fr}.gal img{grid-row:1/3;margin:0}.gal h3{align-self:end}}
+@media(max-width:760px){.ac{grid-template-columns:minmax(0,1fr)}.wf li,.un5>div{grid-template-columns:minmax(0,1fr)}.ax{grid-column:1}}
+@media(max-width:560px){.gal figure{display:block}.gal img{margin-bottom:14px}.phs{grid-template-columns:minmax(0,1fr);gap:30px}.phs>div:first-child .ph{aspect-ratio:454/590}.sq i{width:20px;height:20px}}
+@media(prefers-reduced-motion:reduce){.bar i,.bar u,.bar em{transition:none}#again{display:none}}
+</style>
+</head>
+<body>
+<header>
+<div class="hero">
+<div>
+<h1>电话一响，<br>马上上网查它是谁</h1>
+<p>接之前，名字就盖在来电画面上。不用接，不用碰手机。拿 109 个正常公司的号码试，73 个叫得出名字。</p>
+<small>白色卡片是应用在 iPhone 13 Pro Max 模拟机上自己画的原图，来电画面是照真手机的截图画的。号码是 PiShop.ca 官网上公开的。</small>
+</div>
+<div class="phs">
+<div><h3>同一个号码，不上网</h3><div class="ph"><div><div class="nt"></div><div class="st"><span>8:35</span><span>5G</span></div><div class="sys"><p>来电成分表　(613) 663-4560</p><img src="img/offline.png" width="782" height="600" alt="卡片写着：可能是骚扰推销。十格里骚扰推销 6、店家公司 3、个人 1。刚上网查：没连上。"><b>Done</b></div><div class="sl">slide to answer</div></div></div></div>
+<div><h3>一响就上网查</h3><div class="ph"><div><div class="nt"></div><div class="st"><span>8:35</span><span>5G</span></div><div class="sys"><p>来电成分表　(613) 663-4560</p><img src="img/own.png" width="782" height="640" alt="卡片写着：PiShop.ca，它的网站印着这个号码：pishop.ca。十格里骚扰推销 2、店家公司 8。刚上网查：3 个网站写着它。"><b>Done</b></div><div class="sl">slide to answer</div></div></div></div>
+</div>
+</div>
+</header>
+
+<section>
+<div>
+<h2>响铃后的 2.5 秒里发生什么</h2>
+<p>手机里认不出来，就同时问三处，谁也不等谁。到 2.5 秒一定出卡片，没连上网也出，只是少一行。</p>
+<ol class="lab wf" id="wf">
+<li><div><h3>iPhone 把号码交给应用</h3><p>用 iOS 27 自带的快捷指令，来电通知一到就触发。真电话试过，锁屏也行。</p></div><div class="bar un"><em>真手机上要几秒，还没量过</em></div></li>
+<li><div><h3>先翻手机里的号码库</h3><p>143 万个加拿大店家和机构的号码、288 个机构公开说过的号码、每个号段的来历。认得出来就不用上网。</p></div><div class="bar" style="--v:.03;--w:.03"><i></i><em>0.03 秒</em></div></li>
+<li><div><h3>问苹果地图</h3><p>按号码找店家。名字旁边一定带小地图，这是苹果的条款。</p></div><div class="bar" style="--v:.2;--w:.2"><i></i><em>约 0.2 秒</em></div></li>
+<li><div><h3>问公开网页</h3><p>哪些网页真的印着这十个数字，是谁的。实色是一半号码的时间，斜线到最慢那个。</p></div><div class="bar" style="--v:.44;--w:.74"><i></i><u></u><em>0.44 到 0.74 秒</em></div></li>
+<li><div><h3>问政府今天的新投诉</h3><p>美国 FCC 的公开资料。只发出一个日期，不发号码。</p></div><div class="bar" style="--v:.29;--w:.61"><i></i><u></u><em>0.3 到 0.6 秒</em></div></li>
+<li><div><h3>核对完，盖在来电画面上</h3><p>模拟机上试打 5 通需要上网的，应用从拿到号码到算完卡片，用了 0.38 到 0.62 秒。</p></div><div><div class="bar end" style="--v:2.5;--w:2.5"><i></i><em>最多等到这里</em></div><div class="ax"><span>0</span><span>0.5</span><span>1</span><span>1.5</span><span>2</span><span>2.5 秒</span></div></div></li>
+</ol>
+<button id="again" type="button">按真实速度再放一遍</button>
+</div>
+<div class="gal">
+<figure><img src="img/map.webp" width="782" height="637" alt="卡片写着：Ross & Co Interiors，苹果地图这样登记，旁边有一张小地图。"><h3>地图上的店家</h3><p>网页读不准的时候，苹果地图是第二个证人。</p></figure>
+<figure><img src="img/nobody.png" width="782" height="653" alt="卡片写着：九成以上像骚扰推销。刚上网查：没有网页写它是谁。举报网站上有它：shadycall.com。"><h3>网上没人认领</h3><p>查不到也是线索，再加上投诉和号段来历，照样算得出成分。</p></figure>
+<figure><img src="img/borrowed.png" width="782" height="565" alt="卡片写着：有人写它是 Microsoft Support，不像它自己的网站，别当真。"><h3>骗子自己写的网页</h3><p>假想的例子：别的网站说自己是微软客服，卡片不会替它背书。</p></figure>
+</div>
+</section>
+
+<section style="padding-top:0">
+<h2>正常公司七成查得到，骚扰号只有 3%</h2>
+<p>一个方格就是一个真实号码，每个只问一次，涂色的，是有正经网页印着它的。2026 年 12 月 27 日量的。</p>
+<dl class="lab un5" id="un"></dl>
+</section>
+
+<section class="or">
+<h2>网上写的，要过五关才算数</h2>
+<p>谁都能做一个网页，写「微软客服」加一个号码。所以不是搜到什么就写什么。</p>
+<ul class="ck">
+<li><h3>十个数字要真的印在网页上</h3><p>搜索结果里「差不多」的号码不算。</p></li>
+<li><h3>别国的同号不算</h3><p>前面带着 +49、+7 的，数字一样，电话不一样。真的碰到过德国和哈萨克的。</p></li>
+<li><h3>举报网站不当主人</h3><p>试打时旧读法把 ShadyCall 写成了主人。改完拿 24 种这类网页考 48 次：旧读法错 32 次，新读法一次没错。</p></li>
+<li><h3>常被冒充的名字，只认它自己的网站</h3><p>微软、银行、税局、警察，要它自己的网站或苹果地图写了才算。会计所网站上抄的税局电话，不会写成那家会计所。</p></li>
+<li><h3>号码是真的，人不一定是</h3><p>号码可以伪造。卡片只写「这个号码属于谁」，不写「安全」，不打绿勾。</p></li>
+<li class="out"><h3>过了关的 120 个名字，114 个对得上</h3><p>6 个说不清。规则照着这批答案改过，真实的会低一些：头一批没见过的 9 个，当时对了 7 个。</p></li>
+</ul>
+</section>
+
+<section>
+<h2>冤枉公司的少了四到五成，认出的骚扰还多了</h2>
+<p>考法：只用某一天以前的资料学，拿那天以后第一次被投诉的号码来考。空心是只用手机里的资料，实心是加上一响就上网查。</p>
+<div class="ac" id="ac"></div>
+<div class="nt2"><small>实心那一端是推算：把上面量到的「查得到的比例」放进同一场考试。免费电话没有私人号码。加拿大的公司只算没上任何名单的，上了名单的直接写名字。私人电话没有名单，是按号段模拟的。陌生来电里骚扰、公司、私人各占多少，假设是 25%、35%、40%，免费电话是 40% 和 60%。</small></div>
+</section>
+
+<section style="padding-top:0">
+<div class="two">
+<div>
+<h2>为什么现有的做不到</h2>
+<ul class="no">
+<li><b>Truecaller 在 iPhone 上只能翻自己的库。</b><span>苹果的来电识别接口故意让对方的服务器看不到是哪个号码在响，所以它没法当场替你上网查。</span></li>
+<li><b>我们走的是另一条路。</b><span>iOS 27 的快捷指令会把来电通知里的号码交给你自己的应用，应用想问谁就问谁。</span></li>
+<li><b>这个做法不是空想。</b><span>安卓上的 SpamBlocker 4.0 已经有响铃时即时查询。在 iPhone 上还没见到有人做成。</span></li>
+</ul>
+</div>
+<div>
+<h2>要花多少钱</h2>
+<dl class="pr">
+<div><dt><b>自己试用</b>公开接口，不用账号，次数有限</dt><dd>0 元</dd></div>
+<div><dt><b>做成产品，每查一千次</b>要开账号，加一台小服务器放钥匙</dt><dd>1 美元</dd></div>
+<div><dt><b>每个用户一年</b>按每天两个陌生号码算，730 次</dt><dd>0.73 美元</dd></div>
+<div><dt><b>Truecaller Premium 一年</b>加拿大 iPhone 上的价钱</dt><dd>69.99 加元</dd></div>
+</dl>
+</div>
+</div>
+</section>
+
+<section style="padding-top:0">
+<h2>还没证实的</h2>
+<ul class="no">
+<li><b>真手机上从响铃到出卡片要几秒。</b><span>上面的秒数是云端机器和模拟机量的，手机走 5G 会慢一些。一通真来电就量得出来。</span></li>
+<li><b>打给加拿大人的骚扰电话准不准。</b><span>考试用的投诉都来自美国人，来电显示的是加拿大号码。打给加拿大人的，没有公开资料。</span></li>
+<li><b>免费接口撑不撑得住。</b><span>做试验时被拒过三次，说次数用完了。被拒时卡片写「没连上」，成分照算。</span></li>
+<li><b>名字偶尔会错，也可能写出一个人的名字。</b><span>所以每个名字下面都写着是哪个网站说的。</span></li>
+<li><b>号码会发给搜索服务和苹果。</b><span>发出去的只有号码；对方也看得到你的网络地址，跟打开网页一样。应用里有开关，关掉就只用手机里的资料。</span></li>
+</ul>
+</section>
+
+<footer>
+<h2>出处</h2>
+<ul>
+<li><a href="https://docs.parallel.ai/integrations/mcp/search-mcp">Parallel 公开搜索接口的说明</a>，<a href="https://parallel.ai/pricing">价钱</a></li>
+<li><a href="https://developer.apple.com/documentation/mapkit/mklocalsearch">苹果地图搜索 MKLocalSearch</a>，<a href="https://developer.apple.com/support/terms/apple-developer-program-license-agreement/">苹果开发者条款，附件 6</a></li>
+<li><a href="https://opendata.fcc.gov/Consumer/Consumer-Complaints-Data-Unwanted-Calls/vakf-fz8e">美国 FCC 公开投诉资料</a></li>
+<li><a href="https://developer.apple.com/documentation/identitylookup/understanding-how-live-caller-id-lookup-preserves-privacy">苹果：来电识别接口怎样不让对方知道号码</a></li>
+<li><a href="https://github.com/aj3423/SpamBlocker/releases/tag/v4.0">SpamBlocker 4.0：响铃时即时查询</a></li>
+<li>其余数字是自己量的：245 个号码各问一次，1,623 张标准卡片逐字比对</li>
+</ul>
+<small>2026 年 12 月 27 日。小地图来自苹果地图。</small>
+</footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const groups=[['免费电话的公司',18,20],['加拿大公司、社团',22,29],['地图上的店家',24,40],['魁省持牌工程商',12,20],['被投诉过的骚扰号',2,60,'这两个其实是卡尔加里的一家诊所和休斯顿的一家医院，各被投诉过一次。不上网的卡片会冤枉它们。']];
+$('un').innerHTML=groups.map(([n,y,t,s])=>`<div${s?' class="bad"':''}><dt><b>${y} / ${t}</b>${n}</dt><dd><div class="sq" role="img" aria-label="${t} 个里 ${y} 个查得到">${'<i class="y"></i>'.repeat(y)}${'<i></i>'.repeat(t-y)}</div>${s?`<p>${s}</p>`:''}</dd></div>`).join('');
+const exam=[['加拿大号码',[['骚扰，认出来',52.5,56.7],['公司，被冤枉',18.3,11.2],['私人，被冤枉',7.1,8.1]]],['美国号码',[['骚扰，认出来',77.8,80.8],['公司，被冤枉',11.1,5.1],['私人，被冤枉',2.9,3.1]]],['免费电话',[['骚扰，认出来',60.5,69.3],['公司，被冤枉',10.3,5.3]]]];
+$('ac').innerHTML=exam.map(([n,r])=>`<div><h3>${n}</h3><dl>${r.map(([k,a,b])=>`<div><dt>${k}<b>${a}% → ${b}%</b></dt><dd class="dot"><i class="${b>a?'up':'dn'}" style="left:${Math.min(a,b)}%;width:${Math.abs(b-a)}%"></i></dd></div>`).join('')}</dl></div>`).join('');
+$('again').addEventListener('click',()=>{const w=$('wf');w.classList.add('zero');void w.offsetWidth;setTimeout(()=>w.classList.remove('zero'),350)});
+}
+</script>
+</body>
+</html>
