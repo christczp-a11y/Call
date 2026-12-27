@@ -1,18 +1,18 @@
 # The look-up tables a phone would carry, as of one day.
-import sys,json,re,csv,time; from mold import *
+import sys,json,re,csv,time,holders; from mold import *
 def tables(asof,model):
     c=duckdb.connect('num.db',read_only=True); c.execute("attach 'nb.db' as nb (read_only)"); X=lambda s:c.execute(s).fetchall(); t={}
-    t['blk']={k:(ty,co,city,prov,y,ct) for k,ty,co,city,prov,y,ct in X("select k,ty,co,city,prov,year(da),ctry from b8")}
+    t['blk']={k:('P' if holders.pager(co) else ty,co,city,prov,y,ct) for k,ty,co,city,prov,y,ct in X("select k,ty,co,city,prov,year(da),ctry from b8")}
     t['h30']=dict(X(f"select k,count(distinct n) from comp where d>=date '{asof}'-30 and d<date '{asof}' group by 1")); t['h365']=dict(X(f"select k,count(distinct n) from comp where d>=date '{asof}'-365 and d<date '{asof}' group by 1"))
     t['w30']=dict(X(f"select n[1:6],count(distinct n) from comp where d>=date '{asof}'-30 and d<date '{asof}' group by 1"))
     t['own']={n:(a,b,str(d)) for n,a,b,d in X(f"select n,count(*) filter(where d>=date '{asof}'-30),count(*),max(d) from v where d>=date '{asof}'-365 and d<date '{asof}' group by 1")}
-    t['shops']={k:min(255,int(c+.5)) for k,c in X("select k,c from bz7") if c>=.5}
+    t['shops0']={k:min(255,int(c+.5)) for k,c in X("select k,c from bz7") if c>=.5}; q=dict(X('select k,c from kn7')); t['shops']={k:min(255,t['shops0'].get(k,0)+q.get(k,0)) for k in set(t['shops0'])|set(q)}      # Canada: every number with a known owner
     t['cats']={k:v for k,v in X("select k,list(cat order by c desc)[1:3] from (select n[1:7] k,cat,count(*) c from nb.m where cat is not null group by 1,2) where c>=2 group by 1")}
     t['npaca']={a for a,in X('select a from npaca')}; t['pfx']={k for k,in X("select k from cn where st='In Service'")}
     t['model']={s:json.load(open(model.format(s))) for s in ('CA','US','TF')}
     t['pfx_all']={k for k,in X("select k from cn where st not in ('Available','New NPA','For Special Use','Not Available')")}
-    # what people heard when they picked up (recording or live person), last 180 days
-    X(f"""create temp table y as select r[1:7] k,(type_of_call_or_messge ilike '%prerecorded%')::int rec,case when r[1:3] in ('800','888','877','866','855','844','833') then 'TF' when r[1:3] in (select a from npaca) then 'CA' else 'US' end s from f where d>=date '{asof}'-180 and d<date '{asof}' and r is not null and (type_of_call_or_messge ilike '%prerecorded%' or type_of_call_or_messge ilike '%live%')""")
+    # what people heard when they picked up (recording or live person), last 180 days; one entry per number and day
+    X(f"""create temp table y as select r[1:7] k,(bool_or(type_of_call_or_messge ilike '%prerecorded%'))::int rec,case when r[1:3] in ('800','888','877','866','855','844','833') then 'TF' when r[1:3] in (select a from npaca) then 'CA' else 'US' end s from f where d>=date '{asof}'-180 and d<date '{asof}' and regexp_matches(r,'^[2-9][0-9]{{2}}[2-9][0-9]{{6}}$') and (type_of_call_or_messge ilike '%prerecorded%' or type_of_call_or_messge ilike '%live%') group by r,d""")
     X("create temp table z as select y.*,coalesce(b8.ty,'none') ty,coalesce(b8.co,'?') co from y left join b8 using(k)")
     ra={(s,ty):float(m) for s,ty,m in X("select s,ty,avg(rec) from z group by 1,2")}; rb={(s,ty,co):(r,n) for s,ty,co,r,n in X("select s,ty,co,sum(rec),count(*) from z group by 1,2,3")}; re_={k:(r,n) for k,r,n in X("select k,sum(rec),count(*) from z group by 1")}
     def rec(n,f):

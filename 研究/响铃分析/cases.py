@@ -1,0 +1,21 @@
+# Expected cards for the self-check inside the app: language, calls, today, notification text, then what the reference program makes of it.
+import random,sys,datetime,struct,array,duckdb; from tables import tables; from words import *; import other as oth
+random.seed(5); K=int(sys.argv[1]); t=tables('2026-12-28','fin_{}.json'); now=datetime.datetime(2026,12,28,18,5,tzinfo=datetime.timezone.utc)
+b=open('pack/names.bin','rb').read(); N=struct.unpack_from('<Q',b,0)[0]; ks=array.array('Q',b[8:8+8*N]); of=array.array('I',b[8+8*N:8+8*N+4*N+4]); fl=b[8+12*N+4:8+13*N+4]; tx=b[8+13*N+4:]
+at={str(k):i for i,k in enumerate(ks)}; name=lambda n:(tx[of[at[n]]:of[at[n]+1]].decode(),fl[at[n]]) if n in at else (None,0)
+c=duckdb.connect('num.db',read_only=True); L=[n for n,in c.execute(f"select n from ff order by hash(n||'c') limit {K}").fetchall()]+[str(ks[random.randrange(N)]) for _ in range(K//2)]+[str(ks[i]) for i in random.sample([i for i in range(N) if fl[i]],K//2)]
+L+=[f'{random.randint(200,999)}{random.randint(200,999)}{random.randint(0,9999):04d}' for _ in range(K//3)]+[a+'5550123' for a in ('876','809','284','999','604','416','867','212','911','900','710','500','600','700')]+['6045550142','8339778287','2178637204','2367090043','6046810137']+list(off.best)
+F=[random.choice(['+86 138 {0} {1}','+44 20 {0} {1}','+852 {0} {1}','+33 1 {0} {1}','+91 98{0}{1}','+52 55 {0} {1}','011 86 10 {0} {1}','+222 45 {0}','+{0}{1}','+234 80 {0} {1}','+63 9{0}{1}','+7 9{0}{1}5']).format(random.randint(1000,9999),random.randint(1000,9999)) for _ in range(K//2)]
+W=['No Caller ID','Unknown','Unknown Caller','Private Number','无主叫号码','未知','Blocked','Mom','张三','','911','*98','+1','1234567','Likely Spam','Mom\\nMissed call','Texas\\nMartindale, TX, United States\\nMissed call']
+fmtn=lambda n: random.choice(['({0}) {1}-{2}','({0}) {1}-{2}','+1 ({0}) {1}-{2}','\u202a({0})\u00a0{1}-{2}\u202c','{0}-{1}-{2}']).format(n[:3],n[3:6],n[6:]); Q=[fmtn(n) for n in L]+F+W; random.shuffle(Q); bad=0
+with open(sys.argv[2],'w') as f:
+    for x in Q:
+        if random.random()<.12 and '\\n' not in x: x+='\\n'+random.choice(['Likely Spam','Suspected spam','Vancouver, BC','Missed call'])
+        en=int(random.random()<.3); calls,today=random.choice([(1,1),(1,1),(1,1),(3,2),(4,1)]); k,v,lab,mi=oth.read(x.replace('\\n','\n')); w=f"{k}:{v}|{lab or ''}|{int(mi)}"
+        if k=='number':
+            if v[0]<'2' or v[3]<'2': continue
+            nm,flag=name(v); d=compose(v,t,name=nm,flag=flag,calls=calls,today=today,en=en); r=([[('Phone company says' if en else '电话公司标记'),lab,'']] if lab else [])+d['rows']; ps=','.join(a+str(q) for a,q in d['parts']); foot=d.get('foot','')
+        else:
+            d=oth.other(k,v,lab,now,calls,today,en); r=d['rows'] if d else []; ps=''; foot=d['foot'] if d else ''
+        w+='|none' if d is None else '|'+'|'.join([d['head'],d['sub'],d['num'],ps,foot]+['/'.join(q) for q in r]); f.write('\t'.join([str(en),str(calls),str(today),x,w])+'\n')
+print(sum(1 for _ in open(sys.argv[2])),'cases')

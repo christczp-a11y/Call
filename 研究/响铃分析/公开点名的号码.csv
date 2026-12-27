@@ -1,0 +1,25 @@
+number,date,kind,organisation_or_topic,source_url
+6045323200,2026-12-14,spoofed,"Langley RCMP detachment, police impersonation (first warning 2026-11-05) | inferred: page says the organisation's own line was copied and prints this as its number",https://rcmp.ca/en/bc/langley/news/2026/12/4359720
+4034852267,2026-12-12,spoofed,"Vulcan RCMP detachment, police impersonation | inferred: page says the organisation's own line was copied and prints this as its number",https://rcmp.ca/en/alberta/news/2026/12/4359939
+7806723341,2026-11-20,spoofed,"Camrose RCMP detachment, police impersonation | inferred: page says the organisation's own line was copied and prints this as its number",https://rcmp.ca/en/alberta/news/2026/11/4359103
+7096432118,2026-11-05,spoofed,"Bay St. George RCMP (Stephenville) main line, police impersonation | explicit",https://rcmp.ca/en/nl/news/2026/11/4358564
+7804703139,2026-11-05,spoofed,"Enoch RCMP complaint line, police impersonation | inferred: page says the organisation's own line was copied and prints this as its number",https://rcmp.ca/en/alberta/news/2026/11/4358642
+8252207267,2026-11-05,spoofed,"Parkland RCMP complaint line, police impersonation | inferred: page says the organisation's own line was copied and prints this as its number",https://rcmp.ca/en/alberta/news/2026/11/4358644
+4034062200,2026-10-29,spoofed,"Red Deer RCMP, police impersonation | inferred: page says the organisation's own line was copied and prints this as its number",https://rcmp.ca/en/alberta/news/2026/10/4358521
+7807884040,2026-10-22,spoofed,"Wood Buffalo RCMP, police impersonation | inferred: page says the organisation's own line was copied and prints this as its number",https://rcmp.ca/en/alberta/news/2026/10/4358319
+7055646900,2026-08-24,spoofed,"Sudbury OPP, police impersonation (also warned 2026-05-07) | explicit",https://globalnews.ca/news/12032973/opp-phone-scam-spoofing-police-numbers/
+7057257025,2026-07-17,spoofed,"Barrie Police Service main line, threatening calls | explicit",https://vancouverisland.ctvnews.ca/barrie/article/barrie-police-warn-residents-after-department-phone-number-spoofed-in-recent-scam/
+6047173321,2026-07-14,spoofed,"Vancouver Police non-emergency line, bank and police impersonation | inferred: page says the organisation's own line was copied and prints this as its number",https://vpd.ca/?p=60521
+9024905020,2026-06-10,spoofed,"Halifax Regional Police non-emergency line, police impersonation | explicit",https://www.ctvnews.ca/atlantic/nova-scotia/article/credibility-used-in-phoney-halifax-police-phone-scam-tech-expert/
+2507682880,2026-02-26,spoofed,"West Kelowna RCMP detachment, police impersonation with video call | inferred: page says the organisation's own line was copied and prints this as its number",https://rcmp.ca/en/bc/west-kelowna/news/2026/02/4350708
+4032661234,2025-12-23,spoofed,"Calgary Police Service main line, bank and police impersonation | inferred: page says the organisation's own line was copied and prints this as its number",https://newsroom.calgary.ca/man-facing-20-charges-in-grandparent-scam-series/
+6049495000,2025-09-22,spoofed,"Coquitlam RCMP Burquitlam Community Police Office, police impersonation | explicit",https://rcmp.ca/en/bc/coquitlam/news/2025/09/coquitlam-rcmp-phone-number-spoofed-scam-calls
+6046469999,2025-09-19,spoofed,"Burnaby RCMP main line, police impersonation | explicit",https://rcmp.ca/en/bc/burnaby/news/2025/09/burnaby-rcmp-issues-warning-about-spoofing-scam
+8883101122,2025-09-05,spoofed,"Ontario Provincial Police non-emergency line, police impersonation | explicit",https://globalnews.ca/news/11395749/edmonton-police-spoofing-fraud
+2507623300,2025-04-01,spoofed,"Kelowna RCMP non-emergency line, police impersonation | explicit",https://rcmp.ca/en/bc/kelowna/news/2025/04/kelowna-rcmp-investigating-series-spoof-calls
+7054975555,2025-03-26,spoofed,"North Bay Police Service, bail and donation scam | inferred: page says the organisation's own line was copied and prints this as its number",https://ctvnews.ca/northern-ontario/article/scammers-are-spoofing-north-bay-polices-phone-number
+6049464411,2025-03-13,spoofed,"Delta Police non-emergency line, police impersonation | explicit",https://deltapolice.ca/node/1242
+4168085200,2025-01-03,spoofed,"Toronto Police 52 Division, police impersonation | explicit",https://amp.cbc.ca/news/canada/toronto/toronto-police-caller-id-spoofing-scams-1.7423142
+8889204401,,caller_id,"Fake Hydro One customer care, asks for personal information | explicit, alert undated (page read 2026-12-27)",https://www.hydroone.com/newsroom/fraud-alert
+8889204446,,caller_id,"Fake Hydro One, demands payment | explicit, alert undated (page read 2026-12-27)",https://www.hydroone.com/newsroom/fraud-alert
+8886649863,,callback,"Fake ""HydroOne - Ontario"" website number, asks new customers for a deposit | explicit, alert undated (page read 2026-12-27)",https://www.hydroone.com/newsroom/fraud-alert

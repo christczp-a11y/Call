@@ -21,12 +21,29 @@ def smooth(v,n,col):              # v = log ratio per bin, n = how many examples
     return r
 def load(c,seg):
     q=f"where seg='{seg}' and d>=date '{START[seg]}' and d<date '{END}'"
-    return c.execute(f"select *,'map' src from ff {q}"+(f" union all by name select * from fo {q}" if seg=='CA' else '')).df()    # US and toll-free office lines are kept back as an independent check
+    f=c.execute(f"select *,'map' src from ff {q}"+(f" union all by name select * from fo {q}" if seg=='CA' else '')).df()    # US and toll-free office lines are kept back as an independent check
+    f['nz0']=f.nz
+    if seg=='CA':       # next door counts every number with a known owner: map, public registers, federal directory; the number itself left out
+        kb=dict(c.execute('select k,c from kn7').fetchall()); own=set(n for n, in c.execute("select distinct n from fo where seg='CA' and n not in (select n from ca)").fetchall())
+        f['nz']=f.nz0+[kb.get(n[:7],0)-(n in own) for n in f.n]
+        g=f[f.src=='geds'].copy(); g['src']='hidden'; g['nz']=g.nz0; f=pd.concat([f,g],ignore_index=True)      # the federal desks once more, as an organisation none of our lists knows
+    return f
 ORG=.5      # assumed: half of the honest organisations that ring you show a number the map lists, half a desk line, a contractor's mobile and so on
+ANY=.10     # assumed: one private person in ten has a number that could sit in any block, however empty
+def age(y): return '2020' if y>=2020 else '2012' if y>=2012 else 'old'      # when the block of 1,000 was opened; no date counts as old
+def shopbin(nz,year,kind,seg):      # Canada: nobody known in an old block is odd, in a new block it is normal, and it depends on the kind of line
+    b=cut([nz],'shops')[0]; return b if seg!='CA' else kind+' '+(b if b!='0' else '0 '+age(year or 0))
+def seats(f,p):         # where real people's numbers sit: contractors' mobiles, clinics' and schools' lines, federal workers' mobiles
+    C=pd.Series([age(y) for y in pd.to_datetime(f.da).dt.year.fillna(0)],index=f.index)+'|'+pd.Series(cut(f.nz0.round(),'shops'),index=f.index).astype(str); r={}
+    for ty,src in (('M',('rbq','list','geds')),('L',('rbq','list')),('V',('rbq','list'))):
+        q=[C[p&(f.src==s).values&(f.ty==ty).values].value_counts(normalize=True) for s in src]; r[ty]={k:sum(x.get(k,0) for x in q)/len(q) for k in set().union(*[x.index for x in q])}
+    return r,C
 def features(f,seg,holders=None):
     X=pd.DataFrame({'heat':cut(f.a30,'heat'),'year':cut(f.a365-f.a30,'year'),'wide':cut(f.b30,'wide'),'shops':cut(f.nz.round(),'shops'),'neat':f.neat.astype(str).values},index=f.index)
     X['kind']=f.ty.fillna('none').values if seg!='TF' else f.n.str[:3].values
     X['holder']=f.co.fillna('?').map(holders or {}).fillna('~1').values
+    if seg=='CA':
+        a=np.array([age(y) for y in pd.to_datetime(f.da).dt.year.fillna(0)],dtype=object); z=X.shops.values.astype(object); X['shops']=X.kind.values+' '+np.where(z=='0','0 '+a,z)
     return X
 def weights(f,parts):
     w=np.zeros(len(f))
@@ -36,7 +53,10 @@ def weights(f,parts):
         for x in srcs: m=p&(f.src==x).values; w[m]=ORG/len(srcs)/m.sum()
         m=p&(f.g=='ppl').values
         if m.any():
-            for k,s in MIX.items(): q=m&(f.ty==k).values; w[q]=s/q.sum()
+            R=seats(f,p) if 'hidden' in srcs else None
+            for k,s in MIX.items():
+                q=m&(f.ty==k).values; w[q]=s/q.sum()
+                if R: r,C=R; u=C[q].value_counts(normalize=True); z=C[q].map(lambda x:(1-ANY)*r[k].get(x,0)/u[x]+ANY).values.astype(float); w[q]=s*z/z.sum()
             w[m]/=w[m].sum()
     return w
 def fit(f,seg,tr,w):

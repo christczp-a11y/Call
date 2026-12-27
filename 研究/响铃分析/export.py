@@ -1,14 +1,14 @@
 # Packs the tables into small files a phone can open instantly.
-import struct,array,json,os,sys,time; from tables import tables; import holders,duckdb; from words import P,US,FULL
+import struct,array,json,os,sys,time; from tables import tables; import holders,duckdb; from words import P,US,FULL; from mold import age
 t0=time.time(); asof=sys.argv[1]; t=tables(asof,'fin_{}.json'); out='pack'; os.makedirs(out,exist_ok=True)
 def slot(k): return ((int(k[0])-2)*100+int(k[1:3]))*8000+(int(k[3])-2)*1000+int(k[4:7])        # one slot per 1,000 numbers
 N=800*8000; ok=lambda k: k[0]>'1' and k[3]>'1'
 hs=sorted({v[1] for v in t['blk'].values()}); hi={h:i for i,h in enumerate(hs)}; cs=['']+sorted({v[2].split(',')[0] for v in t['blk'].values() if v[5]=='CA' and v[2]}); ci={c:i for i,c in enumerate(cs)}
 combo={}; a=array.array('H',bytes(2*N))
 for k,(ty,co,city,prov,y,ct) in t['blk'].items():
-    if ok(k): c=(ty,ct,prov or '',hi[co],ci[(city or '').split(',')[0]] if ct=='CA' else 0); a[slot(k)]=combo.setdefault(c,len(combo)+1)
+    if ok(k): c=(ty,ct,prov or '',hi[co],ci[(city or '').split(',')[0]] if ct=='CA' else 0,('old','2012','2020').index(age(y or 0)) if ct=='CA' else 0); a[slot(k)]=combo.setdefault(c,len(combo)+1)
 open(out+'/blocks.bin','wb').write(a.tobytes())
-open(out+'/combos.bin','wb').write(b''.join(struct.pack('<c2sHH x',ty.encode(),p.encode().ljust(2),h,c) for ty,ct,p,h,c in combo))
+open(out+'/combos.bin','wb').write(b''.join(struct.pack('<c2sHHB',ty.encode(),p.encode().ljust(2),h,c,g) for ty,ct,p,h,c,g in combo))
 s=bytearray(N)
 for k,c in t['shops'].items():
     if ok(k): s[slot(k)]=c
