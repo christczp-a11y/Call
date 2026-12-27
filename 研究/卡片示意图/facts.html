@@ -16,6 +16,6 @@ const long=[...c.head].reduce((a,x)=>a+(x.charCodeAt(0)<256?.56:1),0)>9.9;
 const bar=(c.dead||c.official||!c.parts.length)?'':`<div class="bx">${sq}</div><div class="lg">${c.parts.map((p,i)=>`<span class="${cls[i]}"><i></i>${p[0]} <b>${p[1]}</b></span>`).join('')}</div>`;
 const rows=c.rows.map((r,i)=>`<div class="t ${i?'':'f'}"><b>${r[0]}</b><span>${r[1]}</span><em>${r[2]}</em></div>`).join('');
 return `<div class="in"><div class="hd"><h1 class="${E?'en':''}">${E?'Caller Facts':'来电成分表'}</h1><span>${c.num}</span></div><div class="k"></div>
-<div class="hl ${E?'en':''} ${long?'w':''}">${c.head}${c.sub?`<small>${c.sub}</small>`:''}</div>${bar}${rows?`<div class="m"></div><div class="th"><span>${E?'Numbers can be faked':c.official||c.dead?'号码可以伪造':'按号码推算，号码可以伪造'}</span><span>${c.rows.some(r=>r[2])?(E?'How common in spam':'骚扰号里有多常见'):''}</span></div>${rows}`:''}</div>`}
+<div class="hl ${E?'en':''} ${long?'w':''}">${c.head}${c.sub?`<small>${c.sub}</small>`:''}</div>${bar}${rows?`<div class="m"></div><div class="th"><span>${E?'Numbers can be faked':!c.num?'机构自己说的':c.official||c.dead?'号码可以伪造':'按号码推算，号码可以伪造'}</span><span>${c.rows.some(r=>r[2])?(E?'How common in spam':'骚扰号里有多常见'):''}</span></div>${rows}`:''}</div>`}
 s.innerHTML=CARDS.map(c=>`<div>${cap(c.cap,c.capsub)}<div class="cut">${phone(face(c),'A F')}</div></div>`).join('')+'<div class="foot">卡片上的数字都由程序用公开数据算出，数据截至 2026 年 12 月 27 日。同号段 = 前 7 位相同的一千个号码，这一千个算出来都一样，所以例子遮住了末三位。</div>';
 </script>

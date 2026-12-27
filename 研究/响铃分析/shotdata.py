@@ -1,4 +1,4 @@
-import json,duckdb; from tables import tables; from words import *
+import json,duckdb; from tables import tables; from words import *; import other
 t=tables('2026-12-28','fin_{}.json'); c=duckdb.connect('nb.db',read_only=True); nm=lambda n:c.execute('select name from m where n=?',[n]).fetchone()[0]
 out=[]
 def add(cap,sub,n,mask=3,**k): r=compose(n,t,**k); r['num']=fmt(n,mask); r['cap']=cap; r['capsub']=sub; out.append(r); print(r['num'],'|',r['head'],'|',r['sub'],'|',r['parts'],r['p']); [print('      ',' | '.join(q)) for q in r['rows']]
@@ -11,5 +11,9 @@ add('机构公布过的号码','写在它官网上，就写它的名字。','833
 add('官方号码被冒用','号码是真的，打来的人不一定是。','6046469999',mask=0,official=('本拿比骑警','警方说：骗子在冒用这个号码',[('出处','rcmp.ca，2025 年 9 月'),('号段','固话，TELUS'),('想核实','挂断，自己拨 604-646-9999')]))
 add('假号码','这个号段没分给任何电话公司，却在响。','6045550142',mask=0)
 add('假装本地的国外号码','看着像北美号码，其实在加勒比海。','8765550137')
+T=other.table()
+def addo(cap,sub,text,shown): r=other.other(text,T); r.update(num=shown,parts=[],p=[0,0,0],dead=True,official=False,cap=cap,capsub=sub); out.append(r); print(shown,'|',r['head'],'|',r['sub'],r['rows'])
+addo('国外打来的','只说得出是哪个国家。','+86 138 0013 8000','+86 138 •••• ••••')
+addo('藏了号码的','不一定是坏人，医院也会这样打。','No Caller ID','')
 add('英文版','同一套计算，跟着手机语言走。','2362498137',en=1)
 json.dump(out,open('mock/cards.json','w'),ensure_ascii=False)

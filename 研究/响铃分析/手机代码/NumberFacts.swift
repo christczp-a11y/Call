@@ -7,6 +7,7 @@ import Foundation
 /// shops.bin   one UInt8 per 1,000 numbers: how many are listed on the map as a business
 /// heat.bin    1,000-blocks complained about in the past year: 30 days, 365 days, recordings, voice calls
 /// own.bin     single numbers complained about in the past year: 30 days, 365 days
+/// countries.txt  calling codes outside North America
 struct NumberFacts {
     enum Region: String { case ca = "CA", us = "US", tollFree = "TF" }
     struct Part: Equatable { let name: String; let tenths: Int }
@@ -29,7 +30,7 @@ struct NumberFacts {
 
     private let blocks: Data, combos: Data, shops: Data, heat: Data, own: Data
     private let holders: [Substring], cities: [Substring]
-    private let areas: [String: (country: String, place: String)], prefixes: Set<Substring>
+    private let areas: [String: (country: String, place: String)], prefixes: Set<Substring>, countries: [String: (String, String)]
     private let model: Model
     let english: Bool
     var asOf: String { model.asof }
@@ -42,6 +43,9 @@ struct NumberFacts {
         var a: [String: (country: String, place: String)] = [:]
         for l in try lines("areas.txt") where !l.isEmpty { let f = l.split(separator: "\t", omittingEmptySubsequences: false); a[String(f[0])] = (String(f[1]), String(f[2])) }
         areas = a
+        var w: [String: (String, String)] = [:]
+        for l in try lines("countries.txt") where !l.isEmpty { let f = l.split(separator: "\t"); w[String(f[0])] = (String(f[1]), String(f[2])) }
+        countries = w
         model = try JSONDecoder().decode(Model.self, from: try data("model.json"))
         self.english = english
     }
@@ -78,8 +82,8 @@ struct NumberFacts {
 
     // MARK: The card
 
-    /// `digits`: ten digits. `mapName`: the business the map lists; `copied`: one that criminals like to imitate. `calls`/`today`: how often this number has rung this phone.
-    func card(_ digits: String, mapName: String? = nil, copied: Bool = false, official: Official? = nil, calls: Int = 1, today: Int = 1) -> Card? {
+    /// `digits`: ten digits. `listed`: who the map or a government list says holds the number. `calls`/`today`: how often this number has rung this phone.
+    func card(_ digits: String, listed: NameList.Entry? = nil, official: Official? = nil, calls: Int = 1, today: Int = 1) -> Card? {
         let d = digits.utf8.map { Int($0) - 48 }
         guard d.count == 10, d.allSatisfy({ (0...9).contains($0) }) else { return nil }
         func say(_ zh: String, _ en: String) -> String { english ? en : zh }
@@ -104,7 +108,7 @@ struct NumberFacts {
         var wide = -near[0]
         for i in 0..<10 { wide += Self.find(key / 10 * 10 + UInt32(i), in: heat, size: 12)?[0] ?? 0 }
         var stores = slot.map { Int(shops[shops.startIndex + $0]) } ?? 0
-        if mapName != nil { stores = max(stores - 1, 0) }
+        if listed != nil { stores = max(stores - 1, 0) }
 
         // 1. Which group each fact falls in, and what it is worth.
         let m = model.seg[region.rawValue]!, kind = tollFree ? area : b?.type ?? "none"
@@ -117,7 +121,7 @@ struct NumberFacts {
             for (name, value) in facts { s += w[name]?[value] ?? 0 }
             s += start
             if mine[1] > 0 { s += mine[1] == 1 ? 4.0 : 5.3 }
-            if mapName != nil { s += group == "biz" ? -3.4 : 1.6 }
+            if listed != nil { s += group == "biz" ? -3.4 : 1.6 }
             return s
         }
 
@@ -132,9 +136,17 @@ struct NumberFacts {
         if let official { headline = official.headline; note = official.note }
         else if missing { headline = say("这个号段没人在用", "Nobody has this number"); note = say("没分给任何电话公司，多半是伪造的", "Not given to any phone company; likely faked") }
         else if mine[0] >= 3 { headline = say("这个号码 30 天被投诉 \(mine[0]) 次", "\(mine[0]) complaints in 30 days"); note = "" }
-        else if let mapName { headline = mapName; note = copied ? say("骗子常冒用这类号码", "Scammers often copy numbers like this") : say("地图资料这样登记", "As listed on the map") }
-        else if top == 0, t[0] >= 5 { headline = t[0] < 7 ? say("可能是骚扰推销", "Could be telemarketing") : say(Self.share(p[0], t[0]) + "像骚扰推销", "Likely telemarketing"); note = "" }
-        else if t[top] < 5 || (tollFree && t[top] == 5) { headline = tollFree ? say("推销或客服，各一半", "Telemarketing or support") : say("三种都有可能", "Could be any of these"); note = "" }
+        else if let listed {
+            headline = listed.name
+            switch listed.source {
+            case .map: note = say("地图资料这样登记", "As listed on the map")
+            case .mapCopied: note = say("骗子常冒用这类号码", "Scammers often copy numbers like this")
+            case .register: note = say("政府名单这样登记", "As listed in a public register")
+            case .directory: note = say("政府电话簿这样登记，骗子常冒用", "Government line, often faked by scammers")
+            }
+        }
+        else if top == 0, p[0] >= 0.5 { headline = t[0] < 7 ? say("可能是骚扰推销", "Could be telemarketing") : say(Self.share(p[0], t[0]) + "像骚扰推销", "Likely telemarketing"); note = "" }
+        else if t[top] < 5 || top == 0 || (tollFree && t[top] == 5) { headline = tollFree ? say("推销或客服，各一半", "Telemarketing or support") : say("三种都有可能", "Could be any of these"); note = "" }
         else { headline = say(Self.share(p[top], t[top]) + "像" + (tollFree ? "公司客服" : top == 1 ? "店家或公司" : "私人电话"), top == 1 ? "Likely a business" : "Likely a person"); note = "" }
 
         var place = ""
@@ -157,16 +169,50 @@ struct NumberFacts {
             rows.append(Row(label: say("同号段店家", "Businesses next door"), value: stores == 0 ? say("没有", "None") : region == .ca ? say("\(stores) 家", "\(stores)") : say("约 \(stores) 家", "about \(stores)"),
                             times: times(both != nil && kindTimes != nil ? both! / kindTimes! : nil)))
             if !hot, mine[1] == 0 { rows.append(nearRow) }
-            if top == 0, t[0] >= 5 {
+            if top == 0, t[0] >= 7 {        // what complainers heard; says nothing when spam is only a maybe
                 let r = recording(near, region, b), pct = Self.percent(r >= 0.5 ? r : 1 - r)
                 rows.append(Row(label: say("接起来多半是", "If you pick up"), value: r >= 0.5 ? say("录音（\(pct)）", "a recording (\(pct))") : say("真人推销（\(pct)）", "a live seller (\(pct))"), times: ""))
             }
-            if copied, mapName != nil { rows = [nearRow, Row(label: say("号段", "Number block"), value: line, times: times(kindTimes))] }
+            if listed?.source.copied == true { rows = [nearRow, Row(label: say("号段", "Number block"), value: line, times: times(kindTimes))] }
             if !place.isEmpty { rows.append(Row(label: say("归属地", "From"), value: place, times: "")) }
         }
         if calls > 1 { rows = Array(rows.prefix(4)) + [called(calls, today)] }
         let names = tollFree ? [say("骚扰推销", "Telemarketing"), say("公司客服", "Support")] : [say("骚扰推销", "Telemarketing"), say("店家公司", "Business"), say("个人", "Person")]
-        return Card(headline: headline, note: note, number: shown, parts: zip(names, t).map { Part(name: $0, tenths: $1) }, rows: rows, spam: p[0], shop: p[1], person: p[2], showsParts: official == nil && !missing && !(copied && mapName != nil))
+        return Card(headline: headline, note: note, number: shown, parts: zip(names, t).map { Part(name: $0, tenths: $1) }, rows: rows, spam: p[0], shop: p[1], person: p[2], showsParts: official == nil && !missing && listed?.source.copied != true)
+    }
+
+    // MARK: Everything that is not a North American number
+
+    /// The ten digits of a North American number, however the phone writes it; nil for anything else.
+    static func digits(_ text: String) -> String? {
+        let d = text.filter { $0.isASCII && $0.isNumber }
+        if text.contains("+"), !d.hasPrefix("1") { return nil }
+        return d.count == 10 ? d : d.count == 11 && d.hasPrefix("1") ? String(d.dropFirst()) : nil
+    }
+
+    /// What phones print in place of a number. The wording on iOS 27 still has to be seen on a real phone.
+    private static let hidden: Set<String> = ["no caller id", "unknown", "unknown caller", "unknown number", "blocked", "private", "private number", "private caller", "restricted", "anonymous", "unavailable", "withheld", "无主叫号码", "未知", "未知来电"]
+
+    /// A caller from abroad, a hidden one, or a number of the wrong length: every ring gets a card. Nil means a name, so somebody in the contacts.
+    func other(_ raw: String, calls: Int = 1, today: Int = 1) -> Card? {
+        func say(_ zh: String, _ en: String) -> String { english ? en : zh }
+        func plain(_ headline: String, _ note: String, _ number: String, _ rows: [Row]) -> Card {
+            Card(headline: headline, note: note, number: number, parts: [], rows: rows + (calls > 1 ? [called(calls, today)] : []), spam: 0, shop: 0, person: 0, showsParts: false)
+        }
+        let text = raw.trimmingCharacters(in: .whitespacesAndNewlines), d = text.filter { $0.isASCII && $0.isNumber }
+        if Self.hidden.contains(text.lowercased()) {
+            return plain(say("对方藏了号码", "Hidden number"), say("没有号码，算不出成分", "No number to work with"), "", [Row(label: say("会这样打的", "Who calls this way"), value: say("部分医院和警察局", "Some hospitals and police"), times: "")])
+        }
+        guard !d.isEmpty, text.allSatisfy({ ($0.isASCII && $0.isNumber) || $0.isWhitespace || "+()-.*#".contains($0) }) else { return nil }
+        guard text.hasPrefix("+"), !d.hasPrefix("1") else {
+            return plain(say("位数不对的号码", "Wrong number of digits"), say("北美的电话是 10 位", "North American numbers have 10"), text, [Row(label: say("这个号码", "This number"), value: say("\(d.count) 位", "\(d.count) digits"), times: "")])
+        }
+        for k in [3, 2, 1] {
+            guard let c = countries[String(d.prefix(k))] else { continue }
+            return plain(say(c.0 + "的号码", "From " + c.1), say("回拨按国际长途收费", "Calling back costs international rates"), text,
+                         [Row(label: say("国家代码 ", "Country code ") + "+" + d.prefix(k), value: say(c.0, c.1), times: ""), Row(label: say("成分", "Make-up"), value: say("只算得出北美的号码", "North American numbers only"), times: "")])
+        }
+        return plain(say("没有这个国家", "No such country"), say("国家代码不存在，多半是伪造的", "The country code does not exist; likely faked"), text, [])
     }
 
     private func called(_ calls: Int, _ today: Int) -> Row {

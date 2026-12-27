@@ -287,7 +287,7 @@
 固话或网络电话	Beanfield Technologies	~1	~1	0.865811	0.554929
 固话	Bell	~1	~1	0.872201	0.554929
 固话	Bell	/1.5-3	~1	0.853755	0.554929
-手机	Bell	~1	~1	0.826968	0.260389
+手机	Bell	/1.5-3	~1	0.826968	0.260389
 手机	Bell	~1	~1	0.85291	0.260389
 固话	Bell	x1.5-3	~1	0.905544	0.554929
 固话	Eastlink	x1.5-3	~1	0.911191	0.554929
@@ -1417,7 +1417,7 @@
 固话	Nushagak Electric & Te	~1	~1	0.865811	0.554929
 网络电话	Nuso	~1	x3+	0.825719	0.499918
 固话或网络电话	Navigata Communication	x1.5-3	~1	0.907456	0.554929
-固话	Nexicom Telecommunicat	x1.5-3	~1	0.846509	0.554929
+固话	Nexicom Telecommunicat	~1	~1	0.846509	0.554929
 固话	Nexicom Telecommunicat	~1	~1	0.865811	0.554929
 固话	Nexicom Telephones	~1	~1	0.865811	0.554929
 固话	North Frontenac Teleph	~1	~1	0.872201	0.554929
@@ -1907,7 +1907,7 @@
 固话或网络电话	Sweetser Rural TEL CO	~1	~1	0.865811	0.554929
 固话或网络电话	Sycamore TEL CO	~1	~1	0.865811	0.554929
 固话或网络电话	Syringa Networks	~1	~1	0.865811	0.554929
-固话	SaskTel	~1	~1	0.841249	0.554929
+固话	SaskTel	x1.5-3	~1	0.841249	0.554929
 手机	SaskTel	~1	~1	0.801265	0.260389
 固话	Shaw	~1	~1	0.873891	0.554929
 固话	Sogetel	~1	~1	0.872201	0.554929

@@ -19,7 +19,10 @@ def smooth(v,n,col):              # v = log ratio per bin, n = how many examples
     r={l:a/b for a,b,ls in blocks for l in ls}; last=0.
     for l in lab: last=r[l]=r.get(l,last)
     return r
-def load(c,seg): return c.execute(f"select * from ff where seg='{seg}' and d>=date '{START[seg]}' and d<date '{END}'").df()
+def load(c,seg):
+    q=f"where seg='{seg}' and d>=date '{START[seg]}' and d<date '{END}'"
+    return c.execute(f"select *,'map' src from ff {q}"+(f" union all by name select * from fo {q}" if seg=='CA' else '')).df()    # US and toll-free office lines are kept back as an independent check
+ORG=.5      # assumed: half of the honest organisations that ring you show a number the map lists, half a desk line, a contractor's mobile and so on
 def features(f,seg,holders=None):
     X=pd.DataFrame({'heat':cut(f.a30,'heat'),'year':cut(f.a365-f.a30,'year'),'wide':cut(f.b30,'wide'),'shops':cut(f.nz.round(),'shops'),'neat':f.neat.astype(str).values},index=f.index)
     X['kind']=f.ty.fillna('none').values if seg!='TF' else f.n.str[:3].values
@@ -28,7 +31,9 @@ def features(f,seg,holders=None):
 def weights(f,parts):
     w=np.zeros(len(f))
     for p in parts:
-        for g in ('spam','biz'): m=p&(f.g==g).values; w[m]=1/m.sum()
+        m=p&(f.g=='spam').values; w[m]=1/m.sum(); srcs=[x for x in f.src.unique() if x!='map']
+        m=p&((f.g=='biz')&(f.src=='map')).values; w[m]=(1-ORG if srcs else 1)/m.sum()
+        for x in srcs: m=p&(f.src==x).values; w[m]=ORG/len(srcs)/m.sum()
         m=p&(f.g=='ppl').values
         if m.any():
             for k,s in MIX.items(): q=m&(f.ty==k).values; w[q]=s/q.sum()

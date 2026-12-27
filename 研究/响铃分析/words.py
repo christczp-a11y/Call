@@ -16,7 +16,8 @@ def ten(p):   # ten squares; at 95% or more one square stays blank, because a nu
     if p[i]>=.95: return [9 if j==i else 0 for j in range(len(b))],1
     if b[i]==10: b[i]=9; j=max((j for j in range(len(b)) if j!=i),key=lambda j:p[j]); b[j]=1
     return b,0
-def compose(n,t,name=None,official=None,calls=1,today=1,en=0,copied=False):
+def compose(n,t,name=None,official=None,calls=1,today=1,en=0,flag=0):
+    copied=flag in (1,3)
     """name = map listing; official = (headline, sub line) from an organisation's own page; calls/today = this phone's own log"""
     L=lambda zh,e: e if en else zh; called=[L('打给你','Called you'),L(f'今天第 {today} 次',f'{today} times today') if today>1 else L(f'第 {calls} 次',f'{calls} times'),'']
     if n[:3] in ABROAD:
@@ -32,9 +33,9 @@ def compose(n,t,name=None,official=None,calls=1,today=1,en=0,copied=False):
     if official: head,sub=official[:2]
     elif dead: head,sub=L('这个号段没人在用','Nobody has this number'),L('没分给任何电话公司，多半是伪造的','Not given to any phone company; likely faked')
     elif f['own30']>=3: head,sub=L(f'这个号码 30 天被投诉 {f["own30"]} 次',f'{f["own30"]} complaints in 30 days'),''
-    elif name: head,sub=name,L('骗子常冒用这类号码','Scammers often copy numbers like this') if copied else L('地图资料这样登记','As listed on the map')
-    elif top==0 and b[0]>=5: head,sub=(L('可能是骚扰推销','Could be telemarketing') if b[0]<7 else L(('九成以上' if p[0]>=.95 else DIG[b[0]]+'成')+'像骚扰推销','Likely telemarketing')),''
-    elif b[top]<5 or (seg=='TF' and b[top]==5): head,sub=(L('推销或客服，各一半','Telemarketing or support') if seg=='TF' else L('三种都有可能','Could be any of these')),''
+    elif name: head,sub=name,[L('地图资料这样登记','As listed on the map'),L('骗子常冒用这类号码','Scammers often copy numbers like this'),L('政府名单这样登记','As listed in a public register'),L('政府电话簿这样登记，骗子常冒用','Government line, often faked by scammers')][flag]
+    elif top==0 and p[0]>=.5: head,sub=(L('可能是骚扰推销','Could be telemarketing') if b[0]<7 else L(('九成以上' if p[0]>=.95 else DIG[b[0]]+'成')+'像骚扰推销','Likely telemarketing')),''
+    elif b[top]<5 or top==0 or (seg=='TF' and b[top]==5): head,sub=(L('推销或客服，各一半','Telemarketing or support') if seg=='TF' else L('三种都有可能','Could be any of these')),''
     else: head,sub=L(('九成以上' if p[top]>=.95 else DIG[b[top]]+'成')+'像'+('公司客服' if seg=='TF' else ['','店家或公司','私人电话'][top]),['','Likely a business','Likely a person'][top]),''
     if seg=='CA' and f['prov']: city=(f['city'] or '').split(',')[0]; place=L(P.get(f['prov'],(f['prov'],))[0]+' '+city,f'{city}, {f["prov"]}')
     elif seg=='US' and live: st=f['prov'] or home; place=L('美国'+US.get(st,''),f'{st}, USA')
@@ -50,7 +51,7 @@ def compose(n,t,name=None,official=None,calls=1,today=1,en=0,copied=False):
         real=live; loc=L(P[home][0],home) if real else L('没有这个区号','No such area code')
         R=[[L('区号 ','Area code ')+n[:3],loc,'']]+([[L('号段 ','Prefix ')+n[:3]+'-'+n[3:6],L('没分给电话公司','Not given out'),times(14,en)]] if real else [])
     else:
-        hot=bool(f['a30'] or f['a365']); R=([own] if f['own'] and f['own30']<3 else [])+([near] if hot else [])+[line,shop]+([] if hot or f['own'] else [near])+([pick] if top==0 and b[0]>=5 else [])
+        hot=bool(f['a30'] or f['a365']); R=([own] if f['own'] and f['own30']<3 else [])+([near] if hot else [])+[line,shop]+([] if hot or f['own'] else [near])+([pick] if top==0 and b[0]>=7 else [])
         if copied and name: R=[near,line]
         if place: R.append([L('归属地','From'),place,''])
     if calls>1: R=R[:4]+[called]
