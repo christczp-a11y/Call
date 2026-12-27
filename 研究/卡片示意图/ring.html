@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf8"><link rel="stylesheet" href="base.css"><script src="lib.js"></script><script src="call.js"></script><div class="grid2" id="s"></div>
+<script>
+const thin='<div class="k" style="height:9px"></div>';
+const c1=`<div class="in"><div class="hd"><h1>来电成分表</h1><span>1 (833) 977-8287</span></div><div class="k"></div>
+<div class="hl">加拿大统计局说：<br>会用这个号码打给你</div><div class="m"></div>
+<div class="r"><b>出处</b><span>statcan.gc.ca，官网原文</span></div><div class="r"><b>打过给你</b><span>这周第 2 次</span></div>${thin}
+<div class="act">号码能伪造。想核实就挂断，<br>打官方电话 1 (877) 949-9492。</div></div>`;
+const c2=`<div class="in"><div class="hd"><h1>来电成分表</h1><span>隐藏号码</span></div><div class="k"></div>
+<div class="hl">多伦多两家医院说：<br>可能隐藏号码打来</div><div class="m"></div>
+<div class="r"><b>出处</b><span>uhn.ca，sunnybrook.ca</span></div>${thin}
+<div class="act">在等医院电话，就接。<br>谈到钱或验证码，就挂断。</div></div>`;
+const c3=`<div class="in"><div class="hd"><h1>来电成分表</h1><span>(604) 555-0142</span></div><div class="k"></div>
+<div class="big"><small class="two">公布过这个<br>号码的机构</small><strong>没有</strong></div><div class="m"></div>
+<div class="r"><b>号段</b><span>手机，温哥华一带</span></div><div class="r"><b>打过给你</b><span>第一次</span></div>${thin}
+<div class="act">号码能伪造。谈到钱或验证码，<br>就挂断，自己打官方电话。</div><div class="ask"><span>他说他是谁？点这里核对</span><span>›</span></div></div>`;
+const c4=`<div class="in"><div class="hd"><h1>来电成分表</h1><span>(604) 555-0178</span></div><div class="k"></div>
+<div class="big"><small class="two">公布过这个<br>号码的机构</small><strong>没有</strong></div><div class="m"></div>
+<div class="r"><b>同号段近 30 天投诉</b><span><b>4 次</b></span></div><div class="r"><b>打过给你</b><span>今天第 3 次</span></div>${thin}
+<div class="act">号码能伪造。谈到钱或验证码，<br>就挂断，自己打官方电话。</div><div class="ask"><span>他说他是谁？点这里核对</span><span>›</span></div></div>`;
+const c5=`<div class="in"><div class="hd"><h1>来电成分表</h1><span>(604) 555-0116</span></div><div class="k"></div>
+<div class="hl">地图资料写着：<br>枫叶牙医诊所</div><div class="m"></div>
+<div class="r"><b>出处</b><span>Overture 开放地图</span></div><div class="r"><b>打过给你</b><span>第一次</span></div>${thin}
+<div class="act">号码能伪造。谈到钱或验证码，<br>就挂断，自己打过去。</div></div>`;
+const c6=`<div class="in"><div class="hd"><h1 class="en">Call Facts</h1><span>(604) 555-0142</span></div><div class="k"></div>
+<div class="big en"><small class="two">Organizations<br>listing this number</small><strong>None</strong></div><div class="m"></div>
+<div class="r"><b>Line</b><span>Mobile, Vancouver area</span></div><div class="r"><b>Called you</b><span>First time</span></div>${thin}
+<div class="act en">Numbers can be faked. Money or codes? Hang up, call the official number.</div><div class="ask" style="font-family:var(--ui)"><span>Who do they say they are?</span><span>›</span></div></div>`;
+s.innerHTML=[['机构自己公布的号码','谁说会用它、出处在哪、怎么打回去核实。',c1],['普通商家','只有地图写着，就说「地图写着」，不说「他是」。',c5],['没有机构公布过','老实说没有。不装懂，也不说它是诈骗。',c3],['附近号码刚被投诉','有投诉才出现这一行，没有就不显示。',c4],['隐藏号码','有医院这样打来。不说安全，只说谁讲过。',c2],['英文版','同一张卡，跟着手机语言走。',c6]].map(x=>`<div>${cap(x[0],x[1])}${phone(x[2],'A')}</div>`).join('')+'<div class="foot">示意图。(604) 555 开头的号码、次数和牙医诊所是虚构的；统计局、两家医院的内容来自它们官网原文。</div>';
+</script>

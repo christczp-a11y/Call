@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf8"><link rel="stylesheet" href="base.css"><script src="lib.js"></script><div class="stage" id="s"></div>
+<script>
+const A=`<div class="in"><div class="hd"><h1>来电成分表</h1><span>(604) 555-0142</span></div><div class="k"></div>
+<div class="big"><small class="two">公布过这个<br>号码的机构</small><strong>没有</strong></div><div class="m"></div>
+<div class="r"><b>号段</b><span>手机，温哥华一带</span></div><div class="r"><b>打过给你</b><span>第一次</span></div><div class="k" style="height:9px"></div>
+<div class="act">号码能伪造。谈到钱或验证码，<br>就挂断，自己打官方电话。</div></div>`;
+const B=`<div class="in"><div class="top"><span>来电 ARRIVAL</span><span>(604) 555-0142</span></div>
+<div class="ln"><label>登记</label>${flap('查无此号','y xl')}</div>
+<div class="ln"><label>来自</label>${flap('温哥华604')}</div>
+<div class="ln"><label>线路</label>${flap('手机')}<label style="width:44px">来过</label>${flap('首次')}</div>
+<div class="act">号码能伪造。谈到钱或验证码，<br>就挂断，自己打官方电话。</div></div>`;
+const C=`<div class="in"><div class="top">(604) 555-0142</div><div class="say">没有机构公布<br>过这个号码</div>
+<div class="sub">手机号段，温哥华一带<br>第一次打给你</div>
+<div class="act"><em>${down('#ffcb05')}</em><span>谈到钱或验证码就挂断，<br>自己打官方电话</span></div></div>`;
+const cap=(a,b)=>`<div class="cap"><b>${a}</b><span>${b}</span></div>`;
+s.innerHTML=[['方案一　成分表','照着食品包装上的营养成分表来。一眼认得出，天生就是「只列事实，你自己决定」。',A,'A'],['方案二　机场翻牌','照着机场航班牌来：这通电话从哪来、走哪条线、登记没登记。',B,'B'],['方案三　机场路牌','照着黄底黑字的机场指示牌来。一句大字，老人也能一秒看完。',C,'C']].map(x=>`<div class="col">${cap(x[0],x[1])}${phone(x[2],x[3])}</div>`).join('');
+</script>
