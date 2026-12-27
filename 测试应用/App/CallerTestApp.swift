@@ -28,12 +28,17 @@ final class HomeModel: ObservableObject {
     @Published var typed = "" { didSet { if typed != oldValue { work() } } }
     @Published var english = Language.english { didSet { Language.english = english; reload() } }
     @Published var selfClosing = SelfClosing.on { didSet { SelfClosing.on = selfClosing } }
+    @Published var online = Lookup.on { didSet { Lookup.on = online; work() } }
     @Published private(set) var card: NumberFacts.Card?
+    @Published private(set) var map: UIImage?
     @Published private(set) var rings: [CallLog.Ring] = []
     @Published private(set) var list: (count: Int, until: Date)?
     @Published private(set) var updating = false
     @Published private(set) var problem: String?
     private var analyst: Analyst?
+    /// The answer for the number that is typed in now. Gone with the next one.
+    private var looked: (digits: String, answer: Lookup.Answer)?
+    private var looking: Task<Void, Never>?
 
     func reload() {
         do {
@@ -46,12 +51,31 @@ final class HomeModel: ObservableObject {
     }
 
     private func work() {
-        let text = typed.trimmingCharacters(in: .whitespacesAndNewlines)
-        card = text.isEmpty ? nil : analyst?.card(Caller.read(text))
+        looking?.cancel()
+        map = nil
+        let text = typed.trimmingCharacters(in: .whitespacesAndNewlines), reading = Caller.read(text)
+        guard let analyst, !text.isEmpty else { card = nil; return }
+        guard online, let digits = analyst.question(reading) else { card = analyst.card(reading); return }
+        if let looked, looked.digits == digits {
+            card = analyst.card(reading, online: looked.answer.online)
+            map = looked.answer.map
+            return
+        }
+        // The card stands at once with what is on the phone, and is replaced when the web has answered.
+        card = analyst.card(reading, online: .asking)
+        looking = Task {
+            let answer = await Lookup.ask(digits)
+            guard !Task.isCancelled else { return }
+            if answer.online == .failed { card = analyst.card(reading, online: .failed); return }
+            looked = (digits, answer)
+            work()
+        }
     }
 
     func headline(_ ring: CallLog.Ring) -> String {
         guard ring.key != nil else { return english ? "Had a name, no card" : "有名字，没弹卡" }
+        // The name itself is not kept, so the list cannot repeat what the card said.
+        if ring.look == .found { return english ? "Owner found online, tap to see" : "网上查到主人，点开看" }
         return analyst?.card(Caller.read(ring.text)).headline ?? ""
     }
 
@@ -89,7 +113,7 @@ struct HomeView: View {
                     .overlay { RoundedRectangle(cornerRadius: 14).strokeBorder(.black, lineWidth: 2.5) }
                     .accessibilityIdentifier("number")
                 if let card = model.card {
-                    CardView(card: card, english: model.english, header: say("来电成分表", "Caller Facts"))
+                    CardView(card: card, english: model.english, header: say("来电成分表", "Caller Facts"), map: model.map)
                     Button(say("清空", "Clear")) { model.typed = ""; typing = false }.font(.system(size: 16, weight: .bold))
                 } else {
                     samples
@@ -153,7 +177,7 @@ struct HomeView: View {
             }
             ForEach(model.rings.prefix(30)) { r in
                 let number = r.key == nil ? "" : Caller.clean(r.text).components(separatedBy: "\n")[0]
-                row(model.headline(r), r.at.formatted(.dateTime.month(.defaultDigits).day().hour().minute()), number) { if !number.isEmpty { model.typed = number } }
+                row(model.headline(r), r.at.formatted(.dateTime.month(.defaultDigits).day().hour().minute()), number + looked(r)) { if !number.isEmpty { model.typed = number } }
             }
             if !model.rings.isEmpty {
                 Button(say("清除这些记录", "Clear this list")) { model.clearCalls() }.font(.system(size: 15, weight: .semibold)).underline().padding(.top, 10)
@@ -161,9 +185,23 @@ struct HomeView: View {
         }
     }
 
+    /// "　上网查了 0.7 秒": how long the card took, and what came of the look on the web.
+    private func looked(_ r: CallLog.Ring) -> String {
+        guard let look = r.look, let took = r.took else { return "" }
+        let time = String(format: "%.1f", took)
+        return switch look {
+        case .found: say("　上网查了 \(time) 秒", "  \(time) s online")
+        case .nothing: say("　上网查了 \(time) 秒，没有主人", "  \(time) s online, nobody")
+        case .failed: say("　等了 \(time) 秒，没连上网", "  \(time) s, no connection")
+        }
+    }
+
     private var setting: some View {
         VStack(alignment: .leading, spacing: 0) {
             title(say("来电卡片", "The card"))
+            row(say("响铃时上网查主人", "Look up the owner online"), model.online ? say("开", "On") : say("关", "Off")) { model.online.toggle() }
+                .accessibilityIdentifier("online")
+            Text(say("手机里认不出的号码，会发给搜索服务 Parallel 和苹果地图，只发号码。最多等 2.5 秒。", "A number this phone cannot name goes to the search service Parallel and to Apple Maps. Only the number is sent. The card waits 2.5 seconds at most.")).font(.system(size: 15)).padding(.vertical, 10)
             row(say("40 秒后自己收起", "Goes away after 40 seconds"), model.selfClosing ? say("开", "On") : say("关", "Off")) { model.selfClosing.toggle() }
                 .accessibilityIdentifier("selfClosing")
             Text(say("打开后不用点 Done。还在试：万一来电时不弹卡片，关掉它就好。", "No need to press Done. Still being tried: if no card comes up, switch it off.")).font(.system(size: 15)).padding(.vertical, 10)
@@ -175,7 +213,7 @@ struct HomeView: View {
             title(say("资料", "Data"))
             if let list = model.list {
                 let day = list.until.formatted(.dateTime.month().day().locale(Locale(identifier: model.english ? "en_CA" : "zh_CN")))
-                Text(say("骚扰投诉更新到 \(day)，\(list.count.formatted()) 条。号码只在这部手机里分析。", "Complaints up to \(day): \(list.count.formatted()). Numbers are analysed on this phone only.")).font(.system(size: 15)).padding(.vertical, 10)
+                Text(say("骚扰投诉更新到 \(day)，\(list.count.formatted()) 条，存在手机里。", "Complaints up to \(day): \(list.count.formatted()), kept on this phone.")).font(.system(size: 15)).padding(.vertical, 10)
             }
             if let problem = model.problem { Text(problem).font(.system(size: 15, weight: .semibold)).padding(.bottom, 10) }
             Button(model.updating ? say("正在更新", "Updating") : say("现在更新", "Update now")) { Task { await model.update(force: true) } }

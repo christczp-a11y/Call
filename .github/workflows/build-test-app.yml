@@ -79,6 +79,8 @@ jobs:
       - name: Let the system show the card
         if: always() && steps.build.outcome == 'success'
         timeout-minutes: 15
+        # "[short]" in the commit message: only the calls, without the card that closes itself. Saves four of the paid minutes.
+        env: { ONLY: "${{ contains(github.event.head_commit.message, '[short]') && 'CallerUITests/SystemCardTests/testNotice' || '' }}" }
         run: |
           xcrun simctl spawn "$dev" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true
           # Turns every file the test writes into a notice, as if a call came in.
@@ -89,14 +91,16 @@ jobs:
           # An animation that never ends in another program can make every tap wait a minute, so each test has a limit.
           xcodebuild -project CallerTest.xcodeproj -scheme CallerTest -destination "id=$dev" -derivedDataPath /tmp/dd \
             -test-timeouts-enabled YES -default-test-execution-time-allowance 480 -maximum-test-execution-time-allowance 480 \
-            test-without-building > /tmp/shots/uitest.log 2>&1 && ok=1 || ok=0
+            ${ONLY:+"-only-testing:$ONLY"} test-without-building > /tmp/shots/uitest.log 2>&1 && ok=1 || ok=0
           kill $sender
+          # Every ring with the seconds until its card was ready, and how the look on the web went.
+          cp "$(xcrun simctl get_app_container "$dev" ca.callertest.app data)/Library/Application Support/calls.json" /tmp/shots/ && cat /tmp/shots/calls.json; echo
           grep -E "error:|SHOWN|WATCH|NOT FOUND|FAILED|Test Case" /tmp/shots/uitest.log | cut -c1-260 | tail -150
           cat /tmp/shots/push.log || true
           [ "$ok" = 1 ]
       - name: Keep the system's own log
-        # Why the system refused, if it did; and crash reports.
-        if: always() && steps.build.outcome == 'success'
+        # Why the system refused, and crash reports. Takes almost a minute, so only when something went wrong.
+        if: failure() && steps.build.outcome == 'success'
         timeout-minutes: 3
         run: |
           xcrun simctl spawn "$dev" log show --last 15m --info --style compact --predicate 'process IN {"Shortcuts","siriactionsd","linkd","CallerTest","BackgroundShortcutRunner"} OR eventMessage CONTAINS[c] "callertest" OR eventMessage CONTAINS "respawn"' > /tmp/shots/system.log 2>&1 || true

@@ -9,11 +9,14 @@ struct CallLog: Codable, Equatable {
         /// The number as the phone wrote it, with a label of the phone company if there was one.
         let text: String
         let at: Date
-        /// Seconds the app needed to make the card.
+        /// Seconds from the notice to the finished card, the look on the web included.
         var took: Double?
+        /// How the look on the web went, if there was one. The name it brought is not kept.
+        var look: Look?
         /// The phone has reported this call as missed. The next notice with the same number is another call.
         var over: Bool?
     }
+    enum Look: String, Codable { case found, nothing, failed }
     private(set) var rings: [Ring] = []
 
     private static let file = URL.applicationSupportDirectory.appending(path: "calls.json")
@@ -38,8 +41,8 @@ struct CallLog: Codable, Equatable {
         return ring
     }
 
-    mutating func took(_ seconds: Double, _ ring: Ring) {
-        if let i = rings.lastIndex(where: { $0.at == ring.at }) { rings[i].took = seconds }
+    mutating func took(_ seconds: Double, _ ring: Ring, _ look: Look? = nil) {
+        if let i = rings.lastIndex(where: { $0.at == ring.at }) { rings[i].took = seconds; rings[i].look = look }
     }
 
     /// How many times this caller has rung up to and including this call, and how many of those on the same day.
@@ -56,4 +59,14 @@ struct CallLog: Codable, Equatable {
     }
 
     mutating func clear() { rings = [] }
+}
+
+extension NumberFacts.Online {
+    var look: CallLog.Look {
+        switch self {
+        case .web(let trace): return trace.sites > 0 ? .found : .nothing
+        case .map: return .found
+        case .failed, .asking: return .failed
+        }
+    }
 }

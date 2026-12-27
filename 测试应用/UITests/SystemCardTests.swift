@@ -164,6 +164,15 @@ final class SystemCardTests: XCTestCase {
         watch("again", 22)
         check("again", shows: "863-7204")
         clear()
+        // Numbers the phone cannot name by itself: the app asks the web and Apple's map before the card comes.
+        send("(613) 663-4560")
+        watch("web", 12)
+        check("web", shows: "663-4560")
+        clear()
+        send("(604) 267-9952")
+        watch("map", 12)
+        check("map", shows: "267-9952")
+        clear()
         shoot("end", board)
     }
 

@@ -49,7 +49,7 @@ enum SelfClosing {
             let answers = ConfirmationActionName.custom(acceptLabel: words.0, acceptAlternatives: [], denyLabel: words.1, denyAlternatives: [])
             Task {
                 do {
-                    try await intent.requestConfirmation(actionName: answers, dialog: "\(shown.title)") { SystemCard(card: shown.card, english: shown.english) }
+                    try await intent.requestConfirmation(actionName: answers, dialog: "\(shown.title)") { SystemCard(card: shown.card, english: shown.english, map: shown.map) }
                     end(keep: true, "kept")
                 } catch { end(keep: Date.now.timeIntervalSince(start) < 0.5, "\(error)") }
             }

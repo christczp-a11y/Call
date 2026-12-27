@@ -82,8 +82,8 @@ enum Caller: Equatable {
 
 extension NumberFacts {
     /// Every ring gets a card. Nil only for a name, because a name is not a number that could be analysed.
-    func card(for reading: Caller.Reading, names: NameList?, world: () -> World?, now: Date = Date(), calls: Int = 1, today: Int = 1) -> Card? {
-        guard var card = unmarked(reading, names, world, now, calls, today) else { return nil }
+    func card(for reading: Caller.Reading, names: NameList?, world: () -> World?, now: Date = Date(), calls: Int = 1, today: Int = 1, online: Online? = nil) -> Card? {
+        guard var card = unmarked(reading, names, world, now, calls, today, online) else { return nil }
         // The phone company calls it spam and the number alone does not say so: the phone company goes first. It sees how many calls leave a number; a phone does not.
         guard let label = reading.label, card.parts.count != 1, card.spam < 0.5 || !card.note.isEmpty else { return card }
         let fraud = label.range(of: "fraud|scam", options: [.regularExpression, .caseInsensitive]) != nil
@@ -95,7 +95,7 @@ extension NumberFacts {
         return card
     }
 
-    private func unmarked(_ reading: Caller.Reading, _ names: NameList?, _ world: () -> World?, _ now: Date, _ calls: Int, _ today: Int) -> Card? {
+    private func unmarked(_ reading: Caller.Reading, _ names: NameList?, _ world: () -> World?, _ now: Date, _ calls: Int, _ today: Int, _ online: Online?) -> Card? {
         func say(_ zh: String, _ en: String) -> String { english ? en : zh }
         let mark = reading.label.map { Row(label: say("电话公司标记", "Phone company says"), value: $0, times: "") }
         func plain(_ headline: String, _ note: String, _ number: String, _ rows: [(String, String)], blank: String) -> Card {
@@ -103,7 +103,7 @@ extension NumberFacts {
         }
         switch reading.caller {
         case .number(let d):
-            return card(d, listed: names?.entry(for: d), label: mark, calls: calls, today: today)
+            return card(d, listed: names?.entry(for: d), label: mark, calls: calls, today: today, online: online)
         case .abroad(let text):
             guard let f = world()?.look(text, now: now, english: english) else { return nil }
             return plain(f.headline, f.note, text, f.rows, blank: f.foot)

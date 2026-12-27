@@ -7,6 +7,8 @@ struct CardView: View {
     let english: Bool
     /// Shown inside the app. While the phone rings, the system prints this line above the card itself.
     var header: String? = nil
+    /// Goes with a name that comes from Apple's map.
+    var map: UIImage? = nil
 
     private func say(_ zh: String, _ en: String) -> String { english ? en : zh }
 
@@ -21,14 +23,15 @@ struct CardView: View {
                 .lineLimit(1).minimumScaleFactor(0.6).padding(.bottom, 7)
             }
             Rectangle().frame(height: 11)
-            Text(card.headline)
-                .font(.system(size: headlineSize, weight: .black))
-                .lineLimit(2).minimumScaleFactor(0.6)
-                .fixedSize(horizontal: false, vertical: true)
-                .padding(.top, 8)
-            if !card.note.isEmpty {
-                Text(card.note).font(.system(size: 15, weight: .semibold)).lineLimit(2).padding(.top, 2)
-            }
+            if let map {
+                HStack(alignment: .top, spacing: 12) {
+                    VStack(alignment: .leading, spacing: 0) { answer }.frame(maxWidth: .infinity, alignment: .leading)
+                    Image(uiImage: map).resizable().frame(width: Lookup.mapSize.width, height: Lookup.mapSize.height)
+                        .clipShape(RoundedRectangle(cornerRadius: 9))
+                        .overlay { RoundedRectangle(cornerRadius: 9).strokeBorder(.black, lineWidth: 1.6) }
+                        .padding(.top, 10)
+                }
+            } else { answer }
             if card.showsParts || !card.blank.isEmpty { squares.padding(.top, 8) }
             Rectangle().frame(height: 4).padding(.top, 9)
             if !card.rows.isEmpty { facts }
@@ -44,10 +47,22 @@ struct CardView: View {
         .accessibilityElement(children: .combine)
     }
 
-    /// As large as fits on one line; long shop names go down to 25 points and then take two lines.
-    private var headlineSize: CGFloat { min(34, max(25, 340 / max(Self.width(card.headline), 1))) }
-    static func takesTwoLines(_ headline: String) -> Bool { width(headline) * 25 > 340 }
-    static func noteTakesTwoLines(_ note: String) -> Bool { width(note) * 15 > 350 }
+    @ViewBuilder
+    private var answer: some View {
+        Text(card.headline)
+            .font(.system(size: headlineSize, weight: .black))
+            .lineLimit(2).minimumScaleFactor(0.6)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.top, 8)
+        if !card.note.isEmpty {
+            Text(card.note).font(.system(size: 15, weight: .semibold)).lineLimit(2).padding(.top, 2)
+        }
+    }
+
+    /// As large as fits on one line; long shop names go down to 25 points and then take two lines. A map takes a quarter of the width.
+    private var headlineSize: CGFloat { min(34, max(25, (map == nil ? 340 : 249) / max(Self.width(card.headline), 1))) }
+    static func takesTwoLines(_ headline: String, map: Bool = false) -> Bool { width(headline) * 25 > (map ? 249 : 340) }
+    static func noteTakesTwoLines(_ note: String, map: Bool = false) -> Bool { width(note) * 15 > (map ? 256 : 350) }
     private static func width(_ headline: String) -> CGFloat {
         headline.unicodeScalars.reduce(CGFloat(0)) { $0 + ($1.value > 0x2E7F ? 1 : $1.properties.isUppercase ? 0.72 : 0.58) }
     }
@@ -149,19 +164,20 @@ struct CardView: View {
 /// The label inside the system's own card, which appears over the ringing call.
 struct SystemCard: View {
     let card: NumberFacts.Card, english: Bool
+    var map: UIImage? = nil
     /// On an iPhone 13 Pro Max the system shows this much of the card; the rest would be under its "Done" button.
     static let room: CGFloat = 339.5
     var body: some View {
-        CardView(card: card.short(english), english: english).padding(.horizontal, 10).padding(.vertical, 3)
+        CardView(card: card.short(english, map: map != nil), english: english, map: map).padding(.horizontal, 10).padding(.vertical, 3)
     }
 }
 
 extension NumberFacts.Card {
-    /// At most six facts, one less for every further line of text above them: the system shows only so much of the card.
+    /// At most six facts, one less for every further line of text above them: the system shows only so much of the card. A map is as tall as three lines of text, so it leaves four facts, or three.
     /// The place goes first; then facts that are as common among ordinary numbers. How often this caller rang stays.
-    func short(_ english: Bool) -> NumberFacts.Card {
-        let lines = (note.isEmpty ? 0 : CardView.noteTakesTwoLines(note) ? 2 : 1) + (CardView.takesTwoLines(headline) ? 1 : 0)
-        let most = 6 - lines, place = english ? "From" : "归属地", same = english ? "Same" : "差不多"
+    func short(_ english: Bool, map: Bool = false) -> NumberFacts.Card {
+        let lines = (note.isEmpty ? 0 : CardView.noteTakesTwoLines(note, map: map) ? 2 : 1) + (CardView.takesTwoLines(headline, map: map) ? 1 : 0)
+        let most = map ? (lines > 2 ? 3 : 4) : 6 - lines, place = english ? "From" : "归属地", same = english ? "Same" : "差不多"
         var card = self
         if card.rows.count > most, let i = card.rows.firstIndex(where: { $0.label == place }) { card.rows.remove(at: i) }
         while card.rows.count > most { card.rows.remove(at: card.rows.lastIndex { $0.times == same } ?? card.rows.count - 2) }

@@ -17,6 +17,7 @@ enum SelfCheck {
             try compare()
             try draw()
             try await update()
+            try await look()
         } catch { check("no error: \(error)", false) }
         log += "CHECK done\n"
         try? log.write(to: documents.appending(path: "check.txt"), atomically: true, encoding: .utf8)
@@ -93,7 +94,16 @@ enum SelfCheck {
         check("the tallest of these cards is \(tallest.0) points: \(tallest.1)", tallest.0 > 60 && tallest.0 <= SystemCard.room)
     }
 
-    /// Pictures to look at. The height counts: what does not fit ends up under the system's "Done" button.
+    /// Draws one card to a file. The height counts: what does not fit ends up under the system's "Done" button.
+    private static func picture(_ name: String, _ card: NumberFacts.Card, _ english: Bool = false, _ map: UIImage? = nil) throws {
+        let renderer = ImageRenderer(content: SystemCard(card: card, english: english, map: map).frame(width: 411).background(Color(white: 0.66)))
+        renderer.scale = 2
+        guard let image = renderer.uiImage, let png = image.pngData() else { return check("picture \(name)", false) }
+        try png.write(to: documents.appending(path: "cards/\(name).png"))
+        if image.size.height > SystemCard.room || image.size.height < 60 { check("height of \(name): \(image.size.height)", false) }
+        log += "CARD \(name) \(Int(image.size.height)) pt | \(card.headline) | \(card.note) | \(card.blank) | \(card.rows.map { "\($0.label) \($0.value) \($0.times)" }.joined(separator: " · "))\n"
+    }
+
     private static func draw() throws {
         let folder = documents.appending(path: "cards"), facts = try [false, true].map { try Analyst(english: $0) }
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
@@ -102,12 +112,19 @@ enum SelfCheck {
         for english in [false, true] {
             for (i, text) in texts.enumerated() where !english || i % 2 == 0 {
                 let now = Date(timeIntervalSince1970: 1_798_481_100), card = facts[english ? 1 : 0].card(Caller.read(text), now: now, calls: i == 1 ? 3 : 1, today: i == 1 ? 2 : 1)
-                let picture = ImageRenderer(content: SystemCard(card: card, english: english).frame(width: 411).background(Color(white: 0.66)))
-                picture.scale = 2
-                guard let image = picture.uiImage, let png = image.pngData() else { check("picture of \(text)", false); continue }
-                try png.write(to: folder.appending(path: String(format: "%@%02d.png", english ? "en" : "zh", i + 1)))
-                if image.size.height > SystemCard.room || image.size.height < 60 { check("height of \(text): \(image.size.height)", false) }
-                log += "CARD \(english ? "en" : "zh") \(Int(image.size.height)) pt | \(card.headline) | \(card.note) | \(card.blank) | \(card.rows.map { "\($0.label) \($0.value) \($0.times)" }.joined(separator: " · "))\n"
+                try picture(String(format: "%@%02d", english ? "en" : "zh", i + 1), card, english)
+            }
+            // What the web can bring: the owner's own site, somebody else's page with a long name, a page without a name, nobody, no answer, a borrowed name, and names that come with a map.
+            let own = WebTrace(name: "PiShop.ca", host: "pishop.ca", own: true, sites: 3), other = WebTrace(name: "Fédération des maisons d'hébergement pour…", host: "trouverunentrepreneur.com", sites: 1)
+            let grey = UIGraphicsImageRenderer(size: Lookup.mapSize).image { UIColor(white: 0.8, alpha: 1).setFill(); $0.fill(CGRect(origin: .zero, size: Lookup.mapSize)) }
+            let answers: [(String, NumberFacts.Online, UIImage?)] = [("own", .web(own), nil), ("other", .web(other), nil), ("page", .web(WebTrace(host: "saint-camille.ca", sites: 1)), nil), ("nobody", .web(WebTrace(reported: "whocallingyou.com")), nil),
+                                                                    ("failed", .failed, nil), ("borrowed", .web(WebTrace(name: "Microsoft Support", host: "microsoft-help-desk.com", own: true, sites: 1)), nil),
+                                                                    ("map", .map("Eagleson Place Physiotherapy and Sports Clinic"), grey), ("bank", .map("RBC Royal Bank"), grey)]
+            for (name, online, map) in answers {
+                for label in ["", "\nLikely Spam"] {
+                    let card = facts[english ? 1 : 0].card(Caller.read("(613) 663-4560" + label), calls: 2, today: 2, online: online)
+                    try picture((english ? "en-" : "zh-") + name + (label.isEmpty ? "" : "-label"), card, english, map)
+                }
             }
         }
     }
@@ -117,6 +134,20 @@ enum SelfCheck {
         check("update: \(before.count) complaints until \(before.published), \(new) new, now \(after.count) until \(after.published)", after.published >= before.published && after.count >= before.count - 2000)
         let twice = try await Updater.shared.run()
         check("asking again brings \(twice) new", twice == 0)
+    }
+
+    /// Asks the real services the way a ring does. This machine shares its address with many others: a refusal is written down and is no fault of the app.
+    private static func look() async throws {
+        let analyst = try Analyst(english: false)
+        check("the web is not asked about a known owner, an unused number or a hidden one", ["(604) 717-3321", "(604) 555-0142", "No Caller ID", "+44 20 7946 0958"].allSatisfy { analyst.question(Caller.read($0)) == nil })
+        for (name, text) in [("web", "(613) 663-4560"), ("map", "(604) 267-9952"), ("nobody", "(236) 709-0043")] {
+            let reading = Caller.read(text)
+            guard let digits = analyst.question(reading) else { check("\(text) is worth asking", false); continue }
+            let answer = await Lookup.ask(digits)
+            log += "LOOK \(name) \(String(format: "%.2f", answer.seconds)) s, \(answer.online.look), picture of the map: \(answer.map != nil)\n"
+            check("the look for \(name) ended in time", answer.seconds < Lookup.patience + 0.5)
+            try picture("look-\(name)", analyst.card(reading, online: answer.online), false, answer.map)
+        }
     }
 }
 #endif
