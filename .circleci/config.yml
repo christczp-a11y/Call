@@ -1,0 +1,21 @@
+version: 2.1
+# Sends the app to Chris's private TestFlight from a rented Apple computer, on CircleCI's free plan (no card, it stops when the month's credits are used).
+# A push starts nothing: "upload" is false, and is set to true only for one upload that Chris has said yes to.
+parameters:
+  upload: { type: boolean, default: false }
+jobs:
+  upload:
+    macos: { xcode: "26.6" }
+    resource_class: m4pro.medium
+    steps:
+      - checkout
+      - run:
+          name: Build, sign, check and upload
+          no_output_timeout: 8m
+          # Cut off after 15 minutes, a tenth of the free month.
+          command: |
+            BUILD=$((100 + << pipeline.number >>)) perl -e 'setpgrp(0,0); $SIG{ALRM}=sub{print "Cut off after 15 minutes.\n"; $SIG{TERM}="IGNORE"; kill "TERM",-$$; exit 1}; alarm 900; $r=system(@ARGV); exit($r ? 1 : 0)' 测试应用/tools/upload.sh
+workflows:
+  upload:
+    when: << pipeline.parameters.upload >>
+    jobs: [upload]

@@ -51,7 +51,7 @@ jobs:
           archive=/tmp/CallerTest.xcarchive
           xcodebuild archive -project CallerTest.xcodeproj -scheme CallerTest -configuration Release \
             -destination 'generic/platform=iOS' -archivePath "$archive" CODE_SIGNING_ALLOWED=NO \
-            DEVELOPMENT_TEAM="$TEAM_ID" AppIdentifierPrefix="$TEAM_ID." CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" | grep -E "error:|ARCHIVE"
+            DEVELOPMENT_TEAM="$TEAM_ID" AppIdentifierPrefix="$TEAM_ID." CURRENT_PROJECT_VERSION="$((1000 + GITHUB_RUN_NUMBER))" | grep -E "error:|ARCHIVE"
           python3 tools/sign_archive.py "$archive" "$TEAM_ID"
           export_app() {
             python3 -c 'import plistlib,sys; plistlib.dump({"method": "app-store-connect", "destination": sys.argv[1], "testFlightInternalTestingOnly": True, "teamID": sys.argv[2], "signingStyle": "automatic", "manageAppVersionAndBuildNumber": False}, open("/tmp/export.plist", "wb"))' "$1" "$TEAM_ID"
