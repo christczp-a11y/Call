@@ -6,6 +6,7 @@ import json, os, sys, time, urllib.error, urllib.parse, urllib.request
 import jwt
 
 API = "https://api.appstoreconnect.apple.com/v1/"
+IDS = {"ca.callertest.app": "CallerTest", "ca.callertest.app.calldir": "CallerTest CallDir"}
 
 now = int(time.time())
 token = jwt.encode({"iss": os.environ["ASC_ISSUER_ID"].strip(), "iat": now, "exp": now + 900, "aud": "appstoreconnect-v1"},
