@@ -1,6 +1,6 @@
 name: testflight
 # Started by hand only, and only after Chris has said yes to this one upload: it uses paid time on an Apple computer.
-# It is the only job here that does. An upload takes about 4 minutes and is cut off after 10. Everything else is tested in tools/屏幕, which costs nothing.
+# It is the only job here that does. An upload took about 4 minutes up to 0.6 and is cut off after 15. Everything else is tested in tools/屏幕, which costs nothing.
 on:
   workflow_dispatch:
 permissions:
