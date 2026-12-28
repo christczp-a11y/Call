@@ -69,27 +69,23 @@ struct CardView: View {
 
     // MARK: Ten squares
 
-    private enum Look { case spam, shop, person, fake, empty }
-
-    /// Who the squares stand for, in the order of the card's parts.
-    private var looks: [Look] { card.parts.count == 1 ? [.fake] : [.spam, .shop, .person] }
-
-    private var ten: [Look] {
-        let filled = zip(looks, card.parts).flatMap { Array(repeating: $0, count: $1.tenths) }
-        return filled + Array(repeating: .empty, count: max(0, 10 - filled.count))
+    /// Nil for the squares that stay blank.
+    private var ten: [NumberFacts.Kind?] {
+        let filled: [NumberFacts.Kind?] = card.parts.flatMap { Array(repeating: $0.kind, count: $0.tenths) }
+        return filled + Array(repeating: nil, count: max(0, 10 - filled.count))
     }
 
     private var squares: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 4) {
-                ForEach(0..<10, id: \.self) { Square(look: ten[$0], radius: 5).frame(height: 29) }
+                ForEach(0..<10, id: \.self) { Square(kind: ten[$0], radius: 5).frame(height: 29) }
             }
             if card.blank.isEmpty {
                 HStack(spacing: 0) {
                     ForEach(card.parts.indices, id: \.self) { i in
                         if i > 0 { Spacer(minLength: 4) }
                         HStack(spacing: 5) {
-                            Square(look: looks[i], radius: 2.5).frame(width: 11, height: 11)
+                            Square(kind: card.parts[i].kind, radius: 2.5).frame(width: 11, height: 11)
                             Text(card.parts[i].name).fontWeight(.semibold)
                             Text("\(card.parts[i].tenths)").fontWeight(.black)
                         }
@@ -103,16 +99,26 @@ struct CardView: View {
     }
 
     private struct Square: View {
-        let look: Look, radius: CGFloat
+        let kind: NumberFacts.Kind?, radius: CGFloat
         var body: some View {
             let shape = RoundedRectangle(cornerRadius: radius), thin = radius < 4
-            switch look {
+            switch kind {
             case .spam: shape.fill(.black)
             case .fake: shape.fill(.black).overlay { Cross().stroke(.white, style: StrokeStyle(lineWidth: thin ? 1.2 : 2.6, lineCap: .round)).padding(thin ? 3 : 8) }
+            case .centre: Half().fill(.black).clipShape(shape).overlay { shape.strokeBorder(.black, lineWidth: thin ? 1.1 : 1.6) }
             case .shop: Stripes(gap: thin ? 3.2 : 5.6).stroke(.black, lineWidth: thin ? 1.1 : 1.7).clipShape(shape).overlay { shape.strokeBorder(.black, lineWidth: thin ? 1.1 : 1.6) }
             case .person: shape.strokeBorder(.black, lineWidth: thin ? 1.1 : 1.6)
-            case .empty: shape.strokeBorder(Color(white: 0.55), style: StrokeStyle(lineWidth: 1, dash: [2.5, 2.5]))
+            case nil: shape.strokeBorder(Color(white: 0.55), style: StrokeStyle(lineWidth: 1, dash: [2.5, 2.5]))
             }
+        }
+    }
+
+    /// Half black: between a machine that rings everybody and an office.
+    private struct Half: Shape {
+        func path(in r: CGRect) -> Path {
+            var p = Path()
+            p.move(to: CGPoint(x: r.minX, y: r.minY)); p.addLine(to: CGPoint(x: r.maxX, y: r.maxY)); p.addLine(to: CGPoint(x: r.minX, y: r.maxY))
+            return p
         }
     }
 

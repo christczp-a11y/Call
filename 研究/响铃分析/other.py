@@ -3,6 +3,9 @@ import re,unicodedata; from world import world,clean
 HIDDEN={'no caller id','private','private number','private caller','blocked','blocked number','restricted','restricted number','anonymous','withheld','withheld number','无主叫号码','无来电显示','隐藏号码','私人号码'}
 MISSING={'unknown','unknown caller','unknown number','unavailable','not available','未知','未知来电','未知号码'}
 LABEL=re.compile(r'\b(likely|possible|potential|suspected|probable)\s+(spam|fraud|scam)\b|\bscam likely\b|\bspam risk\b',re.I)
+# What some phone companies write instead of "spam" (rogers.com: "Political", "Non-profit", "Survey"; att.com: telemarketers, political, account services, nonprofits, surveys). Only as a line of its own next to a number: "Charity" is also a first name.
+SORTS={'telemarketer':('电话推销','telemarketer'),'debt collector':('催收','debt collector'),'survey':('调查','survey'),'political':('政治宣传','political call'),'nonprofit':('慈善机构','non-profit'),'account services':('账户服务','account services')}
+SORT={**{k:k for k in SORTS},'telemarketers':'telemarketer','telemarketing':'telemarketer','telemarketing call':'telemarketer','debt collection':'debt collector','collections':'debt collector','survey call':'survey','surveys':'survey','political call':'political','non-profit':'nonprofit','nonprofit call':'nonprofit','non-profits':'nonprofit','nonprofits':'nonprofit','charity':'nonprofit'}
 def tidy(t):        # invisible characters out, special spaces, dashes and full-width digits to plain ones; line breaks stay
     t=re.sub('[\r\u2028\u2029]','\n',t); return '\n'.join(re.sub('[\ufe63\uff0d]','-',clean(l.translate({0xFF0B:'+',0xFF08:'(',0xFF09:')',**{0xFF10+i:str(i) for i in range(10)}}))) for l in t.split('\n'))
 def sort(t,d):
@@ -23,12 +26,15 @@ def read(text):
     missed=any('missed' in l and 'call' in l or '未接' in l or 'voicemail' in l or '语音留言' in l for l in low); label=next((l for l in ls if LABEL.search(l)),None)
     for l in ls:
         n=number(l)
-        if n: return (*n,label,missed)
+        if n: return (*n,label or next((l for l in ls if l.lower() in SORT),None),missed)
     if any(l in HIDDEN for l in low): return ('hidden','',label,missed)
     if any(l in MISSING for l in low): return ('missing','',label,missed)
     return ('name',ls[0] if ls else '',label,missed)
 def first(d,kind,label,en=0):      # The phone company calls it spam and the number alone does not say so: the phone company goes first. It sees how many calls leave a number; a phone does not.
-    if not d or not label or len(d.get('parts',[]))==1 or d.get('pp',[0])[0]>=.5 and not d['sub']: return d
+    if not d or not label or len(d.get('parts',[]))==1: return d
+    if label.lower() in SORT:      # it names the trade: goes before what the number alone suggests, not before the owner's name
+        z,e=SORTS[SORT[label.lower()]]; return d if d.get('named') else dict(d,head='Carrier: '+e if en else '电话公司说是'+z,sub=('By the number alone: ' if en else '光看号码：')+d['head'])
+    if d.get('pp',[0])[0]>=.5 and not d['sub']: return d
     fraud=re.search('fraud|scam',label,re.I); own=d['head']
     return dict(d,head=('Carrier: likely '+('fraud' if fraud else 'spam')) if en else '电话公司说可能是'+('诈骗' if fraud else '骚扰'),sub=own if kind in ('hidden','missing','name') else ('By the number alone: ' if en else '光看号码：')+own)
 def called(calls,today,L): return [[L('打给你','Called you'),L(f'今天第 {today} 次',f'{today} times today') if today>1 else L(f'第 {calls} 次',f'{calls} times'),'']] if calls>1 else []

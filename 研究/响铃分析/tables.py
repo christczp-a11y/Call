@@ -18,6 +18,7 @@ def tables(asof,model):
     def rec(n,f):
         g=(f['seg'],f['ty'] or 'none'); m=ra.get(g,.6); r,c_=rb.get(g+(f['co'] or '?',),(0,0)); q=(r+20*m)/(c_+20); r,c_=re_.get(n[:7],(0,0)); return float((r+4*q)/(c_+4))
     t['rec']=rec; t['recab']=(ra,rb,re_)
+    import os; t['centre']=json.load(open('pack/centres.json')) if os.path.exists('pack/centres.json') else {}
     npa={}
     for r in csv.DictReader(open('nanpa/cc/npa_report.csv').read().split('\n',1)[1].splitlines()): npa[r['NPA_ID']]=(r['COUNTRY'],r['LOCATION'],r['IN_SERVICE'],r['TIME_ZONE'],r['ASSIGNABLE'])
     t['npa']=npa; return t

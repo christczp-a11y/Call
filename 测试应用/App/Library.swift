@@ -46,7 +46,7 @@ final class Analyst {
         if let card = facts.card(for: reading, names: names, world: { world }, now: now, calls: calls, today: today, online: online) { return card }
         // Only a name came: somebody in the contacts. There is no number to analyse, and the card says no more than that.
         return NumberFacts.Card(headline: facts.english ? "In your contacts" : "通讯录里的人", note: facts.english ? "The phone showed a name, not a number" : "手机显示的是名字，不是号码",
-                                number: "", parts: [], rows: [], spam: 0, shop: 0, person: 0, showsParts: false)
+                                number: "", parts: [], rows: [], spam: 0, centre: 0, shop: 0, person: 0, showsParts: false)
     }
 }
 

@@ -5,8 +5,10 @@ import SwiftUI
 struct ShowCallerIntent: AppIntent {
     static let title: LocalizedStringResource = "Show who is calling"
     static let description = IntentDescription("Shows what a number says about the caller, while the phone rings.")
-    static let openAppWhenRun = false
     static let authenticationPolicy: IntentAuthenticationPolicy = .alwaysAllowed
+    /// Works in the background, and may come to the front when it asks to.
+    @available(iOS 26.0, *)
+    static let supportedModes: IntentModes = [.background, .foreground(.dynamic)]
 
     @Parameter(title: "Caller's number")
     var number: String
@@ -15,11 +17,31 @@ struct ShowCallerIntent: AppIntent {
 
     @MainActor
     func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog & ShowsSnippetView {
-        let ring = try await Ringing.answer(number)
+        // The web is asked at once, whichever way the card goes.
+        let look = Task { await Ringing.look(number) }
         Updater.runInBackground()
-        guard let shown = ring else { throw Quiet.end }
+        if await RingPage.shared.open(number, self, look) { throw Quiet.end }
+        guard let shown = try await Ringing.answer(number, look) else { throw Quiet.end }
         if let seconds = SelfClosing.seconds(number), await !SelfClosing.keep(shown, self, seconds) { throw Quiet.end }
         return .result(value: shown.card.headline, dialog: "\(shown.title)", view: SystemCard(card: shown.card, english: shown.english, map: shown.map))
+    }
+}
+
+/// The same with the app always in front. For a phone where the action above is not let through while a call is a banner.
+struct OpenCallerIntent: AppIntent {
+    static let title: LocalizedStringResource = "Show who is calling, full screen"
+    static let description = IntentDescription("Opens the app and shows what a number says about the caller.")
+    static let openAppWhenRun = true
+
+    @Parameter(title: "Caller's number")
+    var number: String
+
+    static var parameterSummary: some ParameterSummary { Summary("Open the app and show who \(\.$number) is") }
+
+    @MainActor
+    func perform() async throws -> some IntentResult {
+        RingPage.shared.present(number, Task { await Ringing.look(number) })
+        return .result()
     }
 }
 
@@ -55,31 +77,38 @@ struct SampleCallIntent: AppIntent {
 enum Ringing {
     struct Shown { let title: String, card: NumberFacts.Card, english: Bool; var map: UIImage? = nil }
 
-    /// The card for a notice that has just come. Where our own tables do not know the owner, the web is asked first; that takes about a second, and never more than two and a half.
+    /// What the web says about the caller. Nil where our own tables know the owner, or there is nothing to ask.
     @MainActor
-    static func answer(_ text: String) async throws -> Shown? {
-        let now = Date.now
-        guard Lookup.on, let digits = try Analyst(english: Language.english).question(Caller.read(text)) else { return try show(text, at: now) }
-        let looked = await Lookup.ask(digits)
+    static func look(_ text: String) async -> Lookup.Answer? {
+        guard Lookup.on, let digits = try? Analyst(english: Language.english).question(Caller.read(text)) else { return nil }
+        return await Lookup.ask(digits)
+    }
+
+    /// The card for a notice that has just come. It waits for the web, about a second and never more than two and a half.
+    @MainActor
+    static func answer(_ text: String, _ look: Task<Lookup.Answer?, Never>) async throws -> Shown? {
+        let now = Date.now, looked = await look.value
         return try show(text, at: now, looked: looked)
     }
 
     /// Nil where a card would only be in the way. The system keeps a card on the screen until it is closed by hand, and holds back the next call's card until then.
     /// So a call gets one card: none for the notice that it was missed. And none for a name: the phone shows it, and the card would cover it.
-    static func show(_ text: String, at now: Date = .now, looked: Lookup.Answer? = nil) throws -> Shown? {
+    /// `asking`: the web is still being asked, and this card will be replaced by one with the answer.
+    static func show(_ text: String, at now: Date = .now, looked: Lookup.Answer? = nil, asking: Bool = false) throws -> Shown? {
         let start = ContinuousClock.now, english = Language.english, reading = Caller.read(text)
         var log = CallLog.load()
         let ring = log.note(reading, text, at: now), count = log.count(ring)
         defer { log.save() }
         if case .name = reading.caller, reading.label == nil { return nil }
         if reading.missed, ring.at != now { return nil }        // it rang before, and had its card then
-        var card = try Analyst(english: english).card(reading, now: now, calls: count.calls, today: count.today, online: looked?.online)
+        let analyst = try Analyst(english: english), waiting = asking && analyst.question(reading) != nil
+        var card = analyst.card(reading, now: now, calls: count.calls, today: count.today, online: waiting ? .asking : looked?.online)
         let others = log.neighbours(ring)
         if others > 0 {
             let row = NumberFacts.Row(label: english ? "Similar numbers called" : "同号段打过你", value: english ? "\(others) other number\(others == 1 ? "" : "s")" : "另外 \(others) 个号码", times: "")
             card.rows.insert(row, at: reading.label == nil ? 0 : 1)
         }
-        if ring.took == nil { log.took((ContinuousClock.now - start) / .seconds(1) + (looked?.seconds ?? 0), ring, looked?.online.look) }
+        if ring.took == nil, !waiting { log.took((ContinuousClock.now - start) / .seconds(1) + (looked?.seconds ?? 0), ring, looked?.online.look) }
         let name = reading.missed ? (english ? "Missed call" : "刚才没接的电话") : (english ? "Caller Facts" : "来电成分表")
         return Shown(title: card.number.isEmpty ? name : name + (english ? " · " : "　") + card.number, card: card, english: english, map: looked?.map)
     }

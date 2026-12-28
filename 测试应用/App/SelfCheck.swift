@@ -14,6 +14,7 @@ enum SelfCheck {
         guard !FileManager.default.fileExists(atPath: documents.appending(path: "check.txt").path) else { return }
         do {
             try ringing()
+            try page()
             try compare()
             try draw()
             try await update()
@@ -63,6 +64,21 @@ enum SelfCheck {
         check("later cards \(String(format: "%.1f", again.sorted()[10])) ms", again.sorted()[10] < 300)
     }
 
+    /// A phone in use shows the card on a page of the app: at once what the phone itself knows, then the same call with the web's answer. It is one call in the log.
+    private static func page() throws {
+        for english in [false, true] {
+            Language.english = english
+            let start = Date(timeIntervalSince1970: 1_798_500_000), text = english ? "(236) 709-0043" : "(672) 255-0137", before = CallLog.load().rings.count
+            let first = try Ringing.show(text, at: start, asking: true), then = try Ringing.show(text, at: start, looked: Lookup.Answer(online: .web(WebTrace(reported: "whocallingyou.com")), seconds: 1.2))
+            Language.english = true
+            guard let first, let then else { check("page for \(text)", false); continue }
+            let waits = first.card.rows.first?.value ?? "", brought = then.card.rows.first?.value ?? ""
+            check("page at once: \(waits), then: \(brought)", waits == (english ? "Searching" : "正在查") && brought == (english ? "No owner found" : "没有网页写它是谁") && first.title == then.title && CallLog.load().rings.count == before + 1)
+            let shown = UIHostingController(rootView: CardView(card: then.card, english: english, header: "Caller Facts").frame(width: 408)).sizeThatFits(in: CGSize(width: 408, height: 2000)).height
+            check("the card on the page is \(shown) points high", shown > 100 && shown < 600)
+        }
+    }
+
     /// The same calls and the same day as in the reference program.
     private static func compare() throws {
         let list = try Complaints(data: Data(contentsOf: Library.folder.appending(path: "complaints.bin"))), now = Date(timeIntervalSince1970: 1_798_481_100)
@@ -109,9 +125,11 @@ enum SelfCheck {
         let folder = documents.appending(path: "cards"), facts = try [false, true].map { try Analyst(english: $0, home: [$0 ? "ON" : "BC"]) }, bare = try [false, true].map { try Analyst(english: $0, home: ["BC"], book: false) }
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         let texts = ["(236) 709-0043", "(217) 863-7204", "(604) 228-1533", "(604) 646-9999", "(604) 717-3321", "(833) 977-8287", "(604) 555-0142", "(888) 920-4401", "(876) 555-0123", "+44 20 7946 0958", "+222 45 25 10 10",
-                     "No Caller ID", "Unknown", "Mom", "(604) 681-0137", "(672) 255-0137", "(855) 433-0137", "911", "(604) 875-4111\nLikely Spam"]
+                     "No Caller ID", "Unknown", "Mom", "(604) 681-0137", "(672) 255-0137", "(855) 433-0137", "911", "(604) 875-4111\nLikely Spam",
+                     // Call centres: next to a known one, on a rented line in a busy range, not quite sure, half spam, one that an organisation has announced, and what a phone company writes.
+                     "(604) 674-9700", "(437) 291-0137", "(289) 370-0137", "(437) 524-0137", "(416) 900-4465", "(437) 291-0137\nSurvey", "(403) 238-0137", "(604) 564-0137"]
         for english in [false, true] {
-            for (i, text) in texts.enumerated() where !english || i % 2 == 0 {
+            for (i, text) in texts.enumerated() where !english || i % 2 == 0 || i > 18 {
                 let now = Date(timeIntervalSince1970: 1_798_481_100), card = facts[english ? 1 : 0].card(Caller.read(text), now: now, calls: i == 1 ? 3 : 1, today: i == 1 ? 2 : 1)
                 try picture(String(format: "%@%02d", english ? "en" : "zh", i + 1), card, english)
             }

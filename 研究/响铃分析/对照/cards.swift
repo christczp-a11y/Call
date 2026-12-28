@@ -8,7 +8,7 @@ var out = "", n = 0; let t1 = Date()
 while let l = readLine() {
     let f = l.split(separator: "\t", omittingEmptySubsequences: false).map(String.init); n += 1
     guard let c = (f[4] == "en" ? en : zh).card(f[0], listed: f[1] == "map" ? names.entry(for: f[0]) : nil, calls: Int(f[2])!, today: Int(f[3])!) else { out += "\(f[0]) none\n"; continue }
-    out += ([c.number, c.headline, c.note, c.parts.map { "\($0.name)\($0.tenths)" }.joined(separator: ","), [c.spam, c.shop, c.person].map { String(format: "%.4f", $0) }.joined(separator: ","), c.showsParts ? "1" : "0", c.blank] + c.rows.map { "\($0.label)/\($0.value)/\($0.times)" }).joined(separator: "|") + "\n"
+    out += ([c.number, c.headline, c.note, c.parts.map { "\($0.name)\($0.tenths)" }.joined(separator: ","), [c.spam, c.centre, c.shop, c.person].map { String(format: "%.4f", $0) }.joined(separator: ","), c.showsParts ? "1" : "0", c.blank] + c.rows.map { "\($0.label)/\($0.value)/\($0.times)" }).joined(separator: "|") + "\n"
 }
 let each = Date().timeIntervalSince(t1) * 1000 / Double(max(n, 1))
 FileHandle.standardOutput.write(out.data(using: .utf8)!)

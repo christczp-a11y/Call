@@ -232,12 +232,12 @@ final class PaddingNode: Around {
 }
 
 final class FrameNode: Around {
-    let w: CGFloat?, h: CGFloat?, most: CGFloat?, side: Alignment
-    init(_ kid: Node, w: CGFloat? = nil, h: CGFloat? = nil, most: CGFloat? = nil, _ side: Alignment) { self.w = w; self.h = h; self.most = most; self.side = side; super.init(kid) }
+    let w: CGFloat?, h: CGFloat?, most: CGFloat?, high: CGFloat?, side: Alignment
+    init(_ kid: Node, w: CGFloat? = nil, h: CGFloat? = nil, most: CGFloat? = nil, high: CGFloat? = nil, _ side: Alignment) { self.w = w; self.h = h; self.most = most; self.high = high; self.side = side; super.init(kid) }
     override func ask(_ p: Proposal) -> Proposal { Proposal(w: w ?? p.w.map { min($0, most ?? .infinity) }, h: h ?? p.h) }
     override func size(_ p: Proposal) -> CGSize {
         let s = kid.size(ask(p))
-        return CGSize(width: w ?? (most == nil ? s.width : max(s.width, min(p.w ?? s.width, most!))), height: h ?? s.height)
+        return CGSize(width: w ?? (most == nil ? s.width : max(s.width, min(p.w ?? s.width, most!))), height: h ?? (high == nil ? s.height : max(s.height, min(p.h ?? s.height, high!))))
     }
     private func place(_ r: CGRect, _ p: Proposal) -> CGRect {
         let s = kid.size(ask(p))
@@ -300,7 +300,7 @@ public struct Font: Sendable {
 }
 public enum HorizontalAlignment: Sendable { case leading, center, trailing }
 public enum VerticalAlignment: Sendable { case top, center, bottom, firstTextBaseline }
-public struct Alignment: Sendable { let h: HorizontalAlignment, v: VerticalAlignment; public static let center = Alignment(h: .center, v: .center), leading = Alignment(h: .leading, v: .center), trailing = Alignment(h: .trailing, v: .center), topLeading = Alignment(h: .leading, v: .top) }
+public struct Alignment: Sendable { let h: HorizontalAlignment, v: VerticalAlignment; public static let center = Alignment(h: .center, v: .center), top = Alignment(h: .center, v: .top), leading = Alignment(h: .leading, v: .center), trailing = Alignment(h: .trailing, v: .center), topLeading = Alignment(h: .leading, v: .top) }
 public struct EdgeInsets: Sendable { var top, leading, bottom, trailing: CGFloat; public init(top: CGFloat, leading: CGFloat, bottom: CGFloat, trailing: CGFloat) { self.top = top; self.leading = leading; self.bottom = bottom; self.trailing = trailing } }
 public enum Edge { public struct Set: OptionSet, Sendable { public let rawValue: Int; public init(rawValue: Int) { self.rawValue = rawValue }; public static let top = Set(rawValue: 1), leading = Set(rawValue: 2), bottom = Set(rawValue: 4), trailing = Set(rawValue: 8), horizontal: Set = [.leading, .trailing], vertical: Set = [.top, .bottom], all: Set = [.horizontal, .vertical] } }
 public struct StrokeStyle: Sendable {
@@ -449,6 +449,7 @@ extension View {
     public func padding(_ e: Edge.Set, _ x: CGFloat) -> some View { padding(EdgeInsets(top: e.contains(.top) ? x : 0, leading: e.contains(.leading) ? x : 0, bottom: e.contains(.bottom) ? x : 0, trailing: e.contains(.trailing) ? x : 0)) }
     public func frame(width: CGFloat? = nil, height: CGFloat? = nil, alignment: Alignment = .center) -> some View { wrap { FrameNode($0, w: width, h: height, alignment) } }
     public func frame(maxWidth: CGFloat, alignment: Alignment = .center) -> some View { wrap { FrameNode($0, most: maxWidth, alignment) } }
+    public func frame(maxWidth: CGFloat, maxHeight: CGFloat, alignment: Alignment = .center) -> some View { wrap { FrameNode($0, most: maxWidth, high: maxHeight, alignment) } }
     public func fixedSize(horizontal: Bool, vertical: Bool) -> some View { wrap { FixedNode($0, horizontal, vertical) } }
     public func layoutPriority(_ x: Double) -> some View { wrap { n in let a = Around(n); a.priority = x; return a } }
 

@@ -11,6 +11,7 @@ write('Lookup.swift',swap(read('Lookup.swift'),'WebTrace.service',f'({env}["SERV
 write('Library.swift',swap(swap(read('Library.swift'),'Bundle.main.url(forResource: "Data", withExtension: nil)!',f'URL(fileURLWithPath: {env}["PACK"]!)'),'options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication]','options: [.atomic]'))
 write('CallLog.swift',re.sub(r', \.completeFileProtection\w*','',read('CallLog.swift')))
 s=read('ShowCallerIntent.swift'); write('Ringing.swift','import UIKit\n'+s[s.index('/// From the text of a notification to a card.'):])
+s=read('RingPage.swift'); write('RingPage.swift','import SwiftUI\n'+s[s.index('/// The card on a page of its own'):])
 s=read('CallerTestApp.swift'); write('Home.swift','import SwiftUI\n'+s[s.index('@MainActor\nfinal class HomeModel'):])
 s=read('SelfCheck.swift').strip(); assert s.startswith('#if targetEnvironment(simulator)') and s.endswith('#endif'); write('SelfCheck.swift',s[s.index('\n'):-len('#endif')])
 write('Phone.swift',f'''import SwiftUI
@@ -20,4 +21,5 @@ extension URL {{
 }}
 /// Needs a phone that rings. Here it is only a switch.
 @MainActor enum SelfClosing {{ static var on = false }}
+@MainActor enum RingPage {{ static var on = true }}
 ''')

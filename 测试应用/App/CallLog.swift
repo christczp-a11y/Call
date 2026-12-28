@@ -15,6 +15,14 @@ struct CallLog: Codable, Equatable {
         var look: Look?
         /// The phone has reported this call as missed. The next notice with the same number is another call.
         var over: Bool?
+        /// Where the card went on an unlocked phone. Nil on a locked one.
+        var way: Way?
+    }
+    enum Way: Codable, Equatable {
+        /// On the app's own page, so many seconds after the notice.
+        case page(Double)
+        /// Into the system's card, because the app could not come to the front.
+        case card(String)
     }
     enum Look: String, Codable { case found, nothing, failed }
     private(set) var rings: [Ring] = []
@@ -43,6 +51,14 @@ struct CallLog: Codable, Equatable {
 
     mutating func took(_ seconds: Double, _ ring: Ring, _ look: Look? = nil) {
         if let i = rings.lastIndex(where: { $0.at == ring.at }) { rings[i].took = seconds; rings[i].look = look }
+    }
+
+    /// Keeps where the card of the last call went.
+    static func noteWay(_ way: Way) {
+        var log = load()
+        guard let i = log.rings.indices.last else { return }
+        log.rings[i].way = way
+        log.save()
     }
 
     /// How many times this caller has rung up to and including this call, and how many of those on the same day.

@@ -15,17 +15,30 @@ enum Caller: Equatable {
         var label: String? = nil
         /// The notice came after the ringing: a missed call or a voicemail.
         var missed = false
+        /// The phone rings right now, and it is nobody from the contacts.
+        var rings: Bool { !missed && caller.key != nil }
     }
 
     /// The wording on iOS 27 has been seen for ordinary numbers and for missed calls; the hidden and unknown ones still have to be seen on a real phone.
     private static let hiddenWords: Set<String> = ["no caller id", "private", "private number", "private caller", "blocked", "blocked number", "restricted", "restricted number", "anonymous", "withheld", "withheld number", "无主叫号码", "无来电显示", "隐藏号码", "私人号码"]
     private static let missingWords: Set<String> = ["unknown", "unknown caller", "unknown number", "unavailable", "not available", "未知", "未知来电", "未知号码"]
 
+    /// What some phone companies write instead of "spam" (rogers.com: "Political", "Non-profit", "Survey"; att.com: telemarketers, political, account services, nonprofits, surveys). Only as a line of its own next to a number: "Charity" is also a first name.
+    static let sorts: [String: (zh: String, en: String)] = {
+        let kinds: [([String], (String, String))] = [
+            (["telemarketer", "telemarketers", "telemarketing", "telemarketing call"], ("电话推销", "telemarketer")), (["debt collector", "debt collection", "collections"], ("催收", "debt collector")),
+            (["survey", "surveys", "survey call"], ("调查", "survey")), (["political", "political call"], ("政治宣传", "political call")),
+            (["nonprofit", "nonprofits", "nonprofit call", "non-profit", "non-profits", "charity"], ("慈善机构", "non-profit")), (["account services"], ("账户服务", "account services"))]
+        var all: [String: (zh: String, en: String)] = [:]
+        for (words, name) in kinds { for w in words { all[w] = (name.0, name.1) } }
+        return all
+    }()
+
     static func read(_ text: String) -> Reading {
         let lines = clean(text).split(separator: "\n").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }, small = lines.map { $0.lowercased() }
         let missed = small.contains { $0.contains("missed") && $0.contains("call") || $0.contains("未接") || $0.contains("voicemail") || $0.contains("语音留言") }
         let label = lines.first { $0.range(of: #"\b(likely|possible|potential|suspected|probable)\s+(spam|fraud|scam)\b|\bscam likely\b|\bspam risk\b"#, options: [.regularExpression, .caseInsensitive]) != nil }
-        for l in lines { if let n = number(in: l) { return Reading(caller: n, label: label, missed: missed) } }
+        for l in lines { if let n = number(in: l) { return Reading(caller: n, label: label ?? lines.first { sorts[$0.lowercased()] != nil }, missed: missed) } }
         if small.contains(where: hiddenWords.contains) { return Reading(caller: .hidden, label: label, missed: missed) }
         if small.contains(where: missingWords.contains) { return Reading(caller: .missing, label: label, missed: missed) }
         return Reading(caller: .name(lines.first ?? ""), label: label, missed: missed)
@@ -84,8 +97,16 @@ extension NumberFacts {
     /// Every ring gets a card. Nil only for a name, because a name is not a number that could be analysed.
     func card(for reading: Caller.Reading, names: NameList?, world: () -> World?, now: Date = Date(), calls: Int = 1, today: Int = 1, online: Online? = nil) -> Card? {
         guard var card = unmarked(reading, names, world, now, calls, today, online) else { return nil }
+        guard let label = reading.label, card.parts.count != 1 else { return card }
+        // It names the trade: that goes before what the number alone suggests, not before the owner's name.
+        if let sort = Caller.sorts[label.lowercased()] {
+            if card.named { return card }
+            card.note = (english ? "By the number alone: " : "光看号码：") + card.headline
+            card.headline = english ? "Carrier: " + sort.en : "电话公司说是" + sort.zh
+            return card
+        }
         // The phone company calls it spam and the number alone does not say so: the phone company goes first. It sees how many calls leave a number; a phone does not.
-        guard let label = reading.label, card.parts.count != 1, card.spam < 0.5 || !card.note.isEmpty else { return card }
+        guard card.spam < 0.5 || !card.note.isEmpty else { return card }
         let fraud = label.range(of: "fraud|scam", options: [.regularExpression, .caseInsensitive]) != nil
         switch reading.caller {
         case .hidden, .missing, .name: card.note = card.headline
@@ -99,7 +120,7 @@ extension NumberFacts {
         func say(_ zh: String, _ en: String) -> String { english ? en : zh }
         let mark = reading.label.map { Row(label: say("电话公司标记", "Phone company says"), value: $0, times: "") }
         func plain(_ headline: String, _ note: String, _ number: String, _ rows: [(String, String)], blank: String) -> Card {
-            Card(headline: headline, note: note, number: number, parts: [], rows: (mark.map { [$0] } ?? []) + rows.map { Row(label: $0.0, value: $0.1, times: "") } + (calls > 1 ? [called(calls, today)] : []), spam: 0, shop: 0, person: 0, showsParts: false, blank: blank)
+            Card(headline: headline, note: note, number: number, parts: [], rows: (mark.map { [$0] } ?? []) + rows.map { Row(label: $0.0, value: $0.1, times: "") } + (calls > 1 ? [called(calls, today)] : []), spam: 0, centre: 0, shop: 0, person: 0, showsParts: false, blank: blank)
         }
         switch reading.caller {
         case .number(let d):

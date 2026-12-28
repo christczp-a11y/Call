@@ -17,7 +17,8 @@ ra,rb,re_=t['recab']
 def q(seg,ty,co): m=ra.get((seg,ty),.6); r,n=rb.get((seg,ty,co),(0,0)); return round((r+20*m)/(n+20),6)
 M=t['model']
 with open(out+'/holders.txt','w') as f:
-    for h in hs: ty=holders.kind(h); f.write('\t'.join([holders.line(h),holders.brand(h),M['CA']['holders'].get(h,'~1'),M['US']['holders'].get(h,'~1'),str(q('CA',ty,h)),str(q('US',ty,h))])+'\n')
+    for h in hs: ty=holders.kind(h); f.write('\t'.join([holders.line(h),holders.brand(h),M['CA']['holders'].get(h,'~1'),M['US']['holders'].get(h,'~1'),str(q('CA',ty,h)),str(q('US',ty,h)),str(t['centre']['line'].get(h,0))])+'\n')
+open(out+'/centres.tsv','w').write(''.join('\t'.join((k,*v))+'\n' for k,v in sorted(t['centre']['near'].items())))      # hundreds of numbers where a call centre is known to be, and for whom it rings
 open(out+'/cities.txt','w').write('\n'.join(cs))
 ks=sorted(set(t['h365'])|set(re_)); u=lambda v:min(65535,int(v))
 open(out+'/heat.bin','wb').write(b''.join(struct.pack('<IHHHH',int(k),u(t['h30'].get(k,0)),u(t['h365'].get(k,0)),*map(u,re_.get(k,(0,0)))) for k in ks))
@@ -26,7 +27,7 @@ with open(out+'/areas.txt','w') as f:
     for n,(ct,loc,sv,tz,_) in sorted(t['npa'].items()):
         if sv=='Y': f.write(f"{n}\t{ct}\t{FULL.get(loc,'') if ct=='CANADA' else {'CNMI':'MP'}.get(loc,loc if len(loc)==2 else '')}\n")
 open(out+'/prefixes.txt','w').write('\n'.join(sorted(t['pfx_all'])))      # Canadian prefixes that exist
-json.dump({'asof':asof,'seg':{s:{'b':{g:M[s][g]['b'] for g in ('biz','ppl') if g in M[s]},'w':{g:M[s][g]['w'] for g in ('biz','ppl') if g in M[s]},'times':M[s]['times']} for s in M},'rec':{'|'.join(k):round(v,6) for k,v in ra.items()}},open(out+'/model.json','w'),ensure_ascii=False)
+json.dump({'asof':asof,'seg':{s:{'b':{g:M[s][g]['b'] for g in ('biz','ppl') if g in M[s]},'w':{g:M[s][g]['w'] for g in ('biz','ppl') if g in M[s]},'times':M[s]['times']} for s in M},'rec':{'|'.join(k):round(v,6) for k,v in ra.items()},'busy':t['centre']['busy']},open(out+'/model.json','w'),ensure_ascii=False)
 if len(sys.argv)>2:
     c=duckdb.connect('nb.db',read_only=True); r=c.execute("select n,name from m where name is not null and length(name)>0 order by n").fetchall()
     keys=array.array('Q'); off=array.array('I'); blob=bytearray()

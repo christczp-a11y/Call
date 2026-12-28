@@ -31,7 +31,7 @@ def compose(n,t,name=None,calls=1,today=1,en=0,flag=0,site='',page=False,home=No
         return dict(n=n,num=fmt(n),head=L(*z[:2]),sub=L(*z[2:]),parts=[],p=[0.,0.,0.],blank=0,foot=L('这种号码没有来电数据，不猜','No call data for these, so no guess'),rows=[[L('区号 ','Area code ')+n[:3],L(*z[:2]),'']]+([called] if calls>1 else []),dead=True,seg='US')
     f=facts(n,t); seg=f['seg']
     if name and flag<4: f['nz']=max(f['nz']-1,0)
-    p,x,T=mix(f,t,bool(name) and flag!=4 or ok in ('calls','line'),home,bool(name) and flag==4 or seen); b,blank=ten(p); R=[]; pager=f['ty']=='P' and not name and not O; L=lambda zh,e: e if en else zh; top=max(range(3),key=lambda i:p[i])
+    open_=not name and not O and seg=='CA'; p,x,T=mix(f,t,bool(name) and flag!=4 or ok in ('calls','line'),home,bool(name) and flag==4 or seen,open_); b,blank=ten(p); centre=t.get('centre',{}).get('near',{}).get(n[:8]) if open_ else None; R=[]; pager=f['ty']=='P' and not name and not O; L=lambda zh,e: e if en else zh; top=max(range(4),key=lambda i:p[i])
     dead=not live or (seg=='CA' and f['ty'] is None and n[:6] not in t['pfx_all'])
     if O: head=L('冒充 '+O[1]+' 的号码','Number faking '+O[1]) if ok=='fake' else O[1]; sub={'fake':L('它公开说，这是骗子的号码',"It says this is a scammer's number"),'never':L('它说从不用这个号码打给人','It says it never calls from this number'),'copied':L('它警告过，骗子在冒用','It warns that scammers spoof it'),'calls':L('它自己说会用这个号码打','It says it calls from this number'),'line':L('官网上的电话，来电可能是冒用','On its website; a caller may be spoofing it')}[ok]
     elif dead: head,sub=L('这个号段没人在用','Number not in use'),L('没分给任何电话公司，多半是伪造的','Not assigned to a carrier; likely faked')
@@ -39,8 +39,10 @@ def compose(n,t,name=None,calls=1,today=1,en=0,flag=0,site='',page=False,home=No
     elif f['own30']>=3: head,sub=L(f'这个号码 30 天被投诉 {f["own30"]} 次',f'{f["own30"]} complaints in 30 days'),''
     elif name: head,sub=name,L('号码是它的，打来的未必是它','Their number, but maybe not their call') if top==0 and flag in (0,2,4) else [L('地图和 Facebook 主页都这样写','On the map and its Facebook page') if page else L('地图资料这样登记','As listed on the map'),L('骗子常冒用这类号码','Scammers often spoof numbers like this'),L('政府名单这样登记','As listed in a public register'),L('政府电话簿这样登记，骗子常冒用','Government line, often faked by scammers'),L('它的网站印着这个号码：','Printed on its website: ')+site][flag]
     elif top==0 and p[0]>=.5: head,sub=(L('可能是骚扰推销','Could be spam') if b[0]<7 else L(('九成以上' if p[0]>=.95 else DIG[b[0]]+'成')+'像骚扰推销','Likely spam')),''
-    elif b[top]<5 or top==0 or (seg=='TF' and b[top]==5): head,sub=(L('推销或客服，各一半','Spam or customer service') if seg=='TF' else L('三种都有可能','Could be any of these')),''
-    else: head,sub=L(('九成以上' if p[top]>=.95 else DIG[b[top]]+'成')+'像'+('公司客服' if seg=='TF' else ['','店家或公司','私人电话'][top]),['','Likely a business','Likely a person'][top]),L('公开地图上有这个号码','On the public map of businesses') if top==1 and f.get('map') else ''
+    elif seg=='CA' and top==1 and p[1]>=.5: head,sub=L('可能是呼叫中心','Could be a call centre') if b[1]<7 else L(('九成以上' if p[1]>=.95 else DIG[b[1]]+'成')+'像呼叫中心','Likely a call centre'),''
+    elif seg=='CA' and p[1] and p[0]+p[1]>=.5: head,sub=L('推销或呼叫中心','Spam or call centre'),''
+    elif b[top]<5 or top==0 or (seg=='TF' and b[top]==5): head,sub=(L('推销或呼叫中心，各一半','Spam or call centre') if seg=='TF' else L('四种都有可能' if open_ else '三种都有可能','Could be any of these')),''
+    else: head,sub=L(('九成以上' if p[top]>=.95 else DIG[b[top]]+'成')+'像'+['','呼叫中心','店家或公司','私人电话'][top],['','Likely a call centre','Likely a business','Likely a person'][top]),L('公开地图上有这个号码','On the public map of businesses') if top==2 and f.get('map') else ''
     if seg=='CA' and f['prov']: city=(f['city'] or '').split(',')[0]; place=L(P.get(f['prov'],(f['prov'],))[0]+' '+city,f'{city}, {f["prov"]}')
     elif seg=='US' and live: st=f['prov'] or state; place=L('美国'+US.get(st,''),f'{st}, USA')
     else: place=''
@@ -56,8 +58,9 @@ def compose(n,t,name=None,calls=1,today=1,en=0,flag=0,site='',page=False,home=No
         R=[[L('区号 ','Area code ')+n[:3],loc,'']]+([[L('号段 ','Prefix ')+n[:3]+'-'+n[3:6],L('没分给电话公司','Not assigned'),times(14,en)]] if real else [])
     else:
         hot=bool(f['a30'] or f['a365']); R=([own] if f['own'] and (f['own30']<3 or O) else [])+([near] if hot else [])+[line,shop]+([] if hot or f['own'] else [near])+([pick] if top==0 and b[0]>=7 and not pager else [])
+        if centre and not pager: R.insert(0,[L('最近的号码','Nearest numbers'),L('是替 '+centre[1]+'打电话的','call centre for '+centre[0]),''])
         if copied: R=[near,line]
-        if O: y=O[3]; R=[[L('出处','Source'),O[2]+((L('，','')+L(f'{y[:4]} 年 {int(y[5:7])} 月' if len(y)>4 else f'{y} 年',', '+y)) if y else ''),'']]+([own] if f['own'] else [])+[near,line]
+        if O: y=O[3]; R=[[L('出处','Source'),O[2]+((L('，','')+L(f'{y[:4]} 年 {int(y[5:7])} 月' if len(y)>4 else f'{y} 年',', '+y)) if y else ''),'']]+([[L('打来多半为了','Calls are about'),L(*off.ABOUT[O[4]]),'']] if O[4] else [])+([own] if f['own'] else [])+[near,line]
         if pager: line[2]=''; R=([own] if f['own'] else [])+[line,near]
         far=f['prov'] not in home if home and seg=='CA' and f['prov'] and not copied and not pager and ok in ('','calls','line') else None
         if place: R.append([L('归属地（外省）','Out of province') if far else L('归属地','From'),place,times(None if far is None else (1-COPY)/(1-LOCAL) if far else COPY/LOCAL,en)])
@@ -66,4 +69,4 @@ def compose(n,t,name=None,calls=1,today=1,en=0,flag=0,site='',page=False,home=No
     if calls>1: R=R[:4]+[called]
     fake=(dead and not O) or ok=='never'; real=not fake and (copied and not O or ok=='copied')      # nobody can hold it, or its owner says it never calls / the number is real, the caller may not be
     if fake or ok=='fake': b,blank=[9],1
-    return dict(n=n,num=fmt(n),head=head,sub=sub,parts=[[L('假号码','Fake number'),9]] if fake else [[L('骗子号码',"Scammer's number"),9]] if ok=='fake' else [] if pager or real else [[L('骚扰推销','Spam'),b[0]],[L('公司客服','Support') if seg=='TF' else L('店家公司','Business'),b[1]]]+([[L('个人','Person'),b[2]]] if seg!='TF' else []),p=[round(float(v),3) for v in p],pp=[float(v) for v in p],blank=blank,foot=L('寻呼机号段没有来电数据，不猜','No call data for pagers, so no guess') if pager else L('号码是真的，打来的人不一定是','The number is real; the caller may not be') if real else '',rows=R,dead=pager or real,seg=seg)
+    return dict(n=n,num=fmt(n),head=head,sub=sub,parts=[[L('假号码','Fake number'),9]] if fake else [[L('骗子号码',"Scammer's number"),9]] if ok=='fake' else [] if pager or real else [[L('骚扰推销','Spam'),b[0]]]+([[L('呼叫中心','Call centre'),b[1]]] if seg=='TF' or open_ else [])+([[L('呼叫中心','Call centre') if ok=='calls' and O[4] else L('店家公司','Business'),b[2]],[L('个人','Person'),b[3]]] if seg!='TF' else []),p=[round(float(v),3) for v in p],pp=[float(v) for v in p],blank=blank,named=bool(name or O),foot=L('寻呼机号段没有来电数据，不猜','No call data for pagers, so no guess') if pager else L('号码是真的，打来的人不一定是','The number is real; the caller may not be') if real else '',rows=R,dead=pager or real,seg=seg)

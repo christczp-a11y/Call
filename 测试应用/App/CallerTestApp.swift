@@ -7,8 +7,8 @@ struct CallerTestApp: App {
     @Environment(\.scenePhase) private var phase
 
     var body: some Scene {
-        WindowGroup { HomeView() }
-            .onChange(of: phase) { _, now in if now == .background { Self.planUpdate() } }
+        WindowGroup { FrontView() }
+            .onChange(of: phase) { _, now in if now == .background { Self.planUpdate(); RingPage.shared.close() } }
             .backgroundTask(.appRefresh(Self.updateTask)) {
                 await Self.planUpdate()
                 _ = try? await Updater.shared.run()
@@ -28,6 +28,7 @@ final class HomeModel: ObservableObject {
     @Published var typed = "" { didSet { if typed != oldValue { work() } } }
     @Published var english = Language.english { didSet { Language.english = english; reload() } }
     @Published var selfClosing = SelfClosing.on { didSet { SelfClosing.on = selfClosing } }
+    @Published var opens = RingPage.on { didSet { RingPage.on = opens } }
     @Published var online = Lookup.on { didSet { Lookup.on = online; work() } }
     @Published private(set) var card: NumberFacts.Card?
     @Published private(set) var map: UIImage?
@@ -184,13 +185,23 @@ struct HomeView: View {
         }
     }
 
-    /// "　上网查了 0.7 秒": how long the card took, and what came of the look on the web.
-    private func looked(_ r: CallLog.Ring) -> String {
+    /// "　上网查到，0.7 秒": how long the card took, and what came of the look on the web.
+    private func looked(_ r: CallLog.Ring) -> String { web(r) + (r.way.map(way) ?? "") }
+
+    /// Where the card of a call went on an unlocked phone. Tells a test call apart from a guess.
+    private func way(_ way: CallLog.Way) -> String {
+        switch way {
+        case .page(let seconds): say("　整屏 \(String(format: "%.1f", seconds)) 秒", "  full screen in \(String(format: "%.1f", seconds)) s")
+        case .card(let why): say("　没能整屏：\(why)", "  no full screen: \(why)")
+        }
+    }
+
+    private func web(_ r: CallLog.Ring) -> String {
         guard let look = r.look, let took = r.took else { return "" }
         let time = String(format: "%.1f", took)
         return switch look {
-        case .found: say("　上网查了 \(time) 秒", "  found online in \(time) s")
-        case .nothing: say("　上网查了 \(time) 秒，没有主人", "  no owner online, \(time) s")
+        case .found: say("　上网查到，\(time) 秒", "  found online in \(time) s")
+        case .nothing: say("　网上没主人，\(time) 秒", "  no owner online, \(time) s")
         case .failed: say("　等了 \(time) 秒，没连上网", "  no connection, \(time) s")
         }
     }
@@ -199,6 +210,9 @@ struct HomeView: View {
         VStack(alignment: .leading, spacing: 0) {
             title(say("设置", "Settings"))
             row(say("语言", "Language"), model.english ? "English" : "中文") { model.english.toggle() }.accessibilityIdentifier("language")
+            row(say("没锁屏时整屏显示", "Full screen while in use"), model.opens ? say("开", "On") : say("关", "Off")) { model.opens.toggle() }
+                .accessibilityIdentifier("opens")
+            Text(say("手机没锁屏时，来电只是顶上一条横幅，苹果会把卡片压到挂断以后。打开这一项，应用会自己跳出来，卡片在横幅下面。看完从底边往右滑，回到刚才的画面。", "While you use the phone, a call is only a banner, and iOS holds our card back until it ends. With this on, the app opens itself and shows the card below the banner. Swipe right along the bottom edge to go back.")).font(.system(size: 15)).padding(.vertical, 10)
             row(say("响铃时上网查主人", "Look up the owner online"), model.online ? say("开", "On") : say("关", "Off")) { model.online.toggle() }
                 .accessibilityIdentifier("online")
             Text(say("手机里认不出的号码，会发给搜索服务 Parallel 和苹果地图，只发号码。最多等 2.5 秒。", "If this phone does not know a number, it asks the search service Parallel and Apple Maps. Only the number is sent. The card waits 2.5 seconds at most.")).font(.system(size: 15)).padding(.vertical, 10)
