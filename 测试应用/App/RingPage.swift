@@ -1,4 +1,5 @@
 import AppIntents
+import CallKit
 import SwiftUI
 
 /// The card for a phone that is in use. There a call is only a banner at the top, and the system holds back every card and notice until the call is over.
@@ -13,30 +14,43 @@ final class RingPage: ObservableObject {
         get { !UserDefaults.standard.bool(forKey: key) }
         set { UserDefaults.standard.set(!newValue, forKey: key) }
     }
-    /// How long the system gets to bring the app to the front. After that the call has its ordinary card.
-    private static let patience = 1.6
+    /// How long the system gets to bring the app to the front, no longer than the web gets for its answer. After that the call has its ordinary card.
+    private static let patience = 2.5
+    /// A page that has not come up in time stays ready for so long: the app may come late, or be opened by hand while the phone rings. After that the app opens on its home page.
+    private static let spare = 30.0
 
-    @Published private(set) var shown: Ringing.Shown?
+    @Published private var shown: Ringing.Shown?
+    private var stale: Date?
+    /// The call to show now, if there is one.
+    var call: Ringing.Shown? { if let stale, Date.now > stale { nil } else { shown } }
 
-    func close() { shown = nil }
+    func close() { shown = nil; stale = nil }
+    /// The app comes to the front. A call from a while ago does not belong there any more.
+    func tidy() { if shown != nil, call == nil { close() } }
+
+    /// Whether a call is ringing at this moment. It goes into the list of calls, and tells a card that was held back from an action that ran too late.
+    static var ringing: Bool { CXCallObserver().calls.contains { !$0.isOutgoing && !$0.hasConnected && !$0.hasEnded } }
 
     /// Shows what the phone knows at once, and the rest when the web has answered.
     private func show(_ first: Ringing.Shown, _ text: String, _ look: Task<Lookup.Answer?, Never>) {
         shown = first
+        stale = nil
         Task {
             guard let answer = await look.value, let better = try? Ringing.show(text, looked: answer), shown?.title == first.title else { return }
             shown = better
         }
     }
 
-    /// Opens the app over whatever is on the screen and shows the card there. False leaves the call to the system's card: the phone is locked, the call fills the screen, or the system does not allow it.
-    func open(_ text: String, _ intent: ShowCallerIntent, _ look: Task<Lookup.Answer?, Never>) async -> Bool {
+    /// Opens the app over whatever is on the screen and shows the card there. False leaves the call to the system's card: the phone is locked, the system does not allow it, or something covers the app.
+    /// In the last case the page stays where it is, so the call has both: better twice than not at all.
+    func open(_ text: String, _ intent: ShowCallerIntent, _ look: Task<Lookup.Answer?, Never>, _ live: Bool) async -> Bool {
         let start = Date.now
         guard Self.on, Caller.read(text).rings, UIApplication.shared.isProtectedDataAvailable, #available(iOS 26.0, *), let first = try? Ringing.show(text, at: start, asking: Lookup.on) else { return false }
         show(first, text, look)
         let refused = await Self.toFront(intent, until: start.addingTimeInterval(Self.patience))
-        CallLog.noteWay(refused.map { .card($0) } ?? .page(Date.now.timeIntervalSince(start)))
-        if refused != nil { close() }
+        let way: CallLog.Way = if let refused { .card(refused) } else { .page(Date.now.timeIntervalSince(start)) }
+        CallLog.noteLast { $0.way = way; $0.live = live }
+        if refused != nil { stale = start.addingTimeInterval(Self.spare) }
         return refused == nil
     }
 
@@ -44,7 +58,8 @@ final class RingPage: ObservableObject {
     func present(_ text: String, _ look: Task<Lookup.Answer?, Never>) {
         guard Caller.read(text).rings, let first = try? Ringing.show(text, asking: Lookup.on) else { return }
         show(first, text, look)
-        CallLog.noteWay(.page(0))
+        let live = Self.ringing
+        CallLog.noteLast { $0.way = .page(0); $0.live = live }
     }
 
     @MainActor
@@ -71,7 +86,7 @@ final class RingPage: ObservableObject {
 struct FrontView: View {
     @ObservedObject private var page = RingPage.shared
     var body: some View {
-        if let shown = page.shown { RingView(shown: shown) { page.close() } } else { HomeView() }
+        if let call = page.call { RingView(shown: call) { page.close() } } else { HomeView() }
     }
 }
 

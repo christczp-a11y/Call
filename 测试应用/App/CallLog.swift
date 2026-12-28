@@ -17,6 +17,8 @@ struct CallLog: Codable, Equatable {
         var over: Bool?
         /// Where the card went on an unlocked phone. Nil on a locked one.
         var way: Way?
+        /// Whether the phone was still ringing when the system let the action run.
+        var live: Bool?
     }
     enum Way: Codable, Equatable {
         /// On the app's own page, so many seconds after the notice.
@@ -53,11 +55,11 @@ struct CallLog: Codable, Equatable {
         if let i = rings.lastIndex(where: { $0.at == ring.at }) { rings[i].took = seconds; rings[i].look = look }
     }
 
-    /// Keeps where the card of the last call went.
-    static func noteWay(_ way: Way) {
+    /// Keeps what became of the card of the last call.
+    static func noteLast(_ change: (inout Ring) -> Void) {
         var log = load()
         guard let i = log.rings.indices.last else { return }
-        log.rings[i].way = way
+        change(&log.rings[i])
         log.save()
     }
 

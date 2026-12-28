@@ -18,10 +18,11 @@ struct ShowCallerIntent: AppIntent {
     @MainActor
     func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog & ShowsSnippetView {
         // The web is asked at once, whichever way the card goes.
-        let look = Task { await Ringing.look(number) }
+        let look = Task { await Ringing.look(number) }, live = RingPage.ringing
         Updater.runInBackground()
-        if await RingPage.shared.open(number, self, look) { throw Quiet.end }
+        if await RingPage.shared.open(number, self, look, live) { throw Quiet.end }
         guard let shown = try await Ringing.answer(number, look) else { throw Quiet.end }
+        CallLog.noteLast { $0.live = live }
         if let seconds = SelfClosing.seconds(number), await !SelfClosing.keep(shown, self, seconds) { throw Quiet.end }
         return .result(value: shown.card.headline, dialog: "\(shown.title)", view: SystemCard(card: shown.card, english: shown.english, map: shown.map))
     }

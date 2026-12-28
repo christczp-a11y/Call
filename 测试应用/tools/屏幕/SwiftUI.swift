@@ -432,6 +432,7 @@ public enum KeyboardKind { case phonePad }
 public enum ScrollDismiss { case immediately }
 public enum PlainStyle { case plain }
 
+public enum TextAlignment: Sendable { case leading, center, trailing }
 extension View {
     func change(_ f: @escaping (inout Env) -> Void) -> Changed<Self> { Changed(c: self, env: f, wrap: { n, _ in n }) }
     func wrap(_ f: @escaping (Node) -> Node) -> Changed<Self> { Changed(c: self, env: { _ in }, wrap: { n, _ in let p = n.priority, m = f(n); if m.priority == 0 { m.priority = p.isFinite ? p : 0 }; return m }) }
@@ -439,6 +440,8 @@ extension View {
     public func font(_ f: Font) -> some View { change { $0.size = f.size; $0.weight = f.weight } }
     public func fontWeight(_ w: Font.Weight) -> some View { change { $0.weight = w } }
     public func lineLimit(_ n: Int?) -> some View { change { $0.lines = n } }
+    /// Every text is drawn from the left here, so there is nothing to do.
+    public func multilineTextAlignment(_ a: TextAlignment) -> some View { self }
     public func minimumScaleFactor(_ x: CGFloat) -> some View { change { $0.least = x } }
     public func foregroundStyle(_ c: Color) -> some View { change { $0.color = c } }
     public func underline() -> some View { change { $0.underline = true } }

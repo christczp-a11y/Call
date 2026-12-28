@@ -8,7 +8,7 @@ struct CallerTestApp: App {
 
     var body: some Scene {
         WindowGroup { FrontView() }
-            .onChange(of: phase) { _, now in if now == .background { Self.planUpdate(); RingPage.shared.close() } }
+            .onChange(of: phase) { _, now in if now == .background { Self.planUpdate(); RingPage.shared.close() } else { RingPage.shared.tidy() } }
             .backgroundTask(.appRefresh(Self.updateTask)) {
                 await Self.planUpdate()
                 _ = try? await Updater.shared.run()
@@ -186,13 +186,16 @@ struct HomeView: View {
     }
 
     /// "　上网查到，0.7 秒": how long the card took, and what came of the look on the web.
-    private func looked(_ r: CallLog.Ring) -> String { web(r) + (r.way.map(way) ?? "") }
+    private func looked(_ r: CallLog.Ring) -> String {
+        let how = [r.way.map(way), r.live == false ? say("挂断后才轮到", "ran after the call") : nil].compactMap(\.self)
+        return web(r) + (how.isEmpty ? "" : "\n" + how.joined(separator: say("，", ", ")))
+    }
 
     /// Where the card of a call went on an unlocked phone. Tells a test call apart from a guess.
     private func way(_ way: CallLog.Way) -> String {
         switch way {
-        case .page(let seconds): say("　整屏 \(String(format: "%.1f", seconds)) 秒", "  full screen in \(String(format: "%.1f", seconds)) s")
-        case .card(let why): say("　没能整屏：\(why)", "  no full screen: \(why)")
+        case .page(let seconds): say("整屏，\(String(format: "%.1f", seconds)) 秒", "Full screen in \(String(format: "%.1f", seconds)) s")
+        case .card(let why): say("没能整屏：\(why)", "No full screen: \(why)")
         }
     }
 
@@ -248,7 +251,7 @@ struct HomeView: View {
                 HStack(alignment: .firstTextBaseline) {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(left).font(.system(size: 16, weight: .bold)).lineLimit(1).minimumScaleFactor(0.7)
-                        if !below.isEmpty { Text(below).font(.system(size: 14, weight: .medium)).lineLimit(1) }
+                        if !below.isEmpty { Text(below).font(.system(size: 14, weight: .medium)).lineLimit(5).multilineTextAlignment(.leading) }
                     }
                     Spacer(minLength: 10)
                     Text(right).font(.system(size: 15, weight: .medium)).lineLimit(1)
