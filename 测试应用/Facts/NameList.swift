@@ -47,20 +47,43 @@ struct NameList {
             let first: Int = four(starts + h * 4), after: Int = four(starts + h * 4 + 4)
             guard let i = find(key % 10_000, in: first..<after, { two(last + $0 * 2) }) else { return nil }
             let block: Int = i / 32
-            var at: Int = text + four(marks + block * 4), out: [UInt8] = []
+            var at: Int = text + four(marks + block * 4)
             for k in (block * 32)..<i { at += Int(raw[lengths + k]) }
-            let end = at + Int(raw[lengths + i])
-            while at < end {
-                let c = Int(raw[at])
-                if c == 255 { out.append(raw[at + 1]); at += 2; continue }
-                let from: Int = pieces + c * 8, size: Int = Int(raw[pieces + 2040 + c])      // 2040 = 255 pieces of 8 bytes
-                out.append(contentsOf: raw[from..<(from + size)])
-                at += 1
-            }
-            let source = Source(rawValue: raw[flags + i] & 7) ?? .map, parts = String(decoding: out, as: UTF8.self).split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
-            let second: String = parts.count > 1 ? parts[1] : "", page: Bool = raw[flags + i] & 8 != 0
-            return source == .seen ? Entry(name: "", source: source, site: parts[0], page: page) : Entry(name: parts[0], source: source, site: second, page: page)
+            return owner(raw, i, at)
         }
+    }
+
+    /// Every number in rising order with its owner, of those whose first six digits `wanted` lets through.
+    func each(_ wanted: (Int) -> Bool, _ body: (Int, Entry) -> Void) {
+        data.withUnsafeBytes { raw in
+            func four(_ at: Int) -> Int { Int(UInt32(littleEndian: raw.loadUnaligned(fromByteOffset: at, as: UInt32.self))) }
+            for h in 0..<heads {
+                let head: Int = four(20 + h * 4), first: Int = four(starts + h * 4), after: Int = four(starts + h * 4 + 4)
+                guard wanted(head), first < after else { continue }
+                var at: Int = text + four(marks + first / 32 * 4)
+                for k in (first / 32 * 32)..<first { at += Int(raw[lengths + k]) }
+                for i in first..<after {
+                    body(head * 10_000 + Int(UInt16(littleEndian: raw.loadUnaligned(fromByteOffset: last + i * 2, as: UInt16.self))), owner(raw, i, at))
+                    at += Int(raw[lengths + i])
+                }
+            }
+        }
+    }
+
+    /// The text of the number in place `i`, which starts at `start`.
+    private func owner(_ raw: UnsafeRawBufferPointer, _ i: Int, _ start: Int) -> Entry {
+        var at = start, out: [UInt8] = []
+        let end = at + Int(raw[lengths + i])
+        while at < end {
+            let c = Int(raw[at])
+            if c == 255 { out.append(raw[at + 1]); at += 2; continue }
+            let from: Int = pieces + c * 8, size: Int = Int(raw[pieces + 2040 + c])      // 2040 = 255 pieces of 8 bytes
+            out.append(contentsOf: raw[from..<(from + size)])
+            at += 1
+        }
+        let source = Source(rawValue: raw[flags + i] & 7) ?? .map, parts = String(decoding: out, as: UTF8.self).split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
+        let second: String = parts.count > 1 ? parts[1] : "", page: Bool = raw[flags + i] & 8 != 0
+        return source == .seen ? Entry(name: "", source: source, site: parts[0], page: page) : Entry(name: parts[0], source: source, site: second, page: page)
     }
 }
 

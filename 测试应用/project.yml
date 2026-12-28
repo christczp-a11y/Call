@@ -35,6 +35,42 @@ targets:
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UIBackgroundModes: [fetch]
         BGTaskSchedulerPermittedIdentifiers: [ca.callertest.app.update]
+    dependencies:
+      - target: BannerCanada
+      - target: BannerTollFree
+  # Two lists of owners' names for Apple's own call banner. Each must stay below two million numbers. The tables are those of the app around them.
+  BannerCanada:
+    type: app-extension
+    platform: iOS
+    sources: [Banner, Facts]
+    settings:
+      base: { PRODUCT_BUNDLE_IDENTIFIER: ca.callertest.app.calldir }
+    info:
+      path: Generated/BannerCanada-Info.plist
+      properties:
+        CFBundleDisplayName: "Caller Facts: Canada"
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        BannerPart: canada
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.callkit.call-directory
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).BannerProvider
+  BannerTollFree:
+    type: app-extension
+    platform: iOS
+    sources: [Banner, Facts]
+    settings:
+      base: { PRODUCT_BUNDLE_IDENTIFIER: ca.callertest.app.tollfree }
+    info:
+      path: Generated/BannerTollFree-Info.plist
+      properties:
+        CFBundleDisplayName: "Caller Facts: toll-free"
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        BannerPart: tollFree
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.callkit.call-directory
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).BannerProvider
   CallerUITests:
     type: bundle.ui-testing
     platform: iOS

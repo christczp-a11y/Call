@@ -22,6 +22,12 @@ extension URL {{
 /// Needs a phone that rings. Here it is only a switch.
 @MainActor enum SelfClosing {{ static var on = false }}
 @MainActor enum RingPage {{ static var on = true }}
+/// Needs the settings of a phone.
+@MainActor enum Banner {{
+    enum State: Equatable {{ case off, half, on, loading, failed(String) }}
+    static func refresh(_ show: (State) -> Void) async {{ show({env}["BANNER"] == nil ? .off : .on) }}
+    static func openSettings() async {{}}
+}}
 /// Needs a phone with contacts. Here three public offices are saved.
 enum SavedNumbers {{
     nonisolated(unsafe) static var on = {env}["CONTACTS"] != nil

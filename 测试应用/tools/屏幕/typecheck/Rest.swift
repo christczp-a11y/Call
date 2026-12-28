@@ -7,6 +7,24 @@ public struct CXCall: Sendable { public let uuid = UUID(), isOutgoing = false, h
 public protocol CXCallObserverDelegate: AnyObject { func callObserver(_ observer: CXCallObserver, callChanged call: CXCall) }
 public final class CXCallObserver { public init() {}; public var calls: [CXCall] { [] }; public func setDelegate(_ d: CXCallObserverDelegate?, queue: DispatchQueue?) {} }
 
+public let CXErrorDomainCallDirectoryManager = "com.apple.CallKit.error.calldirectorymanager"
+public final class CXCallDirectoryManager: @unchecked Sendable {
+    public enum EnabledStatus: Int, Sendable { case unknown, disabled, enabled }
+    public static let sharedInstance = CXCallDirectoryManager()
+    public func enabledStatusForExtension(withIdentifier id: String) async throws -> EnabledStatus { .unknown }
+    public func reloadExtension(withIdentifier id: String) async throws {}
+    public func openSettings() async throws {}
+}
+open class CXCallDirectoryProvider { public init() {}; open func beginRequest(with context: CXCallDirectoryExtensionContext) {} }
+public final class CXCallDirectoryExtensionContext {
+    public var isIncremental: Bool { false }
+    public func addIdentificationEntry(withNextSequentialPhoneNumber n: Int64, label: String) {}
+    public func removeAllIdentificationEntries() {}
+    public func completeRequest(completionHandler: ((Bool) -> Void)? = nil) {}
+    public func cancelRequest(withError e: Error) {}
+}
+public func autoreleasepool<T>(_ f: () throws -> T) rethrows -> T { try f() }
+
 public final class BGAppRefreshTaskRequest { public init(identifier: String) {}; public var earliestBeginDate: Date? }
 public final class BGTaskScheduler { nonisolated(unsafe) public static let shared = BGTaskScheduler(); public func submit(_ r: BGAppRefreshTaskRequest) throws {} }
 

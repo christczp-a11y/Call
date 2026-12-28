@@ -11,7 +11,7 @@ B=[]
 for part in re.split(r'[;\n]',re.search(r'private static let borrowed.*?"""(.*?)"""',src,re.S).group(1)):
     if ':' in part: a,b=part.split(':'); a=a.strip(); B.append((telling(a.replace('=','')),a.startswith('='),b.split(),' '+a.replace('=','')+' '))
 DESK=set(re.findall(r'"([^"]+)"',re.search(r'private static let desk[^\[]*\[(.*?)\]',src,re.S).group(1)))
-KIND=re.compile(r'(?i)\b(rcmp|police|gendarmerie|consulate|consulat|embassy|ambassade|revenue agency|credit union|caisse|banque|(?<!food )(?<!blood )bank)\b')
+KIND=re.compile(re.search(r'private static let posed = #"(.*?)"#\n',src,re.S).group(1))
 def lent(name,host):      # None: an ordinary name; True: often borrowed and the site is theirs; False: borrowed, and the site is somebody else's
     a=telling(name); w=a-DESK; th=lambda s: any(host==x or host.endswith('.'+x) for x in s)
     sp=' '+' '.join(words(name))+' '; k=[b for b in B if ((b[0]==w or b[0]==a) if b[1] else b[3] in sp)]

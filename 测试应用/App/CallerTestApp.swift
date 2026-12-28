@@ -32,6 +32,7 @@ final class HomeModel: ObservableObject {
     @Published var opens = RingPage.on { didSet { RingPage.on = opens } }
     @Published var online = Lookup.on { didSet { Lookup.on = online; work() } }
     @Published private(set) var contacts = SavedNumbers.on
+    @Published private(set) var banner = Banner.State.off
     /// The owner said no when the system asked.
     @Published private(set) var refused = false
     @Published private(set) var card: NumberFacts.Card?
@@ -73,6 +74,9 @@ final class HomeModel: ObservableObject {
         await SavedNumbers.refresh()
         reload()
     }
+
+    /// The switches for this are in the system settings, so they are read again each time the app comes to the front.
+    func refreshBanner() async { await Banner.refresh { banner = $0 } }
 
     private func work() {
         looking?.cancel()
@@ -164,10 +168,11 @@ struct HomeView: View {
             model.reload()
             if let number = UserDefaults.standard.string(forKey: "typed") { model.typed = number }
             #endif
+            Task { await model.refreshBanner() }
             await model.update(force: false)
         }
         .onChange(of: phase) { _, now in
-            if now == .active { model.reload(); Task { await model.refreshContacts(); await model.update(force: false) } }
+            if now == .active { model.reload(); Task { await model.refreshBanner() }; Task { await model.refreshContacts(); await model.update(force: false) } }
         }
     }
 
@@ -248,6 +253,9 @@ struct HomeView: View {
             row(say("没锁屏时整屏显示", "Full screen while in use"), model.opens ? say("开", "On") : say("关", "Off")) { model.opens.toggle() }
                 .accessibilityIdentifier("opens")
             Text(say("手机没锁屏时，来电只是顶上一条横幅，苹果会把卡片压到挂断以后。打开这一项，应用会自己跳出来，卡片在横幅下面。看完从底边往右滑，回到刚才的画面。", "While you use the phone, a call is only a banner, and iOS holds our card back until it ends. With this on, the app opens itself and shows the card below the banner. Swipe right along the bottom edge to go back.")).font(.system(size: 15)).padding(.vertical, 10)
+            row(say("苹果来电横条里写名字", "Names in Apple's call banner"), banner) { Task { await Banner.openSettings() } }
+                .accessibilityIdentifier("banner")
+            Text(say("不靠快捷指令，正在用手机时也看得到。只有查得到主人的号码才有。点一下，在苹果那一页里把两个 Caller Facts 都打开。第一次要等几分钟。", "Works without the shortcut, also while you use the phone. Only for numbers whose owner is known. Tap, then switch on both Caller Facts lists on Apple's page. The first time takes a few minutes.")).font(.system(size: 15)).padding(.vertical, 10)
             row(say("响铃时上网查主人", "Look up the owner online"), model.online ? say("开", "On") : say("关", "Off")) { model.online.toggle() }
                 .accessibilityIdentifier("online")
             Text(say("手机里认不出的号码，会发给搜索服务 Parallel 和苹果地图，只发号码。最多等 2.5 秒。", "If this phone does not know a number, it asks the search service Parallel and Apple Maps. Only the number is sent. The card waits 2.5 seconds at most.")).font(.system(size: 15)).padding(.vertical, 10)
@@ -257,6 +265,16 @@ struct HomeView: View {
             row(say("40 秒后自己收起", "Close after 40 seconds"), model.selfClosing ? say("开", "On") : say("关", "Off")) { model.selfClosing.toggle() }
                 .accessibilityIdentifier("selfClosing")
             Text(say("打开后不用点 Done。还在试：万一来电时不弹卡片，关掉它就好。", "No need to tap Done. Experimental: if cards stop showing up, turn this off.")).font(.system(size: 15)).padding(.vertical, 10)
+        }
+    }
+
+    private var banner: String {
+        switch model.banner {
+        case .off: say("关", "Off")
+        case .half: say("只开了一个", "One of two")
+        case .on: say("开", "On")
+        case .loading: say("正在装", "Loading")
+        case .failed(let why): say("出错：\(why)", "Error: \(why)")
         }
     }
 

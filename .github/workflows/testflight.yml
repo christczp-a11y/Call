@@ -33,7 +33,7 @@ jobs:
     needs: prepare
     if: needs.prepare.outputs.team != ''
     runs-on: macos-26
-    timeout-minutes: 10
+    timeout-minutes: 15
     env:
       TEAM_ID: ${{ needs.prepare.outputs.team }}
       # Without an app record only signing is tried, nothing is uploaded.

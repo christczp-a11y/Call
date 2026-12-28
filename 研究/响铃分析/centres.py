@@ -1,4 +1,4 @@
-# Call centres: what sets their numbers apart, learnt from the numbers that organisations say on their own pages they ring people from (../机构号码表.csv, use=call).
+# Call centres: what sets their numbers apart, learnt from the numbers that organisations say on their own pages they ring people from (../机构号码表.csv and ../机构外呼号码.csv, use=call).
 # Three facts: which phone company the line is rented from, how busy the range of 1,000 numbers is, and whether another known call centre sits among the same 100 numbers.
 # The exam (one organisation at a time taken out, see exam below) and the tables for the phone come from the same code.   python centres.py exam | python centres.py pack
 import csv,re,sys,json,math,collections; from mold import *; import holders
@@ -12,11 +12,12 @@ def group(ty,co):
 def some(a,room=20):      # as many of the names as one line of the card holds, in English and in Chinese
     k=next((k for k in range(len(a),1,-1) if len(', '.join(a[:k])+(f' +{len(a)-k}' if k<len(a) else ''))<=room),1); return ', '.join(a[:k])+(f' +{len(a)-k}' if k<len(a) else ''),'、'.join(a[:k])+(' 等' if k<len(a) else ' ')
 def busy(ty): return 'V' if ty=='V' else 'L'
-def rows(path='../机构号码表.csv'):
+def rows(paths=('../机构号码表.csv','../机构外呼号码.csv')):      # the table made by hand, and the lists that organisations publish themselves (callers.py)
     r=collections.OrderedDict()
-    for x in csv.DictReader(open(path,encoding='utf-8-sig')):
-        n=re.sub(r'\D','',x['number'])[-10:]
-        if x['use']=='call' and len(n)==10: r.setdefault(n,collections.OrderedDict())[x['organisation']]=(x['category'],x['note'].split('agency: ')[-1] if 'agency: ' in x['note'] else '')
+    for path in paths:
+        for x in csv.DictReader(open(path,encoding='utf-8-sig')):
+            n=re.sub(r'\D','',x['number'])[-10:]
+            if x['use']=='call' and len(n)==10: r.setdefault(n,collections.OrderedDict())[x['organisation']]=(x['category'],x['note'].split('agency: ')[-1] if 'agency: ' in x['note'] else '')
     return r
 class Study:
     def __init__(s,c,shops):

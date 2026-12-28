@@ -17,7 +17,7 @@ def facts(n,t):
     self30=1 if o and o[0] else 0; self365=1 if o else 0
     f['a30']=t['h30'].get(k,0)-self30; f['a365']=t['h365'].get(k,0)-self365; f['b30']=max(t['w30'].get(n[:6],0)-t['h30'].get(k,0),0); f['nz']=t['shops'].get(k,0); f['own30']=o[0] if o else 0; f['own']=own365; f['last']=o[2] if o else None; f['neat']=neat(n)
     f['cats']=t['cats'].get(k,[])
-    if seg=='US' and 'map' in t: f['map']=n in t['map']; f['nz']=max(f['nz']-f['map'],0)      # the open map of the United States: 14 million numbers, no names on the phone
+    if seg=='US' and 'map' in t: f['map']=n in t['map']; f['med']=n in t.get('med',()); f['nz']=max(f['nz']-f['map'],0)      # the open map of the United States, with the chains' own store finders and the health register: 15 million numbers, no names on the phone; med: on the health register
     return f
 OFFMAP=.55      # an American number that is not on the map: 57% of honest offices are missing there, 98.6% of complained numbers (onmap.py)
 HONEST=(.70,.84); COPY=.50      # honest calls that come from the own province: businesses (assumed), people (FCC 2008); complained ones: unknown in Canada, one half is the belief that does least harm (distance.py)

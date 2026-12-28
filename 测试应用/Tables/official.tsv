@@ -1,6 +1,7 @@
 2049833500	line	CBSA	cbsa-asfc.gc.ca		
 2126366000	calls	Fordham University	fordham.edu		d
 2158422000	calls	VA Insurance Center	benefits.va.gov		
+2186951263	calls	Automated Collection Services	automatedcollections.com	2026-12	c
 2264079749	calls	WRHN Foundation	wrhnf.ca		d
 2264448952	calls	WRHN Foundation	wrhnf.ca		d
 2264448957	calls	WRHN Foundation	wrhnf.ca		d
@@ -17,6 +18,30 @@
 2362396180	calls	Oxfam Canada	oxfam.ca		d
 2368646107	calls	CAMH Foundation	camh.ca		d
 2369003199	calls	Oxfam Canada	oxfam.ca		d
+2482766646	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+2482766649	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+2482768256	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+2482768262	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+2502443506	calls	MetCredit	metcredit.com	2026-12	c
+2502443512	calls	MetCredit	agencerecouvrement.com	2026-12	c
+2502443524	calls	MetCredit	agencerecouvrement.com	2026-12	c
+2502443530	calls	MetCredit	agencerecouvrement.com	2026-12	c
+2502443544	calls	MetCredit	metcredit.com	2026-11	c
+2502443554	calls	MetCredit	agencerecouvrement.com	2026-12	c
+2502443566	calls	MetCredit	metcredit.com	2026-12	c
+2502443572	calls	MetCredit	metcredit.com	2026-10	c
+2502443578	calls	MetCredit	metcredit.com	2026-10	c
+2502443591	calls	MetCredit	agencerecouvrement.com	2026-12	c
+2502443595	calls	MetCredit	agencerecouvrement.com	2026-11	c
+2502443626	calls	MetCredit	metcredit.com	2026-12	c
+2502764108	calls	MetCredit	agencerecouvrement.com	2026-11	c
+2502764110	calls	MetCredit	agencerecouvrement.com	2026-12	c
+2502764115	calls	MetCredit	agencerecouvrement.com	2026-10	c
+2502764117	calls	MetCredit	metcredit.com	2026-11	c
+2502764122	calls	MetCredit	agencerecouvrement.com	2026-10	c
+2502764123	calls	MetCredit	metcredit.com	2026-10	c
+2502764131	calls	MetCredit	metcredit.com	2026-10	c
+2502774304	calls	MetCredit	metcredit.com	2026-11	c
 2505195707	line	BC Cancer	bccancer.bc.ca		
 2505613300	line	Prince George RCMP	rcmp.ca		
 2506453794	line	Northern Health	bccdc.ca		
@@ -24,13 +49,29 @@
 2507623300	copied	Kelowna RCMP	rcmp.ca	2025-04	
 2507682880	copied	West Kelowna RCMP	rcmp.ca	2026-02	
 2536614279	calls	Washington Dept of Revenue	dor.wa.gov		
+2702289045	calls	Automated Collection Services	automatedcollections.com	2026-12	c
 2892765755	calls	UNICEF Canada	unicef.ca		d
 2893026323	calls	UNICEF Canada	unicef.ca		d
 2893354630	calls	Royal Alexandra Hospital Foundation	royalalex.org		d
 2894011593	calls	CNIB Foundation	cnib.ca		d
 2895090650	calls	Nature Conservancy of Canada	natureconservancy.ca		d
 2895898782	calls	CAMH Foundation	camh.ca		d
+2897779441	calls	MetCredit	metcredit.com	2026-10	c
+2897779442	calls	MetCredit	metcredit.com	2026-12	c
+2897779443	calls	MetCredit	metcredit.com	2026-12	c
+2897779444	calls	MetCredit	metcredit.com	2026-12	c
+2897779445	calls	MetCredit	metcredit.com	2026-11	c
+2897779446	calls	MetCredit	agencerecouvrement.com	2026-11	c
+2897779447	calls	MetCredit	agencerecouvrement.com	2026-12	c
+2897779448	calls	MetCredit	metcredit.com	2026-12	c
+2897779449	calls	MetCredit	metcredit.com	2026-11	c
+2897779450	calls	MetCredit	agencerecouvrement.com	2026-11	c
 2898007540	calls	North York General Foundation	nyghfoundation.ca		d
+2898141386	calls	MetCredit	agencerecouvrement.com	2026-11	c
+2898465338	calls	MetCredit	agencerecouvrement.com	2026-10	c
+2898465339	calls	MetCredit	metcredit.com	2026-10	c
+2898465340	calls	MetCredit	metcredit.com	2026-10	c
+2898465341	calls	MetCredit	agencerecouvrement.com	2026-12	c
 3032199002	calls	University of Denver	alumni.du.edu		d
 3077662349	calls	Montana health survey	dphhs.mt.gov		s
 3077662350	calls	Montana health survey	dphhs.mt.gov		s
@@ -52,12 +93,24 @@
 3077662692	calls	Montana health survey	dphhs.mt.gov		s
 3077662694	calls	Montana health survey	dphhs.mt.gov		s
 3077662699	calls	Montana health survey	dphhs.mt.gov		s
+3202075126	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+3202075189	calls	Midland Credit Management	midlandcredit.com	2026-12	c
 3436449173	calls	Oxfam Canada	oxfam.ca		d
+3653631057	calls	MetCredit	metcredit.com	2026-10	c
 3655990088	calls	Oxfam Canada	oxfam.ca		d
 3824574886	calls	WRHN Foundation	wrhnf.ca		d
 4032661234	never	Calgary Police Service	calgary.ca	2019-11	
+4033060428	calls	MetCredit	metcredit.com	2026-10	c
+4033060433	calls	MetCredit	agencerecouvrement.com	2026-12	c
+4033060448	calls	MetCredit	agencerecouvrement.com	2026-09	c
+4033060483	calls	MetCredit	agencerecouvrement.com	2026-11	c
+4033162963	calls	MetCredit	agencerecouvrement.com	2026-12	c
 4034062200	copied	Red Deer RCMP	rcmp.ca	2026-10	
+4034205869	calls	MetCredit	agencerecouvrement.com	2026-11	c
 4034852267	copied	Vulcan RCMP	rcmp.ca	2026-12	
+4038554049	calls	MetCredit	agencerecouvrement.com	2026-12	c
+4038554053	calls	MetCredit	metcredit.com	2026-11	c
+4038554057	calls	MetCredit	agencerecouvrement.com	2026-12	c
 4045373884	calls	CDC immunization survey	cdc.gov		s
 4045375237	calls	CDC immunization survey	cdc.gov		s
 4045375249	calls	CDC immunization survey	cdc.gov		s
@@ -77,6 +130,30 @@
 4137823111	calls	Western New England University	wne.edu		d
 4143696733	calls	Marquette University	today.marquette.edu		d
 4162026894	calls	CAMH Foundation	camh.ca		d
+4162087125	calls	MetCredit	metcredit.com	2026-10	c
+4162226380	calls	MetCredit	agencerecouvrement.com	2026-11	c
+4162234524	calls	MetCredit	metcredit.com	2026-12	c
+4162234743	calls	MetCredit	metcredit.com	2026-11	c
+4162242431	calls	MetCredit	agencerecouvrement.com	2026-12	c
+4162253151	calls	MetCredit	agencerecouvrement.com	2026-11	c
+4162255862	calls	MetCredit	metcredit.com	2026-12	c
+4162264320	calls	MetCredit	agencerecouvrement.com	2026-12	c
+4162272642	calls	MetCredit	agencerecouvrement.com	2026-11	c
+4162310997	calls	MetCredit	agencerecouvrement.com	2026-10	c
+4162317896	calls	MetCredit	agencerecouvrement.com	2026-11	c
+4162329511	calls	MetCredit	agencerecouvrement.com	2026-09	c
+4162333448	calls	MetCredit	agencerecouvrement.com	2026-12	c
+4162343960	calls	MetCredit	metcredit.com	2026-12	c
+4162350434	calls	MetCredit	agencerecouvrement.com	2026-12	c
+4162371109	calls	MetCredit	agencerecouvrement.com	2026-12	c
+4162390375	calls	MetCredit	metcredit.com	2026-10	c
+4162397116	calls	MetCredit	metcredit.com	2026-11	c
+4162411868	calls	MetCredit	agencerecouvrement.com	2026-10	c
+4162414724	calls	MetCredit	agencerecouvrement.com	2026-11	c
+4162435723	calls	MetCredit	agencerecouvrement.com	2026-11	c
+4162439138	calls	MetCredit	agencerecouvrement.com	2026-11	c
+4162442183	calls	MetCredit	metcredit.com	2026-11	c
+4162447901	calls	MetCredit	agencerecouvrement.com	2026-12	c
 4163242900	line	Ipsos Canada	ipsos.com		
 4163623957	calls	Kids Help Phone	khpfoundation.ca		d
 4165428000	line	Toronto Hydro	torontohydro.com		
@@ -86,9 +163,47 @@
 4169004468	calls	Children's Aid Foundation of Canada	cafdn.org		d
 4169004470	calls	UNICEF Canada	unicef.ca		d
 4169004471	calls	Action Canada, CARE	actioncanadashr.org		d
+4169070709	calls	MetCredit	metcredit.com	2026-10	c
+4169070805	calls	MetCredit	metcredit.com	2026-12	c
+4169070862	calls	MetCredit	agencerecouvrement.com	2026-11	c
+4169070867	calls	MetCredit	metcredit.com	2026-10	c
+4169070894	calls	MetCredit	metcredit.com	2026-11	c
+4169070901	calls	MetCredit	metcredit.com	2026-10	c
+4169070919	calls	MetCredit	metcredit.com	2026-11	c
+4169070935	calls	MetCredit	metcredit.com	2026-10	c
+4169070976	calls	MetCredit	agencerecouvrement.com	2026-12	c
+4169072033	calls	MetCredit	metcredit.com	2026-11	c
+4169072035	calls	MetCredit	agencerecouvrement.com	2026-11	c
+4169073020	calls	MetCredit	agencerecouvrement.com	2026-12	c
+4169073027	calls	MetCredit	metcredit.com	2026-12	c
+4169073028	calls	MetCredit	agencerecouvrement.com	2026-11	c
+4169073045	calls	MetCredit	metcredit.com	2026-12	c
+4169073061	calls	MetCredit	metcredit.com	2026-10	c
+4169076014	calls	MetCredit	metcredit.com	2026-10	c
+4169079634	calls	MetCredit	metcredit.com	2026-12	c
+4169160308	calls	MetCredit	metcredit.com	2026-10	c
+4169160328	calls	MetCredit	metcredit.com	2026-10	c
 4169649222	line	Leger	leger360.com		
 4169781485	line	University of Toronto Community Safety Office	communitysafety.utoronto.ca		
+4184781513	calls	MetCredit	agencerecouvrement.com	2026-10	c
+4184781735	calls	MetCredit	agencerecouvrement.com	2026-11	c
+4184781789	calls	MetCredit	agencerecouvrement.com	2026-12	c
+4184783232	calls	MetCredit	metcredit.com	2026-10	c
+4184801967	calls	MetCredit	agencerecouvrement.com	2026-11	c
+4184805873	calls	MetCredit	agencerecouvrement.com	2026-12	c
+4184805875	calls	MetCredit	metcredit.com	2026-09	c
+4184805892	calls	MetCredit	agencerecouvrement.com	2026-11	c
+4184805933	calls	MetCredit	agencerecouvrement.com	2026-12	c
+4184809098	calls	MetCredit	metcredit.com	2026-12	c
+4185790904	calls	MetCredit	agencerecouvrement.com	2026-11	c
+4185911793	calls	MetCredit	agencerecouvrement.com	2026-10	c
+4185911794	calls	MetCredit	metcredit.com	2026-12	c
+4186024565	calls	MetCredit	agencerecouvrement.com	2026-09	c
+4186024746	calls	MetCredit	agencerecouvrement.com	2026-12	c
+4186126525	calls	MetCredit	agencerecouvrement.com	2026-11	c
+4186153020	calls	MetCredit	metcredit.com	2026-12	c
 4186223343	calls	CAA-Quebec	caaquebec.com		m
+4186260516	calls	MetCredit	agencerecouvrement.com	2026-11	c
 4356377540	calls	Carbon School District	carbonschools.org		n
 4374765210	calls	CNIB Foundation	cnib.ca		d
 4375246872	calls	York University	yorku.ca		d
@@ -105,7 +220,134 @@
 4378376896	calls	CAMH Foundation	camh.ca		d
 4378869768	calls	Oxfam Canada	oxfam.ca		d
 4378880858	calls	Canadian Women's Foundation	canadianwomen.org		d
+4379000328	calls	MetCredit	metcredit.com	2026-11	c
+4379000330	calls	MetCredit	metcredit.com	2026-11	c
+4379000331	calls	MetCredit	metcredit.com	2026-10	c
+4379000332	calls	MetCredit	metcredit.com	2026-12	c
+4379000335	calls	MetCredit	agencerecouvrement.com	2026-12	c
+4379000336	calls	MetCredit	agencerecouvrement.com	2026-11	c
+4379000337	calls	MetCredit	agencerecouvrement.com	2026-10	c
+4379000338	calls	MetCredit	metcredit.com	2026-10	c
+4379000339	calls	MetCredit	agencerecouvrement.com	2026-10	c
+4379000340	calls	MetCredit	metcredit.com	2026-10	c
+4379000341	calls	MetCredit	agencerecouvrement.com	2026-12	c
+4379000343	calls	MetCredit	metcredit.com	2026-10	c
+4379000344	calls	MetCredit	metcredit.com	2026-12	c
+4379000345	calls	MetCredit	metcredit.com	2026-12	c
+4379000346	calls	MetCredit	metcredit.com	2026-10	c
+4379000347	calls	MetCredit	metcredit.com	2026-11	c
+4379000348	calls	MetCredit	metcredit.com	2026-11	c
+4379000351	calls	MetCredit	agencerecouvrement.com	2026-12	c
+4379000352	calls	MetCredit	metcredit.com	2026-11	c
+4379000353	calls	MetCredit	agencerecouvrement.com	2026-11	c
+4379000354	calls	MetCredit	metcredit.com	2026-12	c
+4379000356	calls	MetCredit	metcredit.com	2026-10	c
+4379000358	calls	MetCredit	agencerecouvrement.com	2026-12	c
+4379000359	calls	MetCredit	metcredit.com	2026-12	c
+4379000361	calls	MetCredit	metcredit.com	2026-11	c
+4379000365	calls	MetCredit	agencerecouvrement.com	2026-11	c
+4379000368	calls	MetCredit	metcredit.com	2026-11	c
+4379000369	calls	MetCredit	metcredit.com	2026-10	c
+4379000372	calls	MetCredit	agencerecouvrement.com	2026-10	c
+4379000373	calls	MetCredit	agencerecouvrement.com	2026-10	c
+4379000374	calls	MetCredit	metcredit.com	2026-10	c
+4379000375	calls	MetCredit	agencerecouvrement.com	2026-11	c
+4379000376	calls	MetCredit	metcredit.com	2026-12	c
+4379000377	calls	MetCredit	metcredit.com	2026-10	c
+4379000379	calls	MetCredit	agencerecouvrement.com	2026-11	c
+4379000380	calls	MetCredit	metcredit.com	2026-11	c
+4379000381	calls	MetCredit	metcredit.com	2026-09	c
+4379000384	calls	MetCredit	metcredit.com	2026-10	c
+4379000385	calls	MetCredit	agencerecouvrement.com	2026-11	c
+4379000386	calls	MetCredit	metcredit.com	2026-11	c
+4379000387	calls	MetCredit	metcredit.com	2026-11	c
+4379000388	calls	MetCredit	metcredit.com	2026-11	c
+4379000390	calls	MetCredit	agencerecouvrement.com	2026-11	c
+4379000391	calls	MetCredit	metcredit.com	2026-10	c
+4379000392	calls	MetCredit	metcredit.com	2026-12	c
+4379000393	calls	MetCredit	metcredit.com	2026-12	c
+4379000394	calls	MetCredit	metcredit.com	2026-10	c
+4379000395	calls	MetCredit	metcredit.com	2026-09	c
+4379000396	calls	MetCredit	metcredit.com	2026-10	c
+4379000397	calls	MetCredit	agencerecouvrement.com	2026-11	c
+4379000398	calls	MetCredit	metcredit.com	2026-10	c
+4379000399	calls	MetCredit	metcredit.com	2026-11	c
+4379000401	calls	MetCredit	metcredit.com	2026-09	c
+4379000402	calls	MetCredit	metcredit.com	2026-09	c
+4379000405	calls	MetCredit	metcredit.com	2026-12	c
+4382301356	calls	MetCredit	metcredit.com	2026-11	c
+4382301357	calls	MetCredit	metcredit.com	2026-11	c
+4382301358	calls	MetCredit	metcredit.com	2026-10	c
+4382301359	calls	MetCredit	agencerecouvrement.com	2026-12	c
+4382301364	calls	MetCredit	agencerecouvrement.com	2026-12	c
+4382301365	calls	MetCredit	metcredit.com	2026-11	c
+4382301366	calls	MetCredit	metcredit.com	2026-12	c
+4382301367	calls	MetCredit	agencerecouvrement.com	2026-11	c
+4382301368	calls	MetCredit	metcredit.com	2026-12	c
+4382301369	calls	MetCredit	agencerecouvrement.com	2026-12	c
+4382301370	calls	MetCredit	metcredit.com	2026-12	c
+4382301371	calls	MetCredit	agencerecouvrement.com	2026-11	c
+4382301372	calls	MetCredit	metcredit.com	2026-12	c
+4382301374	calls	MetCredit	metcredit.com	2026-11	c
+4382301375	calls	MetCredit	agencerecouvrement.com	2026-11	c
+4382301378	calls	MetCredit	agencerecouvrement.com	2026-11	c
+4382301384	calls	MetCredit	agencerecouvrement.com	2026-11	c
+4382301385	calls	MetCredit	agencerecouvrement.com	2026-11	c
+4382301388	calls	MetCredit	agencerecouvrement.com	2026-11	c
+4382301389	calls	MetCredit	metcredit.com	2026-12	c
+4382302001	calls	MetCredit	agencerecouvrement.com	2026-11	c
+4382302002	calls	MetCredit	metcredit.com	2026-12	c
+4382302003	calls	MetCredit	agencerecouvrement.com	2026-11	c
+4382302005	calls	MetCredit	metcredit.com	2026-12	c
+4382302006	calls	MetCredit	agencerecouvrement.com	2026-12	c
+4382302007	calls	MetCredit	metcredit.com	2026-12	c
+4382302008	calls	MetCredit	metcredit.com	2026-11	c
+4382302009	calls	MetCredit	metcredit.com	2026-10	c
+4382302010	calls	MetCredit	agencerecouvrement.com	2026-12	c
+4382302015	calls	MetCredit	metcredit.com	2026-10	c
+4382302016	calls	MetCredit	agencerecouvrement.com	2026-12	c
+4382302017	calls	MetCredit	metcredit.com	2026-12	c
+4382302018	calls	MetCredit	metcredit.com	2026-10	c
+4382302019	calls	MetCredit	metcredit.com	2026-11	c
+4382302022	calls	MetCredit	agencerecouvrement.com	2026-11	c
+4382302024	calls	MetCredit	metcredit.com	2026-12	c
+4382302025	calls	MetCredit	metcredit.com	2026-11	c
+4382302026	calls	MetCredit	agencerecouvrement.com	2026-12	c
+4382302027	calls	MetCredit	metcredit.com	2026-11	c
+4382302028	calls	MetCredit	metcredit.com	2026-10	c
+4382302031	calls	MetCredit	metcredit.com	2026-10	c
+4382302032	calls	MetCredit	metcredit.com	2026-12	c
+4382302034	calls	MetCredit	agencerecouvrement.com	2026-12	c
+4382302035	calls	MetCredit	agencerecouvrement.com	2026-09	c
+4382302036	calls	MetCredit	agencerecouvrement.com	2026-12	c
 4382381499	calls	Greenpeace Canada	greenpeace.org		d
+4382880535	calls	MetCredit	agencerecouvrement.com	2026-12	c
+4382893500	calls	MetCredit	agencerecouvrement.com	2026-11	c
+4382893501	calls	MetCredit	metcredit.com	2026-12	c
+4382893502	calls	MetCredit	metcredit.com	2026-12	c
+4382893503	calls	MetCredit	metcredit.com	2026-12	c
+4382893504	calls	MetCredit	agencerecouvrement.com	2026-12	c
+4382893505	calls	MetCredit	metcredit.com	2026-12	c
+4382893506	calls	MetCredit	metcredit.com	2026-11	c
+4382893507	calls	MetCredit	agencerecouvrement.com	2026-12	c
+4382893508	calls	MetCredit	metcredit.com	2026-11	c
+4382893509	calls	MetCredit	metcredit.com	2026-10	c
+4382893578	calls	MetCredit	agencerecouvrement.com	2026-12	c
+4382893579	calls	MetCredit	metcredit.com	2026-11	c
+4382893580	calls	MetCredit	metcredit.com	2026-12	c
+4382893581	calls	MetCredit	metcredit.com	2026-12	c
+4382893582	calls	MetCredit	agencerecouvrement.com	2026-12	c
+4382893583	calls	MetCredit	agencerecouvrement.com	2026-12	c
+4382893584	calls	MetCredit	metcredit.com	2026-11	c
+4382893585	calls	MetCredit	metcredit.com	2026-12	c
+4382893588	calls	MetCredit	metcredit.com	2026-12	c
+4382893589	calls	MetCredit	metcredit.com	2026-12	c
+4382893591	calls	MetCredit	metcredit.com	2026-12	c
+4382893592	calls	MetCredit	metcredit.com	2026-12	c
+4382893593	calls	MetCredit	agencerecouvrement.com	2026-12	c
+4382893597	calls	MetCredit	agencerecouvrement.com	2026-12	c
+4382893598	calls	MetCredit	metcredit.com	2026-11	c
+4382893599	calls	MetCredit	agencerecouvrement.com	2026-10	c
 4385442036	calls	CNIB Foundation	cnib.ca		d
 4385445298	calls	Doctors Without Borders Canada (MSF)	doctorswithoutborders.ca		d
 4386386455	calls	CAA-Quebec	caaquebec.com		m
@@ -113,8 +355,58 @@
 4388013028	calls	CNIB Foundation	cnib.ca		d
 4388997024	calls	Nature Conservancy, MSF	natureconservancy.ca		d
 4503281001	calls	CAA-Quebec	caaquebec.com		m
+4702061510	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+4702385937	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+4702484685	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+4702484686	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+4702484687	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+4702484891	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+4702539303	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+4702539524	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+4702983276	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+4702983278	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+4702983279	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+4702983280	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+4702983281	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+4702983995	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+4704288000	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+4704288001	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+4704288002	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+4704288003	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+4704288004	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+4704288005	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+4704288006	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+4704288007	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+4704288029	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+4704288160	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+4704288162	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+4706713604	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+4706713608	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+4706713858	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+4706713861	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+4706713862	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+4706715278	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+4706715279	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+4805426709	calls	Midland Credit Management	midlandcredit.com	2026-12	c
 5034448782	calls	Lewis & Clark College	college.lclark.edu		d
 5047846449	calls	LSU New Orleans	lsuneworleans.edu		d
+5062654722	calls	MetCredit	metcredit.com	2026-11	c
+5062654724	calls	MetCredit	metcredit.com	2026-12	c
+5062654735	calls	MetCredit	agencerecouvrement.com	2026-10	c
+5062654736	calls	MetCredit	metcredit.com	2026-12	c
+5062654737	calls	MetCredit	metcredit.com	2026-11	c
+5063000067	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5063000073	calls	MetCredit	agencerecouvrement.com	2026-11	c
+5063000076	calls	MetCredit	metcredit.com	2026-09	c
+5063000084	calls	MetCredit	metcredit.com	2026-11	c
+5063000086	calls	MetCredit	metcredit.com	2026-12	c
+5063000107	calls	MetCredit	metcredit.com	2026-12	c
+5063004126	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5063004127	calls	MetCredit	metcredit.com	2026-12	c
+5063004128	calls	MetCredit	agencerecouvrement.com	2026-11	c
+5063004130	calls	MetCredit	metcredit.com	2026-11	c
+5067770242	calls	MetCredit	metcredit.com	2026-12	c
+5093169420	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
 5132830920	calls	University of Cincinnati Foundation	alumni.uc.edu		d
 5142282802	calls	Doctors Without Borders Canada (MSF)	doctorswithoutborders.ca		d
 5142282803	calls	Doctors Without Borders Canada (MSF)	doctorswithoutborders.ca		d
@@ -124,6 +416,10 @@
 5142282842	calls	UNICEF Canada	unicef.ca		d
 5142282847	calls	Alzheimer Society of Canada	alzheimer.ca		d
 5142286628	calls	CAA-Quebec	caaquebec.com		m
+5143122106	calls	MetCredit	agencerecouvrement.com	2026-11	c
+5143122140	calls	MetCredit	agencerecouvrement.com	2026-11	c
+5143122147	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5143122186	calls	MetCredit	metcredit.com	2026-10	c
 5143160193	calls	UNICEF Canada	unicef.ca		d
 5143179847	calls	Heart & Stroke, Montreal Children's +1	heartandstroke.ca		d
 5143604329	calls	UNICEF Canada	unicef.ca		d
@@ -132,8 +428,56 @@
 5143948497	calls	National Bank	nbc.ca		
 5144180032	calls	Nature Conservancy, MSF	natureconservancy.ca		d
 5144373818	calls	Oxfam Canada	oxfam.ca		d
+5144481265	calls	MetCredit	metcredit.com	2026-12	c
+5144481271	calls	MetCredit	metcredit.com	2026-11	c
+5144481274	calls	MetCredit	metcredit.com	2026-11	c
+5144481275	calls	MetCredit	metcredit.com	2026-12	c
+5144481278	calls	MetCredit	agencerecouvrement.com	2026-11	c
+5144481279	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5144481285	calls	MetCredit	metcredit.com	2026-11	c
+5144481286	calls	MetCredit	agencerecouvrement.com	2026-11	c
+5144481299	calls	MetCredit	metcredit.com	2026-10	c
+5144481304	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5144481504	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5144481564	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5144489213	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5144489215	calls	MetCredit	metcredit.com	2026-12	c
 5144704757	calls	CAMH Foundation	camh.ca		d
+5146007242	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5146007964	calls	MetCredit	metcredit.com	2026-10	c
+5146130102	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5146130112	calls	MetCredit	metcredit.com	2026-12	c
+5146130164	calls	MetCredit	agencerecouvrement.com	2026-10	c
+5146131921	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5146131925	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5146876164	calls	MetCredit	agencerecouvrement.com	2026-11	c
+5146876165	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5147883674	calls	MetCredit	metcredit.com	2026-11	c
+5147883675	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5147883940	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5147884626	calls	MetCredit	agencerecouvrement.com	2026-11	c
+5147884628	calls	MetCredit	metcredit.com	2026-11	c
+5147884629	calls	MetCredit	metcredit.com	2026-11	c
+5147884630	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5147884922	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5147887629	calls	MetCredit	metcredit.com	2026-12	c
+5147887630	calls	MetCredit	metcredit.com	2026-12	c
+5147988825	calls	MetCredit	agencerecouvrement.com	2026-11	c
+5147988826	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5147988827	calls	MetCredit	agencerecouvrement.com	2026-11	c
+5147988829	calls	MetCredit	metcredit.com	2026-10	c
+5147988830	calls	MetCredit	metcredit.com	2026-10	c
+5147988831	calls	MetCredit	metcredit.com	2026-12	c
+5147988832	calls	MetCredit	agencerecouvrement.com	2026-11	c
+5147988833	calls	MetCredit	metcredit.com	2026-12	c
 5148717174	calls	National Bank	nbc.ca		
+5148780094	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5148780799	calls	MetCredit	metcredit.com	2026-12	c
+5148783515	calls	MetCredit	metcredit.com	2026-11	c
+5148789085	calls	MetCredit	metcredit.com	2026-10	c
+5148789444	calls	MetCredit	metcredit.com	2026-10	c
+5148789572	calls	MetCredit	metcredit.com	2026-11	c
+5148789907	calls	MetCredit	agencerecouvrement.com	2026-10	c
 5149080039	calls	Greenpeace Canada	greenpeace.org		d
 5149080043	calls	UNICEF Canada	unicef.ca		d
 5152712129	calls	Drake University	drake.edu		d
@@ -143,6 +487,11 @@
 5197567050	never	Brantford Police Service	globalnews.ca	2025-09	
 5198241212	never	Guelph Police Service	globalnews.ca	2021-02	
 5207984152	calls	U.S. Census Bureau	census.gov		s
+5405460131	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+5405460395	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+5405460397	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+5405460589	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+5405460824	calls	Midland Credit Management	midlandcredit.com	2026-12	c
 5484815133	calls	WRHN Foundation	wrhnf.ca		d
 5484836504	calls	WRHN Foundation	wrhnf.ca		d
 5484845591	calls	WRHN Foundation	wrhnf.ca		d
@@ -153,21 +502,289 @@
 5487613935	calls	WRHN Foundation	wrhnf.ca		d
 5489012155	calls	WRHN Foundation	wrhnf.ca		d
 5489180531	calls	WRHN Foundation	wrhnf.ca		d
+5734323029	calls	Automated Collection Services	automatedcollections.com	2026-12	c
 5738840152	calls	Missouri health survey	health.mo.gov		s
+5792670717	calls	MetCredit	metcredit.com	2026-12	c
+5792670727	calls	MetCredit	metcredit.com	2026-12	c
+5792670737	calls	MetCredit	metcredit.com	2026-11	c
+5792670741	calls	MetCredit	agencerecouvrement.com	2026-11	c
+5792670742	calls	MetCredit	metcredit.com	2026-12	c
+5792670744	calls	MetCredit	agencerecouvrement.com	2026-11	c
+5792670745	calls	MetCredit	metcredit.com	2026-10	c
+5792670746	calls	MetCredit	metcredit.com	2026-09	c
+5792670748	calls	MetCredit	metcredit.com	2026-12	c
+5792670749	calls	MetCredit	agencerecouvrement.com	2026-11	c
+5792670750	calls	MetCredit	metcredit.com	2026-11	c
+5792670751	calls	MetCredit	metcredit.com	2026-10	c
+5792670752	calls	MetCredit	metcredit.com	2026-11	c
+5792670753	calls	MetCredit	agencerecouvrement.com	2026-11	c
+5792670754	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5792670755	calls	MetCredit	metcredit.com	2026-11	c
+5792670756	calls	MetCredit	metcredit.com	2026-12	c
+5792670757	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5792670758	calls	MetCredit	agencerecouvrement.com	2026-11	c
+5792670759	calls	MetCredit	metcredit.com	2026-10	c
 5793786279	calls	CAA-Quebec	caaquebec.com		m
+5802041581	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+5802463255	calls	Automated Collection Services	automatedcollections.com	2026-12	c
 5813330068	calls	CAA-Quebec	caaquebec.com		m
 5817056997	calls	CNIB Foundation	cnib.ca		d
+5872094801	calls	Calgary Housing survey (Leger)	calgaryhousingcompany.org	2026-12	s
+5872192105	calls	MetCredit	agencerecouvrement.com	2026-11	c
+5873163319	calls	MetCredit	metcredit.com	2026-11	c
+5873163325	calls	MetCredit	agencerecouvrement.com	2026-11	c
+5873163326	calls	MetCredit	agencerecouvrement.com	2026-11	c
+5873163388	calls	MetCredit	agencerecouvrement.com	2026-11	c
+5873163390	calls	MetCredit	agencerecouvrement.com	2026-10	c
+5873163391	calls	MetCredit	agencerecouvrement.com	2026-11	c
+5873163392	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5873163395	calls	MetCredit	metcredit.com	2026-10	c
+5873163396	calls	MetCredit	agencerecouvrement.com	2026-11	c
+5873163398	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5873163402	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5873163403	calls	MetCredit	agencerecouvrement.com	2026-10	c
+5873163404	calls	MetCredit	agencerecouvrement.com	2026-10	c
+5873163405	calls	MetCredit	metcredit.com	2026-12	c
+5873163406	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5873163407	calls	MetCredit	metcredit.com	2026-12	c
+5873163414	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5873163415	calls	MetCredit	metcredit.com	2026-09	c
+5873163416	calls	MetCredit	metcredit.com	2026-12	c
+5873163417	calls	MetCredit	agencerecouvrement.com	2026-10	c
+5873163425	calls	MetCredit	agencerecouvrement.com	2026-11	c
+5873163426	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5873163428	calls	MetCredit	metcredit.com	2026-11	c
+5873163429	calls	MetCredit	metcredit.com	2026-10	c
+5873163432	calls	MetCredit	agencerecouvrement.com	2026-10	c
+5873163433	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5873163435	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5873163436	calls	MetCredit	agencerecouvrement.com	2026-11	c
+5873163437	calls	MetCredit	metcredit.com	2026-12	c
+5873163438	calls	MetCredit	metcredit.com	2026-10	c
+5873163439	calls	MetCredit	agencerecouvrement.com	2026-11	c
+5873163440	calls	MetCredit	metcredit.com	2026-10	c
+5873163441	calls	MetCredit	metcredit.com	2026-11	c
+5873163444	calls	MetCredit	metcredit.com	2026-10	c
+5873163445	calls	MetCredit	metcredit.com	2026-12	c
+5873163581	calls	MetCredit	agencerecouvrement.com	2026-11	c
+5873163583	calls	MetCredit	agencerecouvrement.com	2026-10	c
+5873163630	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5873163637	calls	MetCredit	agencerecouvrement.com	2026-10	c
+5873163795	calls	MetCredit	agencerecouvrement.com	2026-11	c
+5873164591	calls	MetCredit	metcredit.com	2026-10	c
+5873164592	calls	MetCredit	metcredit.com	2026-10	c
+5873164594	calls	MetCredit	agencerecouvrement.com	2026-10	c
+5873172961	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5873175328	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5873180136	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5873180138	calls	MetCredit	metcredit.com	2026-11	c
+5873180142	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5873180147	calls	MetCredit	metcredit.com	2026-10	c
+5873180148	calls	MetCredit	metcredit.com	2026-12	c
+5873185592	calls	MetCredit	agencerecouvrement.com	2026-10	c
+5873192072	calls	MetCredit	agencerecouvrement.com	2026-11	c
+5873192087	calls	MetCredit	metcredit.com	2026-11	c
+5873192093	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5873192096	calls	MetCredit	metcredit.com	2026-10	c
+5873192097	calls	MetCredit	agencerecouvrement.com	2026-10	c
+5873192099	calls	MetCredit	metcredit.com	2026-09	c
+5873192100	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5873192102	calls	MetCredit	metcredit.com	2026-10	c
+5873192103	calls	MetCredit	agencerecouvrement.com	2026-11	c
+5873192104	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5873192106	calls	MetCredit	metcredit.com	2026-12	c
+5873192114	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5873192116	calls	MetCredit	metcredit.com	2026-10	c
+5873192118	calls	MetCredit	metcredit.com	2026-10	c
+5873192121	calls	MetCredit	agencerecouvrement.com	2026-11	c
+5873192122	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5873192124	calls	MetCredit	agencerecouvrement.com	2026-11	c
+5873192125	calls	MetCredit	metcredit.com	2026-12	c
+5873192129	calls	MetCredit	metcredit.com	2026-11	c
+5873192131	calls	MetCredit	metcredit.com	2026-11	c
+5873192132	calls	MetCredit	metcredit.com	2026-10	c
+5873192133	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5873192134	calls	MetCredit	metcredit.com	2026-12	c
+5873192135	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5873192136	calls	MetCredit	metcredit.com	2026-11	c
+5873192137	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5873192138	calls	MetCredit	metcredit.com	2026-12	c
+5873192139	calls	MetCredit	metcredit.com	2026-12	c
+5873192140	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5873192141	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5873192142	calls	MetCredit	agencerecouvrement.com	2026-11	c
+5873192143	calls	MetCredit	agencerecouvrement.com	2026-11	c
+5873192144	calls	MetCredit	metcredit.com	2026-10	c
+5873192145	calls	MetCredit	metcredit.com	2026-09	c
+5873192146	calls	MetCredit	metcredit.com	2026-11	c
+5873192147	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5873192149	calls	MetCredit	metcredit.com	2026-10	c
+5873192150	calls	MetCredit	agencerecouvrement.com	2026-11	c
+5873192153	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5873192154	calls	MetCredit	metcredit.com	2026-10	c
+5873192155	calls	MetCredit	metcredit.com	2026-11	c
+5873192156	calls	MetCredit	metcredit.com	2026-12	c
+5873192157	calls	MetCredit	metcredit.com	2026-09	c
+5873192158	calls	MetCredit	metcredit.com	2026-11	c
+5873192159	calls	MetCredit	metcredit.com	2026-12	c
+5873192160	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5873192161	calls	MetCredit	agencerecouvrement.com	2026-11	c
+5873192214	calls	MetCredit	metcredit.com	2026-11	c
+5873192215	calls	MetCredit	agencerecouvrement.com	2026-11	c
+5873192216	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5873192217	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5873192218	calls	MetCredit	agencerecouvrement.com	2026-10	c
+5873192223	calls	MetCredit	metcredit.com	2026-12	c
 5873281148	calls	CNIB Foundation	cnib.ca		d
+5873286499	calls	MetCredit	metcredit.com	2026-10	c
+5873286502	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5873286503	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5873286505	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5873286507	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5873286509	calls	MetCredit	metcredit.com	2026-12	c
+5873286515	calls	MetCredit	metcredit.com	2026-12	c
+5873286516	calls	MetCredit	agencerecouvrement.com	2026-11	c
+5873286517	calls	MetCredit	agencerecouvrement.com	2026-10	c
+5873286522	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5873286525	calls	MetCredit	metcredit.com	2026-11	c
+5873286526	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5873286527	calls	MetCredit	metcredit.com	2026-12	c
+5873286528	calls	MetCredit	metcredit.com	2026-10	c
+5873286529	calls	MetCredit	metcredit.com	2026-12	c
+5873286530	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5873286531	calls	MetCredit	agencerecouvrement.com	2026-11	c
+5873286532	calls	MetCredit	metcredit.com	2026-10	c
+5873286534	calls	MetCredit	metcredit.com	2026-10	c
+5873286535	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5873286537	calls	MetCredit	metcredit.com	2026-11	c
+5873286539	calls	MetCredit	metcredit.com	2026-11	c
+5873286540	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5873286541	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5873286543	calls	MetCredit	agencerecouvrement.com	2026-11	c
+5873286544	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5873286545	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5873286546	calls	MetCredit	metcredit.com	2026-10	c
+5873286547	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5873286548	calls	MetCredit	agencerecouvrement.com	2026-11	c
+5873286549	calls	MetCredit	metcredit.com	2026-12	c
+5873286550	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5873286551	calls	MetCredit	metcredit.com	2026-12	c
+5873286554	calls	MetCredit	metcredit.com	2026-10	c
+5873286556	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5873286562	calls	MetCredit	metcredit.com	2026-12	c
+5873286564	calls	MetCredit	metcredit.com	2026-09	c
+5873286566	calls	MetCredit	metcredit.com	2026-11	c
+5873286572	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5873286574	calls	MetCredit	metcredit.com	2026-10	c
+5873286577	calls	MetCredit	agencerecouvrement.com	2026-10	c
+5873286578	calls	MetCredit	agencerecouvrement.com	2026-10	c
+5873286581	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5873286582	calls	MetCredit	agencerecouvrement.com	2026-10	c
+5873286583	calls	MetCredit	metcredit.com	2026-11	c
+5873286586	calls	MetCredit	metcredit.com	2026-09	c
+5873286587	calls	MetCredit	agencerecouvrement.com	2026-11	c
+5873286589	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5873286590	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5873286591	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5873286592	calls	MetCredit	metcredit.com	2026-10	c
+5873286594	calls	MetCredit	metcredit.com	2026-10	c
+5873286596	calls	MetCredit	metcredit.com	2026-11	c
+5873286598	calls	MetCredit	metcredit.com	2026-12	c
+5873286599	calls	MetCredit	metcredit.com	2026-12	c
+5873286601	calls	MetCredit	agencerecouvrement.com	2026-11	c
+5873286602	calls	MetCredit	metcredit.com	2026-12	c
+5873286604	calls	MetCredit	agencerecouvrement.com	2026-11	c
+5873286605	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5873286607	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5873286608	calls	MetCredit	metcredit.com	2026-12	c
+5873286609	calls	MetCredit	agencerecouvrement.com	2026-10	c
+5873286610	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5873286612	calls	MetCredit	agencerecouvrement.com	2026-11	c
+5873286614	calls	MetCredit	agencerecouvrement.com	2026-11	c
+5873286615	calls	MetCredit	metcredit.com	2026-10	c
+5873286618	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5873286619	calls	MetCredit	agencerecouvrement.com	2026-10	c
+5873286620	calls	MetCredit	metcredit.com	2026-10	c
+5873286622	calls	MetCredit	metcredit.com	2026-12	c
+5873286623	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5873286624	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5873286625	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5873286626	calls	MetCredit	metcredit.com	2026-10	c
+5873286632	calls	MetCredit	metcredit.com	2026-10	c
+5873286634	calls	MetCredit	metcredit.com	2026-09	c
+5873286635	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5873286638	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5873286639	calls	MetCredit	metcredit.com	2026-12	c
+5873286640	calls	MetCredit	metcredit.com	2026-10	c
 5873289306	calls	Oxfam Canada	oxfam.ca		d
+5874023751	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5874096477	calls	MetCredit	agencerecouvrement.com	2026-11	c
+5874096575	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5874096581	calls	MetCredit	metcredit.com	2026-10	c
+5874096586	calls	MetCredit	metcredit.com	2026-11	c
+5874096601	calls	MetCredit	metcredit.com	2026-12	c
+5874096633	calls	MetCredit	metcredit.com	2026-12	c
+5874096657	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5874096675	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5874096677	calls	MetCredit	agencerecouvrement.com	2026-10	c
+5874096679	calls	MetCredit	metcredit.com	2026-12	c
+5874096681	calls	MetCredit	agencerecouvrement.com	2026-11	c
+5874160994	calls	Affinity Credit	affinitycredit.ca	2026-09	c
+5874161004	calls	Affinity Credit	affinitycredit.ca	2026-09	c
+5874161006	calls	Affinity Credit	affinitycredit.ca	2026-12	c
+5874163457	calls	Affinity Credit	affinitycredit.ca	2026-11	c
 5874410674	calls	Alzheimer Society of Canada	alzheimer.ca		d
 5874873190	calls	CNIB Foundation	cnib.ca		d
+5874891490	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5874891491	calls	MetCredit	metcredit.com	2026-11	c
+5874891492	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5874891493	calls	MetCredit	metcredit.com	2026-11	c
+5874891494	calls	MetCredit	agencerecouvrement.com	2026-09	c
+5874891495	calls	MetCredit	agencerecouvrement.com	2026-09	c
+5874891496	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5874891497	calls	MetCredit	agencerecouvrement.com	2026-11	c
+5874891498	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5874891499	calls	MetCredit	agencerecouvrement.com	2026-11	c
+5875430617	calls	MetCredit	agencerecouvrement.com	2026-12	c
+5875430623	calls	MetCredit	agencerecouvrement.com	2026-11	c
+5875430624	calls	MetCredit	metcredit.com	2026-11	c
+5875430625	calls	MetCredit	metcredit.com	2026-12	c
+5875430626	calls	MetCredit	agencerecouvrement.com	2026-11	c
+5875430627	calls	MetCredit	agencerecouvrement.com	2026-11	c
+5875430628	calls	MetCredit	agencerecouvrement.com	2026-11	c
+5875430629	calls	MetCredit	metcredit.com	2026-10	c
+5875430630	calls	MetCredit	metcredit.com	2026-11	c
+5875430632	calls	MetCredit	agencerecouvrement.com	2026-11	c
+5875430636	calls	MetCredit	metcredit.com	2026-12	c
+5875430709	calls	MetCredit	metcredit.com	2026-11	c
+5875430710	calls	MetCredit	agencerecouvrement.com	2026-11	c
+5875430713	calls	MetCredit	metcredit.com	2026-10	c
+5876510237	calls	MetCredit	metcredit.com	2026-10	c
+5877353450	calls	Affinity Credit	affinitycredit.ca	2026-11	c
 5877828257	calls	CAMH Foundation	camh.ca		d
+5878802016	calls	MetCredit	metcredit.com	2026-11	c
 5878850396	calls	Toronto Humane Society	torontohumanesociety.com		d
 5878850615	calls	Toronto Humane Society	torontohumanesociety.com		d
 5878850668	calls	Toronto Humane Society	torontohumanesociety.com		d
 5878850671	calls	Toronto Humane Society	torontohumanesociety.com		d
+6022623232	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+6022623240	calls	Midland Credit Management	midlandcredit.com	2026-12	c
 6033970660	calls	UNH Survey Center	cola.unh.edu		s
 6042391442	calls	Oxfam Canada	oxfam.ca		d
+6042820617	calls	MetCredit	metcredit.com	2026-10	c
+6042820619	calls	MetCredit	metcredit.com	2026-11	c
+6042820620	calls	MetCredit	metcredit.com	2026-12	c
+6042820621	calls	MetCredit	agencerecouvrement.com	2026-12	c
+6042823650	calls	MetCredit	agencerecouvrement.com	2026-11	c
+6042823651	calls	MetCredit	metcredit.com	2026-10	c
+6042823652	calls	MetCredit	metcredit.com	2026-12	c
+6042823653	calls	MetCredit	metcredit.com	2026-10	c
+6042823654	calls	MetCredit	agencerecouvrement.com	2026-11	c
+6042823655	calls	MetCredit	metcredit.com	2026-11	c
+6042823656	calls	MetCredit	metcredit.com	2026-10	c
+6042823657	calls	MetCredit	metcredit.com	2026-12	c
+6042823658	calls	MetCredit	metcredit.com	2026-09	c
+6042823659	calls	MetCredit	agencerecouvrement.com	2026-12	c
 6043369926	line	China Consulate General Vancouver	vancouver.china-consulate.gov.cn		
 6043431013	calls	Nature Conservancy of Canada	natureconservancy.ca		d
 6044241017	line	Leger	leger360.com		
@@ -176,6 +793,14 @@
 6045519626	line	Consulate General of India Vancouver	cgivancouver.gov.in		
 6045873936	line	Fraser Health	bccdc.ca		
 6045990502	copied	Surrey Police Service	surreypolice.ca	2025-08	
+6046291090	calls	MetCredit	agencerecouvrement.com	2026-12	c
+6046291130	calls	MetCredit	metcredit.com	2026-10	c
+6046291131	calls	MetCredit	metcredit.com	2026-10	c
+6046291132	calls	MetCredit	agencerecouvrement.com	2026-11	c
+6046390578	calls	MetCredit	metcredit.com	2026-11	c
+6046390579	calls	MetCredit	metcredit.com	2026-10	c
+6046390580	calls	MetCredit	metcredit.com	2026-10	c
+6046390581	calls	MetCredit	metcredit.com	2026-10	c
 6046469999	copied	Burnaby RCMP	rcmp.ca	2025-09	
 6046628811	line	Consulate General of India Vancouver	cgivancouver.gov.in		
 6046748471	calls	UNICEF, MSF	unicef.ca		d
@@ -185,6 +810,13 @@
 6046749757	calls	CARE, ALS	care.ca		d
 6046749758	calls	Heart & Stroke, Health Coalition	heartandstroke.ca		d
 6046753900	line	Vancouver Coastal Health	bccdc.ca		
+6046840515	calls	MetCredit	agencerecouvrement.com	2026-11	c
+6046840558	calls	MetCredit	metcredit.com	2026-12	c
+6046845449	calls	MetCredit	agencerecouvrement.com	2026-10	c
+6046848978	calls	MetCredit	metcredit.com	2026-10	c
+6046963030	calls	MetCredit	metcredit.com	2026-11	c
+6046963031	calls	MetCredit	metcredit.com	2026-12	c
+6046963032	calls	MetCredit	agencerecouvrement.com	2026-11	c
 6047072400	line	BC Centre for Disease Control	bccdc.ca		
 6047173321	never	Vancouver Police Department	vpd.ca	2019-10	
 6048003731	calls	Nature Conservancy of Canada	natureconservancy.ca		d
@@ -194,6 +826,7 @@
 6049451550	line	Coquitlam RCMP	rcmp.ca		
 6049464411	copied	Delta Police	deltapolice.ca	2025-03	
 6049495000	copied	Coquitlam RCMP	rcmp.ca	2025-09	
+6062038126	calls	Automated Collection Services	automatedcollections.com	2026-12	c
 6072743444	calls	Ithaca College	ithaca.edu		d
 6077774141	calls	Binghamton University	binghamton.edu		d
 6077776209	calls	Binghamton University	binghamton.edu		d
@@ -204,14 +837,511 @@
 6139036260	calls	UNICEF, CARE	unicef.ca		d
 6139037440	calls	Amnesty International Canada	amnesty.ca		d
 6139166162	calls	Amnesty International Canada	amnesty.ca		d
+6153616997	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6153618158	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6153618809	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6153657257	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6153657258	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6153657264	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6153657265	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6153657266	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6153657268	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6153657269	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6153665427	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154374773	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154671812	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154671813	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154671814	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154671815	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154671816	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154671817	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154671818	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154671819	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154671820	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154671821	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154671822	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154671823	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692612	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692613	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692614	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692615	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692616	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692617	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692618	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692619	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692620	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692621	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692622	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692623	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692624	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692625	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692626	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692627	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692628	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692629	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692630	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692631	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692632	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692633	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692634	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692635	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692636	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692638	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692639	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692640	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692641	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692642	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692643	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692644	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692645	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692646	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692647	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692648	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692649	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692650	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692651	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692652	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692653	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692654	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692655	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692656	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692657	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692658	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692659	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692660	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692661	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692662	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692663	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692664	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692665	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692666	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692667	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692668	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692669	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692670	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692671	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692672	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692673	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692674	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692675	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692676	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692677	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692678	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692679	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692680	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692681	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692682	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692683	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692684	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692685	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692686	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692687	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692688	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692689	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692690	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692691	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692692	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692693	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692694	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692695	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692696	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692697	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692698	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692699	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692700	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692701	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692702	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692703	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692704	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692705	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692706	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692707	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692708	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692709	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692710	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692711	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692712	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692713	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692714	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692715	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692716	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692717	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692718	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692719	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692720	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692721	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692722	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692723	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692724	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692725	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692726	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692727	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692728	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692729	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692730	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692731	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692732	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692733	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692734	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692735	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692736	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692737	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692738	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692739	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692740	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692741	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692742	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692743	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692744	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692745	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692746	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692747	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692748	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692749	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692750	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692751	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692752	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692753	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692754	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692755	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692756	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692757	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692758	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692759	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692760	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692761	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692762	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692763	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692764	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692765	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692766	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692767	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692768	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692769	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692770	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692771	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692772	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692773	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692774	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692775	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692776	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692777	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692778	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692779	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692780	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692781	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692782	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692783	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692784	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692785	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692786	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692787	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692788	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692789	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692790	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692791	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692792	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692793	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692794	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692795	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692796	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692797	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692798	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692799	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692802	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692803	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692804	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692806	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692808	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6154692809	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901603	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901605	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901607	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901608	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901611	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901612	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901613	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901614	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901617	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901620	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901621	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901622	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901623	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901624	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901625	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901626	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901627	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901628	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901629	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901630	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901631	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901632	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901633	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901634	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901635	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901636	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901637	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901638	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901639	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901640	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901641	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901642	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901643	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901644	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901645	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901646	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901647	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901648	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901649	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901650	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901651	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901652	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901653	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901654	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901655	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901656	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901657	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901658	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901659	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901661	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901663	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901664	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901666	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901673	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901677	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901684	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901686	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901687	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901688	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901689	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901690	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901691	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901692	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901693	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901694	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901695	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901696	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901697	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901698	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901699	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901800	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901801	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901802	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901803	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901804	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901805	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901806	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901807	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901808	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901809	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901818	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901819	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901825	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901828	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901829	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901830	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901831	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901832	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901833	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901834	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901835	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901836	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901837	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901838	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901839	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901840	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901841	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901842	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901843	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901844	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901845	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901846	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901847	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901848	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901849	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901850	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901851	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901852	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901853	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901854	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901855	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901856	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901857	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901858	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901859	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901860	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901861	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901862	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901863	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901864	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901865	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901866	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901867	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901868	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901869	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901870	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901871	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901872	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901873	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901874	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901875	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901876	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901877	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901878	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901879	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901880	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901885	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901886	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901888	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901890	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901892	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901893	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901895	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6156901897	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6157240045	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6158440163	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6158440164	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6158440170	calls	Automated Collection Services	automatedcollections.com	2026-12	c
 6173538761	calls	Boston University	bu.edu		d
 6175522015	calls	Boston College	bc.edu		d
+6182664897	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6193543046	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+6233529401	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+6233529402	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+6233529406	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+6234627104	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+6234627106	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+6234627107	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+6292035503	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035504	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035505	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035506	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035507	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035508	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035509	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035510	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035511	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035512	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035513	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035514	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035515	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035516	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035517	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035518	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035519	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035520	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035521	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035522	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035523	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035524	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035525	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035526	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035527	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035528	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035529	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035530	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035531	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035532	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035533	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035534	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035535	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035536	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035537	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035538	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035539	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035540	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035541	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035542	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035543	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035544	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035545	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035546	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035547	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035548	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035549	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035550	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035551	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035552	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035553	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035554	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035555	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035556	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035557	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035558	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035559	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035560	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035561	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035562	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035563	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035564	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035565	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035566	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035567	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035568	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035569	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035570	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035571	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035572	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035573	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035574	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035575	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035576	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035577	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035578	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035579	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035580	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035581	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035582	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035583	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035584	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035585	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035586	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035587	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035588	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035589	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035591	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035592	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035593	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035594	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035595	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035596	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035597	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292035599	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6292069719	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+6472451041	calls	MetCredit	agencerecouvrement.com	2026-10	c
+6472451042	calls	MetCredit	metcredit.com	2026-12	c
+6472451043	calls	MetCredit	metcredit.com	2026-10	c
+6472451044	calls	MetCredit	metcredit.com	2026-10	c
+6472451045	calls	MetCredit	metcredit.com	2026-11	c
+6472451046	calls	MetCredit	metcredit.com	2026-10	c
+6472451047	calls	MetCredit	metcredit.com	2026-12	c
+6472451048	calls	MetCredit	metcredit.com	2026-12	c
+6472451055	calls	MetCredit	metcredit.com	2026-11	c
+6472451056	calls	MetCredit	agencerecouvrement.com	2026-12	c
+6472451057	calls	MetCredit	agencerecouvrement.com	2026-11	c
+6472451061	calls	MetCredit	metcredit.com	2026-11	c
+6472455597	calls	MetCredit	metcredit.com	2026-11	c
+6472455598	calls	MetCredit	agencerecouvrement.com	2026-11	c
+6472455599	calls	MetCredit	metcredit.com	2026-12	c
+6472455600	calls	MetCredit	metcredit.com	2026-11	c
 6472580038	calls	Sunnybrook Foundation	sunnybrook.ca		d
 6472580120	calls	Greenpeace Canada	greenpeace.org		d
 6472580123	calls	UNICEF Canada	unicef.ca		d
 6472654692	calls	Toronto Humane Society	torontohumanesociety.com		d
 6472654695	calls	Toronto Humane Society	torontohumanesociety.com		d
 6472654723	calls	Toronto Humane Society	torontohumanesociety.com		d
+6473176683	calls	MetCredit	metcredit.com	2026-12	c
+6473177147	calls	MetCredit	metcredit.com	2026-12	c
+6473459417	calls	MetCredit	agencerecouvrement.com	2026-11	c
+6473505975	calls	MetCredit	metcredit.com	2026-11	c
+6473519026	calls	MetCredit	agencerecouvrement.com	2026-12	c
+6473618352	calls	MetCredit	agencerecouvrement.com	2026-10	c
+6473618593	calls	MetCredit	metcredit.com	2026-10	c
+6473618628	calls	MetCredit	agencerecouvrement.com	2026-12	c
+6474278032	calls	MetCredit	agencerecouvrement.com	2026-10	c
+6474279803	calls	MetCredit	metcredit.com	2026-12	c
+6474287523	calls	MetCredit	metcredit.com	2026-11	c
+6474301080	calls	MetCredit	metcredit.com	2026-10	c
 6474754715	calls	Heart & Stroke	heartandstroke.ca		d
 6474770770	calls	Toronto Humane Society	torontohumanesociety.com		d
 6474771471	calls	UNICEF Canada	unicef.ca		d
@@ -220,8 +1350,78 @@
 6474830125	calls	Toronto Humane Society	torontohumanesociety.com		d
 6474831187	calls	Sunnybrook Foundation	sunnybrook.ca		d
 6474831188	calls	UNICEF Canada	unicef.ca		d
+6474909021	calls	MetCredit	metcredit.com	2026-10	c
+6474909025	calls	MetCredit	metcredit.com	2026-11	c
+6474938939	calls	MetCredit	agencerecouvrement.com	2026-10	c
+6474938954	calls	MetCredit	agencerecouvrement.com	2026-11	c
+6474940198	calls	MetCredit	metcredit.com	2026-10	c
+6474940431	calls	MetCredit	metcredit.com	2026-11	c
+6474943192	calls	MetCredit	metcredit.com	2026-11	c
+6474943301	calls	MetCredit	agencerecouvrement.com	2026-12	c
+6474943377	calls	MetCredit	metcredit.com	2026-11	c
+6474943808	calls	MetCredit	metcredit.com	2026-10	c
+6474944324	calls	MetCredit	agencerecouvrement.com	2026-12	c
+6474947750	calls	MetCredit	metcredit.com	2026-11	c
+6474947804	calls	MetCredit	agencerecouvrement.com	2026-11	c
+6474947834	calls	MetCredit	agencerecouvrement.com	2026-12	c
+6474994793	calls	MetCredit	metcredit.com	2026-10	c
+6474994864	calls	MetCredit	metcredit.com	2026-12	c
+6474996760	calls	MetCredit	agencerecouvrement.com	2026-12	c
+6474998103	calls	MetCredit	agencerecouvrement.com	2026-12	c
+6474998123	calls	MetCredit	agencerecouvrement.com	2026-11	c
+6474998162	calls	MetCredit	metcredit.com	2026-11	c
+6474998185	calls	MetCredit	agencerecouvrement.com	2026-11	c
+6475033775	calls	MetCredit	agencerecouvrement.com	2026-12	c
+6475033778	calls	MetCredit	metcredit.com	2026-11	c
+6475033780	calls	MetCredit	agencerecouvrement.com	2026-12	c
+6475573554	calls	MetCredit	agencerecouvrement.com	2026-10	c
+6475573693	calls	MetCredit	metcredit.com	2026-11	c
+6475604081	calls	MetCredit	agencerecouvrement.com	2026-11	c
+6475604708	calls	MetCredit	agencerecouvrement.com	2026-12	c
 6476921116	calls	CNIB Foundation	cnib.ca		d
+6476939133	calls	MetCredit	metcredit.com	2026-10	c
+6476939169	calls	MetCredit	agencerecouvrement.com	2026-12	c
+6476946051	calls	MetCredit	metcredit.com	2026-12	c
+6476946076	calls	MetCredit	metcredit.com	2026-11	c
 6476997359	calls	Toronto Humane Society	torontohumanesociety.com		d
+6477155603	calls	MetCredit	agencerecouvrement.com	2026-10	c
+6477156060	calls	MetCredit	metcredit.com	2026-12	c
+6477156061	calls	MetCredit	metcredit.com	2026-09	c
+6477156062	calls	MetCredit	metcredit.com	2026-10	c
+6477156063	calls	MetCredit	metcredit.com	2026-11	c
+6477156064	calls	MetCredit	agencerecouvrement.com	2026-11	c
+6477156065	calls	MetCredit	metcredit.com	2026-10	c
+6477156066	calls	MetCredit	agencerecouvrement.com	2026-12	c
+6477156067	calls	MetCredit	metcredit.com	2026-10	c
+6477156068	calls	MetCredit	agencerecouvrement.com	2026-12	c
+6477156069	calls	MetCredit	agencerecouvrement.com	2026-12	c
+6477156070	calls	MetCredit	agencerecouvrement.com	2026-11	c
+6477156071	calls	MetCredit	metcredit.com	2026-11	c
+6477156072	calls	MetCredit	agencerecouvrement.com	2026-11	c
+6477156073	calls	MetCredit	agencerecouvrement.com	2026-11	c
+6477156074	calls	MetCredit	metcredit.com	2026-11	c
+6477159370	calls	MetCredit	agencerecouvrement.com	2026-11	c
+6477159371	calls	MetCredit	agencerecouvrement.com	2026-11	c
+6477159372	calls	MetCredit	metcredit.com	2026-12	c
+6477159373	calls	MetCredit	agencerecouvrement.com	2026-12	c
+6477159374	calls	MetCredit	agencerecouvrement.com	2026-11	c
+6477159375	calls	MetCredit	metcredit.com	2026-11	c
+6477159376	calls	MetCredit	agencerecouvrement.com	2026-12	c
+6477159377	calls	MetCredit	agencerecouvrement.com	2026-11	c
+6477159378	calls	MetCredit	agencerecouvrement.com	2026-11	c
+6477159379	calls	MetCredit	metcredit.com	2026-11	c
+6477225285	calls	MetCredit	agencerecouvrement.com	2026-12	c
+6477225368	calls	MetCredit	metcredit.com	2026-09	c
+6477225396	calls	MetCredit	agencerecouvrement.com	2026-12	c
+6477225417	calls	MetCredit	agencerecouvrement.com	2026-09	c
+6477226257	calls	MetCredit	metcredit.com	2026-12	c
+6477229382	calls	MetCredit	agencerecouvrement.com	2026-11	c
+6477229384	calls	MetCredit	metcredit.com	2026-11	c
+6477229431	calls	MetCredit	agencerecouvrement.com	2026-09	c
+6477229514	calls	MetCredit	agencerecouvrement.com	2026-11	c
+6477229516	calls	MetCredit	metcredit.com	2026-11	c
+6477229528	calls	MetCredit	agencerecouvrement.com	2026-11	c
+6477229538	calls	MetCredit	metcredit.com	2026-12	c
 6477760186	calls	Doctors Without Borders Canada (MSF)	doctorswithoutborders.ca		d
 6477760218	calls	Doctors Without Borders Canada (MSF)	doctorswithoutborders.ca		d
 6477760227	calls	CAMH Foundation	camh.ca		d
@@ -260,10 +1460,127 @@
 6512733751	calls	Minnesota health survey	health.mn.gov		s
 6722884980	calls	Greenpeace Canada	greenpeace.org		d
 6728874980	calls	Greenpeace Canada	greenpeace.org		d
+6782711665	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6782711666	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6782711667	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6782711668	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6782711669	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6782711670	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6782711671	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6782711673	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6782730246	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6782730267	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783904915	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974565	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974566	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974568	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974569	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974570	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974571	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974572	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974574	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974576	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974580	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974587	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974588	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974590	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974592	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974593	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974595	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974599	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974600	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974604	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974605	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974606	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974607	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974608	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974609	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974614	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974615	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974617	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974620	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974622	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974623	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974625	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974626	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974627	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974628	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974629	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974630	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974632	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974633	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974635	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974636	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974638	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974640	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974642	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974644	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974645	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974647	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974649	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974650	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974651	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974653	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974655	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974657	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974658	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974659	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974660	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974661	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974664	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974665	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974667	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974668	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974669	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974671	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974672	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974675	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974679	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974684	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974685	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974687	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974690	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974691	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974692	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974693	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974694	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974696	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974697	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974698	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974699	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974700	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974701	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974703	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974704	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974706	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974708	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974711	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974712	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974714	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974716	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974717	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974718	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974719	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974720	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974722	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974724	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974726	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974727	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974728	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974730	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974731	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6783974732	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6786067797	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6787168627	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6787168637	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6787168639	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+6787432299	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
+7042518107	calls	Burke Moore Law Group	burkemoore.com	2026-12	c
 7054007066	calls	Doctors Without Borders Canada (MSF)	doctorswithoutborders.ca		d
 7054975555	copied	North Bay Police Service	ctvnews.ca	2025-03	
 7055646900	copied	Sudbury OPP	globalnews.ca	2026-08	
 7057257025	copied	Barrie Police Service	ctvnews.ca	2026-07	
+7059902534	calls	Timmins and District Hospital	tadh.com	2026-12	
 7096432118	copied	Bay St. George RCMP	rcmp.ca	2026-11	
 7098005830	calls	UNICEF Canada	unicef.ca		d
 7143322144	calls	Chapman University	chapman.edu		d
@@ -272,39 +1589,353 @@
 7782007829	calls	Oxfam Canada	oxfam.ca		d
 7782448701	calls	Canadian Women's Foundation	canadianwomen.org		d
 7782449986	calls	Oxfam Canada	oxfam.ca		d
+7782495015	calls	MetCredit	agencerecouvrement.com	2026-12	c
+7782495016	calls	MetCredit	metcredit.com	2026-12	c
+7782495017	calls	MetCredit	agencerecouvrement.com	2026-12	c
+7782495018	calls	MetCredit	metcredit.com	2026-11	c
+7783299754	calls	MetCredit	agencerecouvrement.com	2026-12	c
 7783576835	calls	CAMH Foundation	camh.ca		d
 7783662525	calls	Oxfam Canada	oxfam.ca		d
 7783729350	calls	Alzheimer Society of Canada	alzheimer.ca		d
+7783836789	calls	MetCredit	agencerecouvrement.com	2026-09	c
+7783839347	calls	MetCredit	metcredit.com	2026-09	c
+7783839354	calls	MetCredit	metcredit.com	2026-11	c
+7784012176	calls	MetCredit	metcredit.com	2026-12	c
+7784012178	calls	MetCredit	agencerecouvrement.com	2026-11	c
+7784012179	calls	MetCredit	agencerecouvrement.com	2026-11	c
+7784012180	calls	MetCredit	agencerecouvrement.com	2026-12	c
+7784012181	calls	MetCredit	agencerecouvrement.com	2026-11	c
+7784012182	calls	MetCredit	metcredit.com	2026-12	c
+7784012183	calls	MetCredit	agencerecouvrement.com	2026-12	c
+7784012184	calls	MetCredit	agencerecouvrement.com	2026-12	c
+7784012185	calls	MetCredit	metcredit.com	2026-10	c
+7784012186	calls	MetCredit	metcredit.com	2026-12	c
+7784012187	calls	MetCredit	metcredit.com	2026-10	c
+7784012189	calls	MetCredit	agencerecouvrement.com	2026-11	c
+7784012190	calls	MetCredit	agencerecouvrement.com	2026-11	c
+7784012191	calls	MetCredit	metcredit.com	2026-11	c
+7784012192	calls	MetCredit	agencerecouvrement.com	2026-12	c
+7784012193	calls	MetCredit	metcredit.com	2026-12	c
+7784012194	calls	MetCredit	metcredit.com	2026-10	c
+7784012195	calls	MetCredit	agencerecouvrement.com	2026-11	c
+7784012196	calls	MetCredit	metcredit.com	2026-10	c
+7784012197	calls	MetCredit	metcredit.com	2026-10	c
+7784012207	calls	MetCredit	agencerecouvrement.com	2026-12	c
+7784012209	calls	MetCredit	metcredit.com	2026-12	c
+7784012216	calls	MetCredit	agencerecouvrement.com	2026-10	c
+7784012217	calls	MetCredit	agencerecouvrement.com	2026-11	c
+7784012218	calls	MetCredit	agencerecouvrement.com	2026-12	c
+7784012224	calls	MetCredit	metcredit.com	2026-12	c
+7784012230	calls	MetCredit	agencerecouvrement.com	2026-10	c
+7784012232	calls	MetCredit	agencerecouvrement.com	2026-12	c
+7784012238	calls	MetCredit	agencerecouvrement.com	2026-12	c
+7784012241	calls	MetCredit	agencerecouvrement.com	2026-10	c
+7784016961	calls	MetCredit	agencerecouvrement.com	2026-11	c
+7784017081	calls	MetCredit	metcredit.com	2026-11	c
+7784017102	calls	MetCredit	metcredit.com	2026-11	c
+7784017124	calls	MetCredit	agencerecouvrement.com	2026-10	c
+7784017136	calls	MetCredit	agencerecouvrement.com	2026-10	c
+7784017159	calls	MetCredit	agencerecouvrement.com	2026-12	c
+7784017162	calls	MetCredit	agencerecouvrement.com	2026-10	c
+7784017165	calls	MetCredit	metcredit.com	2026-12	c
+7784017173	calls	MetCredit	metcredit.com	2026-12	c
+7784017194	calls	MetCredit	metcredit.com	2026-12	c
+7784017202	calls	MetCredit	metcredit.com	2026-11	c
+7784017206	calls	MetCredit	metcredit.com	2026-11	c
+7784017210	calls	MetCredit	agencerecouvrement.com	2026-11	c
+7784017222	calls	MetCredit	agencerecouvrement.com	2026-10	c
+7784017229	calls	MetCredit	agencerecouvrement.com	2026-11	c
+7784017279	calls	MetCredit	agencerecouvrement.com	2026-12	c
+7784017289	calls	MetCredit	metcredit.com	2026-12	c
+7784017292	calls	MetCredit	agencerecouvrement.com	2026-12	c
+7784017312	calls	MetCredit	metcredit.com	2026-10	c
+7784017322	calls	MetCredit	agencerecouvrement.com	2026-11	c
+7784017354	calls	MetCredit	metcredit.com	2026-12	c
+7784017362	calls	MetCredit	metcredit.com	2026-10	c
+7784017372	calls	MetCredit	metcredit.com	2026-12	c
+7784017396	calls	MetCredit	metcredit.com	2026-12	c
+7784017398	calls	MetCredit	metcredit.com	2026-11	c
+7784017407	calls	MetCredit	agencerecouvrement.com	2026-12	c
+7784028831	calls	MetCredit	agencerecouvrement.com	2026-12	c
+7784034329	calls	MetCredit	metcredit.com	2026-12	c
+7784034610	calls	MetCredit	agencerecouvrement.com	2026-11	c
+7784034639	calls	MetCredit	metcredit.com	2026-10	c
+7784034765	calls	MetCredit	metcredit.com	2026-11	c
+7784047747	calls	MetCredit	metcredit.com	2026-11	c
+7784047752	calls	MetCredit	metcredit.com	2026-11	c
 7785089750	calls	CNIB Foundation	cnib.ca		d
+7785889223	calls	MetCredit	agencerecouvrement.com	2026-11	c
+7785889259	calls	MetCredit	metcredit.com	2026-11	c
+7785889263	calls	MetCredit	agencerecouvrement.com	2026-10	c
+7785889264	calls	MetCredit	metcredit.com	2026-12	c
+7785889274	calls	MetCredit	agencerecouvrement.com	2026-12	c
+7785889275	calls	MetCredit	metcredit.com	2026-10	c
+7785895280	calls	MetCredit	agencerecouvrement.com	2026-12	c
+7785895281	calls	MetCredit	agencerecouvrement.com	2026-12	c
+7785895282	calls	MetCredit	metcredit.com	2026-10	c
+7785895283	calls	MetCredit	metcredit.com	2026-10	c
+7785895284	calls	MetCredit	agencerecouvrement.com	2026-12	c
+7785895285	calls	MetCredit	agencerecouvrement.com	2026-11	c
+7785895286	calls	MetCredit	agencerecouvrement.com	2026-12	c
+7785895287	calls	MetCredit	agencerecouvrement.com	2026-11	c
+7785895289	calls	MetCredit	metcredit.com	2026-11	c
+7785895290	calls	MetCredit	agencerecouvrement.com	2026-11	c
+7785897221	calls	MetCredit	metcredit.com	2026-10	c
+7785897222	calls	MetCredit	agencerecouvrement.com	2026-12	c
+7785897223	calls	MetCredit	agencerecouvrement.com	2026-11	c
+7785897224	calls	MetCredit	agencerecouvrement.com	2026-11	c
+7785897225	calls	MetCredit	metcredit.com	2026-12	c
+7785897226	calls	MetCredit	metcredit.com	2026-11	c
+7785897227	calls	MetCredit	metcredit.com	2026-12	c
+7785897228	calls	MetCredit	metcredit.com	2026-11	c
 7786516426	calls	Doctors Without Borders Canada (MSF)	doctorswithoutborders.ca		d
+7786524410	calls	MetCredit	agencerecouvrement.com	2026-12	c
 7786544260	calls	CNIB Foundation	cnib.ca		d
+7786548284	calls	MetCredit	agencerecouvrement.com	2026-12	c
+7786548301	calls	MetCredit	agencerecouvrement.com	2026-11	c
+7786548304	calls	MetCredit	agencerecouvrement.com	2026-12	c
+7786548356	calls	MetCredit	metcredit.com	2026-10	c
+7786548400	calls	MetCredit	agencerecouvrement.com	2026-11	c
 7786551364	calls	Environmental Defence	environmentaldefence.ca		d
+7786625023	calls	MetCredit	metcredit.com	2026-10	c
+7786625024	calls	MetCredit	metcredit.com	2026-10	c
+7786625025	calls	MetCredit	agencerecouvrement.com	2026-10	c
+7786625026	calls	MetCredit	metcredit.com	2026-11	c
+7786635033	calls	MetCredit	metcredit.com	2026-12	c
+7786635034	calls	MetCredit	metcredit.com	2026-12	c
+7786635035	calls	MetCredit	agencerecouvrement.com	2026-12	c
+7786635036	calls	MetCredit	agencerecouvrement.com	2026-11	c
 7787215833	calls	CNIB Foundation	cnib.ca		d
 7787241820	calls	Amnesty International Canada	amnesty.ca		d
+7787601274	calls	MetCredit	metcredit.com	2026-11	c
+7787601275	calls	MetCredit	metcredit.com	2026-10	c
+7787601284	calls	MetCredit	metcredit.com	2026-12	c
+7787601289	calls	MetCredit	agencerecouvrement.com	2026-11	c
+7787601291	calls	MetCredit	metcredit.com	2026-10	c
+7787601293	calls	MetCredit	agencerecouvrement.com	2026-12	c
+7787601294	calls	MetCredit	metcredit.com	2026-10	c
+7787601295	calls	MetCredit	metcredit.com	2026-10	c
+7787601296	calls	MetCredit	agencerecouvrement.com	2026-10	c
+7787601302	calls	MetCredit	metcredit.com	2026-12	c
+7787601303	calls	MetCredit	metcredit.com	2026-11	c
+7787601304	calls	MetCredit	metcredit.com	2026-11	c
 7787829553	calls	Simon Fraser University	give.sfu.ca		d
+7787862459	calls	MetCredit	metcredit.com	2026-12	c
+7787862469	calls	MetCredit	agencerecouvrement.com	2026-11	c
 7788170220	calls	Nature Conservancy of Canada	natureconservancy.ca		d
 7788190870	calls	Toronto Humane Society	torontohumanesociety.com		d
 7788320166	calls	Toronto Humane Society	torontohumanesociety.com		d
 7788320228	calls	Toronto Humane Society	torontohumanesociety.com		d
+7804093035	calls	MetCredit	agencerecouvrement.com	2026-12	c
+7804202375	calls	MetCredit	metcredit.com	2026-11	c
+7804202376	calls	MetCredit	metcredit.com	2026-12	c
+7804202377	calls	MetCredit	agencerecouvrement.com	2026-11	c
+7804202378	calls	MetCredit	metcredit.com	2026-12	c
+7804202379	calls	MetCredit	metcredit.com	2026-10	c
+7804202380	calls	MetCredit	metcredit.com	2026-11	c
+7804202381	calls	MetCredit	metcredit.com	2026-10	c
+7804202382	calls	MetCredit	metcredit.com	2026-11	c
+7804202383	calls	MetCredit	agencerecouvrement.com	2026-11	c
+7804202384	calls	MetCredit	agencerecouvrement.com	2026-10	c
+7804202385	calls	MetCredit	metcredit.com	2026-10	c
+7804202386	calls	MetCredit	agencerecouvrement.com	2026-12	c
+7804202387	calls	MetCredit	metcredit.com	2026-12	c
+7804202388	calls	MetCredit	agencerecouvrement.com	2026-12	c
+7804202389	calls	MetCredit	metcredit.com	2026-12	c
+7804202390	calls	MetCredit	agencerecouvrement.com	2026-11	c
+7804202391	calls	MetCredit	metcredit.com	2026-12	c
+7804202392	calls	MetCredit	metcredit.com	2026-12	c
+7804202393	calls	MetCredit	agencerecouvrement.com	2026-11	c
+7804202394	calls	MetCredit	agencerecouvrement.com	2026-11	c
+7804202395	calls	MetCredit	agencerecouvrement.com	2026-11	c
+7804202396	calls	MetCredit	agencerecouvrement.com	2026-11	c
+7804202397	calls	MetCredit	metcredit.com	2026-11	c
+7804202398	calls	MetCredit	agencerecouvrement.com	2026-12	c
+7804202399	calls	MetCredit	agencerecouvrement.com	2026-11	c
+7804206214	calls	MetCredit	agencerecouvrement.com	2026-12	c
+7804210955	calls	MetCredit	agencerecouvrement.com	2026-12	c
+7804215100	calls	MetCredit	metcredit.com	2026-10	c
+7804215101	calls	MetCredit	metcredit.com	2026-11	c
+7804215102	calls	MetCredit	agencerecouvrement.com	2026-11	c
+7804215103	calls	MetCredit	agencerecouvrement.com	2026-11	c
+7804215105	calls	MetCredit	agencerecouvrement.com	2026-12	c
+7804215107	calls	MetCredit	agencerecouvrement.com	2026-11	c
+7804215465	calls	MetCredit	metcredit.com	2026-10	c
+7804215466	calls	MetCredit	agencerecouvrement.com	2026-11	c
+7804215467	calls	MetCredit	agencerecouvrement.com	2026-11	c
+7804215468	calls	MetCredit	agencerecouvrement.com	2026-12	c
+7804215469	calls	MetCredit	metcredit.com	2026-11	c
+7804215470	calls	MetCredit	agencerecouvrement.com	2026-10	c
+7804215471	calls	MetCredit	agencerecouvrement.com	2026-12	c
+7804215472	calls	MetCredit	agencerecouvrement.com	2026-11	c
+7804215473	calls	MetCredit	metcredit.com	2026-10	c
+7804215474	calls	MetCredit	agencerecouvrement.com	2026-12	c
+7804230418	calls	MetCredit	metcredit.com	2026-12	c
+7804232231	calls	MetCredit	agencerecouvrement.com	2026-11	c
+7804232243	calls	MetCredit	metcredit.com	2026-10	c
+7804232248	calls	MetCredit	agencerecouvrement.com	2026-12	c
+7804232282	calls	MetCredit	metcredit.com	2026-10	c
+7804232516	calls	MetCredit	agencerecouvrement.com	2026-11	c
+7804232644	calls	MetCredit	metcredit.com	2026-12	c
 7804234567	line	Edmonton Police Service	edmontonpolice.ca		
+7804234925	calls	MetCredit	agencerecouvrement.com	2026-11	c
+7804235702	calls	MetCredit	metcredit.com	2026-12	c
+7804235703	calls	MetCredit	metcredit.com	2026-11	c
+7804235704	calls	MetCredit	metcredit.com	2026-10	c
+7804235705	calls	MetCredit	agencerecouvrement.com	2026-12	c
+7804235706	calls	MetCredit	metcredit.com	2026-10	c
+7804235707	calls	MetCredit	metcredit.com	2026-12	c
+7804239154	calls	MetCredit	agencerecouvrement.com	2026-12	c
+7804239159	calls	MetCredit	agencerecouvrement.com	2026-12	c
+7804240557	calls	MetCredit	agencerecouvrement.com	2026-10	c
+7804243704	calls	MetCredit	metcredit.com	2026-09	c
+7804249510	calls	MetCredit	agencerecouvrement.com	2026-12	c
+7804250963	calls	MetCredit	agencerecouvrement.com	2026-11	c
+7804251522	calls	MetCredit	metcredit.com	2026-09	c
+7804256318	calls	MetCredit	agencerecouvrement.com	2026-12	c
+7804256331	calls	MetCredit	metcredit.com	2026-10	c
+7804262842	calls	MetCredit	agencerecouvrement.com	2026-11	c
+7804265085	calls	MetCredit	metcredit.com	2026-12	c
+7804281463	calls	Affinity Credit	affinitycredit.ca	2026-12	c
+7804281526	calls	Affinity Credit	affinitycredit.ca	2026-09	c
+7804295063	calls	MetCredit	agencerecouvrement.com	2026-11	c
 7804703139	copied	Enoch RCMP	rcmp.ca	2026-11	
+7806386086	calls	Affinity Credit	affinitycredit.ca	2026-09	c
+7806386591	calls	Affinity Credit	affinitycredit.ca	2026-09	c
+7806386592	calls	Affinity Credit	affinitycredit.ca	2026-10	c
+7806386593	calls	Affinity Credit	affinitycredit.ca	2026-11	c
+7806386594	calls	Affinity Credit	affinitycredit.ca	2026-12	c
+7806386595	calls	Affinity Credit	affinitycredit.ca	2026-12	c
+7806386597	calls	Affinity Credit	affinitycredit.ca	2026-12	c
+7806386598	calls	Affinity Credit	affinitycredit.ca	2026-11	c
+7806386599	calls	Affinity Credit	affinitycredit.ca	2026-12	c
 7806520336	calls	Toronto Humane Society	torontohumanesociety.com		d
 7806520338	calls	Toronto Humane Society	torontohumanesociety.com		d
 7806520339	calls	Toronto Humane Society	torontohumanesociety.com		d
 7806723341	copied	Camrose RCMP	rcmp.ca	2026-11	
 7807840129	calls	Health Quality Alberta	hqa.ca		s
 7807884040	copied	Wood Buffalo RCMP	rcmp.ca	2026-10	
+7809008851	calls	MetCredit	agencerecouvrement.com	2026-11	c
+7809008852	calls	MetCredit	metcredit.com	2026-09	c
+7809008861	calls	MetCredit	metcredit.com	2026-12	c
+7809008863	calls	MetCredit	metcredit.com	2026-12	c
+7809008865	calls	MetCredit	agencerecouvrement.com	2026-12	c
+7809008869	calls	MetCredit	metcredit.com	2026-10	c
+7809368209	calls	MetCredit	agencerecouvrement.com	2026-11	c
+7809368212	calls	MetCredit	agencerecouvrement.com	2026-09	c
+7809368214	calls	MetCredit	metcredit.com	2026-10	c
+7809368215	calls	MetCredit	metcredit.com	2026-11	c
+7809368217	calls	MetCredit	metcredit.com	2026-11	c
+7809368218	calls	MetCredit	agencerecouvrement.com	2026-11	c
+7809368219	calls	MetCredit	metcredit.com	2026-10	c
+7809368221	calls	MetCredit	agencerecouvrement.com	2026-12	c
+7809368226	calls	MetCredit	agencerecouvrement.com	2026-09	c
+7809368231	calls	MetCredit	agencerecouvrement.com	2026-12	c
+7809368233	calls	MetCredit	agencerecouvrement.com	2026-11	c
+7809368234	calls	MetCredit	agencerecouvrement.com	2026-12	c
+7809368236	calls	MetCredit	agencerecouvrement.com	2026-10	c
+7809368238	calls	MetCredit	agencerecouvrement.com	2026-11	c
+7809698960	calls	MetCredit	metcredit.com	2026-12	c
+7809698961	calls	MetCredit	metcredit.com	2026-12	c
+7809698962	calls	MetCredit	agencerecouvrement.com	2026-12	c
+7809698963	calls	MetCredit	metcredit.com	2026-10	c
+7809698964	calls	MetCredit	metcredit.com	2026-10	c
+7809698965	calls	MetCredit	metcredit.com	2026-12	c
+7809698966	calls	MetCredit	agencerecouvrement.com	2026-12	c
+7809698967	calls	MetCredit	metcredit.com	2026-12	c
+7809698968	calls	MetCredit	metcredit.com	2026-10	c
+7809698969	calls	MetCredit	agencerecouvrement.com	2026-12	c
+7809901571	calls	MetCredit	agencerecouvrement.com	2026-12	c
+7809921127	calls	MetCredit	metcredit.com	2026-12	c
 7823670216	calls	CAMH Foundation	camh.ca		d
 7823828706	calls	CNIB Foundation	cnib.ca		d
+7829222400	calls	MetCredit	metcredit.com	2026-11	c
+8002045785	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8002149506	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8002186177	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8002186707	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8002189570	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8002192858	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8002241591	calls	Midland Credit Management	midlandcredit.com	2026-10	c
 8002247737	line	Desjardins	desjardins.com		
 8002249376	line	BC Hydro	bchydro.com		
 8002388604	calls	Credit card fraud alerts	togethercu.org		f
+8002406202	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8002513164	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8002571620	calls	Midland Credit Management	midlandcredit.com	2026-12	c
 8002631136	line	Statistics Canada	statcan.gc.ca		
 8002672632	line	WWF-Canada	wwf.ca		
 8002675201	calls	Simplii Financial	simplii.com		f
+8002752036	calls	Midland Credit Management	midlandcredit.com	2026-11	c
+8002754285	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8002755527	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8002762301	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8002763214	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8002763571	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8002763612	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8002763690	calls	Midland Credit Management	midlandcredit.com	2026-12	c
 8002779914	line	Service Canada	canada.ca		
+8002840293	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8002843229	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8002896435	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8002902187	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8002903015	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8002903021	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8002903072	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8002903079	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8002904759	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8002904887	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8002906140	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8002960721	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8002965598	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8002967408	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8002972365	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8002986583	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8002990523	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8002993984	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8002994434	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8002994819	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8003079341	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8003089532	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8003133295	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8003138967	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8003139047	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8003139788	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8003141961	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8003142173	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8003142795	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8003145524	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8003145877	calls	Midland Credit Management	midlandcredit.com	2026-11	c
+8003145996	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8003151907	calls	Midland Credit Management	midlandcredit.com	2026-12	c
 8003170023	calls	Portfolio Recovery Associates	portfoliorecovery.com		c
+8003234459	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8003318859	calls	Midland Credit Management	midlandcredit.com	2026-12	c
 8003328383	line	ATB Financial	atb.com		
+8003347724	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8003359251	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8003359860	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8003360958	calls	Midland Credit Management	midlandcredit.com	2026-11	c
+8003367109	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8003411437	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8003412145	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8003514262	calls	Midland Credit Management	midlandcredit.com	2026-11	c
+8003514604	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8003516407	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8003518015	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8003518713	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8003518957	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8003519596	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8003539070	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8003575129	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8003584153	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8003584172	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8003586281	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8003589511	calls	HealthPartners	healthpartners.com	2026-12	
+8003594107	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8003607315	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8003774458	calls	HealthPartners	healthpartners.com	2026-12	
+8003778801	calls	Performance Foodservice recall	performancefoodservice.com	2026-12	
 8003871193	line	CRA	canada.ca		
 8003872828	line	TD	td.com		
 8004480444	line	CRA	canada.ca		
@@ -317,6 +1948,7 @@
 8005099904	line	Bell	support.bell.ca		
 8005221846	line	Laurentian Bank	laurentianbank.ca		
 8005669780	calls	CodeRED emergency alerts	parkcountyco.gov		
+8006195354	calls	HealthPartners	healthpartners.com	2026-12	
 8006548818	calls	Portfolio Recovery Associates	portfoliorecovery.com		c
 8006615991	line	CRA	canada.ca		
 8006633333	line	BC Cancer	bccancer.bc.ca		
@@ -328,44 +1960,139 @@
 8007692511	line	RBC	rbc.com		
 8007692512	line	RBC	rbcroyalbank.com		
 8007692555	line	RBC	rbc.com		
+8007727153	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8007879437	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8008357094	calls	MetCredit	agencerecouvrement.com	2026-10	c
 8008600644	calls	Portfolio Recovery Associates	portfoliorecovery.com		c
 8008693016	line	American Express Canada	americanexpress.com		
+8008818869	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8008870224	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8008879441	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8008898740	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8008902924	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8009037696	calls	Midland Credit Management	midlandcredit.com	2026-12	c
 8009104222	line	ICBC	icbc.com		
+8009145582	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8009261898	calls	Western & Southern Life	westernsouthern.com	2026-12	
 8009323822	calls	Alarm Grid	alarmgrid.com		
+8009398164	calls	Midland Credit Management	midlandcredit.com	2026-11	c
+8009399157	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8009401246	calls	Midland Credit Management	midlandcredit.com	2026-12	c
 8009595525	line	CRA	canada.ca		
 8009598281	line	CRA	canada.ca		
 8009838472	line	TD	td.com		
+8022439686	calls	Automated Collection Services	automatedcollections.com	2026-12	c
 8048647686	calls	Virginia health survey	vdh.virginia.gov		s
 8085472930	calls	Hawaii health survey	health.hawaii.gov		s
 8122183144	calls	U.S. Census Bureau	census.gov		s
 8152854202	calls	Dixon Public Schools	dps170.org		n
+8192010474	calls	MetCredit	agencerecouvrement.com	2026-10	c
+8192010685	calls	MetCredit	agencerecouvrement.com	2026-11	c
+8192010690	calls	MetCredit	agencerecouvrement.com	2026-12	c
+8192010874	calls	MetCredit	metcredit.com	2026-11	c
+8192010892	calls	MetCredit	agencerecouvrement.com	2026-12	c
+8192011013	calls	MetCredit	agencerecouvrement.com	2026-12	c
+8192012094	calls	MetCredit	agencerecouvrement.com	2026-09	c
+8192012098	calls	MetCredit	agencerecouvrement.com	2026-12	c
+8192012115	calls	MetCredit	agencerecouvrement.com	2026-11	c
+8192012120	calls	MetCredit	agencerecouvrement.com	2026-12	c
 8193039332	calls	CAA-Quebec	caaquebec.com		m
 8252207267	copied	Parkland RCMP	rcmp.ca	2026-11	
 8256005660	calls	Royal Alexandra Hospital Foundation	royalalex.org		d
 8305412794	calls	GreatBlue Research	nbutexas.com		s
+8332567038	calls	HealthPartners	healthpartners.com	2026-12	
+8332567043	calls	HealthPartners	healthpartners.com	2026-12	
+8332567045	calls	HealthPartners	healthpartners.com	2026-12	
+8332942990	calls	HealthPartners	healthpartners.com	2026-12	
+8332942993	calls	HealthPartners	healthpartners.com	2026-12	
+8332942995	calls	HealthPartners	healthpartners.com	2026-12	
+8332942996	calls	HealthPartners	healthpartners.com	2026-12	
+8332942997	calls	HealthPartners	healthpartners.com	2026-12	
+8333025670	calls	HealthPartners	healthpartners.com	2026-12	
+8333025674	calls	HealthPartners	healthpartners.com	2026-12	
+8333025677	calls	HealthPartners	healthpartners.com	2026-12	
+8333190390	calls	HealthPartners	healthpartners.com	2026-12	
+8334371210	calls	HealthPartners	healthpartners.com	2026-12	
+8334371211	calls	HealthPartners	healthpartners.com	2026-12	
 8334711137	calls	CNIB Foundation	cnib.ca		d
 8336751484	calls	Sunnybrook Foundation	sunnybrook.ca		d
 8337351891	calls	Bank card fraud alerts	parknationalbank.com		f
+8337431145	calls	HealthPartners	healthpartners.com	2026-12	
 8337890265	calls	CNIB Foundation	cnib.ca		d
+8338101956	calls	Automated Collection Services	automatedcollections.com	2026-12	c
 8338327077	calls	Loyal Source (VA exams)	benefits.va.gov		v
 8338382323	line	BC Vaccine Line	www2.gov.bc.ca		
+8338409986	calls	MetCredit	metcredit.com	2026-10	c
 8338522026	line	Statistics Canada	canada.ca		
+8339230077	calls	HealthPartners	healthpartners.com	2026-12	
+8339230078	calls	HealthPartners	healthpartners.com	2026-12	
 8339726073	calls	National Bank	nbc.ca		
 8339727007	calls	National Bank	nbc.ca		
 8339727008	calls	National Bank	nbc.ca		
 8339727009	calls	National Bank	nbc.ca		
 8339778287	calls	Statistics Canada	statcan.gc.ca		s
 8339952336	line	CRA	canada.ca		
+8442200580	calls	MetCredit	metcredit.com	2026-12	c
+8442731090	calls	MetCredit	agencerecouvrement.com	2026-12	c
+8442755101	calls	MetCredit	agencerecouvrement.com	2026-12	c
 8442913410	calls	NRECA co-op survey	lpea.coop		s
+8443300581	calls	MetCredit	agencerecouvrement.com	2026-12	c
+8443501603	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+8443501665	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+8443503433	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+8443504059	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+8443504635	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+8443504723	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+8443507386	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+8443507686	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+8443508491	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+8443508514	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+8443508516	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+8443509619	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+8443638975	calls	HealthPartners	healthpartners.com	2026-12	
+8443638976	calls	HealthPartners	healthpartners.com	2026-12	
+8443638977	calls	HealthPartners	healthpartners.com	2026-12	
+8444215102	calls	MetCredit	metcredit.com	2026-10	c
+8444215103	calls	MetCredit	agencerecouvrement.com	2026-12	c
+8444290607	calls	HealthPartners	healthpartners.com	2026-12	
+8444402100	calls	HealthPartners	healthpartners.com	2026-12	
+8444913259	calls	MetCredit	agencerecouvrement.com	2026-12	c
+8445622633	calls	HealthPartners	healthpartners.com	2026-12	
 8446192716	calls	Scotiabank	help.scotiabank.com		f
+8446287223	calls	NC Public Health	dph.ncdhhs.gov	2026-12	
+8447323543	calls	HealthPartners	healthpartners.com	2026-12	
+8447323547	calls	HealthPartners	healthpartners.com	2026-12	
+8447323549	calls	HealthPartners	healthpartners.com	2026-12	
 8447462010	calls	CAMH Foundation	camh.ca		d
+8447884922	calls	MetCredit	metcredit.com	2026-12	c
+8448208826	calls	MetCredit	agencerecouvrement.com	2026-12	c
 8448702012	calls	Doctors Without Borders Canada (MSF)	doctorswithoutborders.ca		d
+8552015573	calls	HealthPartners	healthpartners.com	2026-12	
+8552331223	calls	Novant Health	novantmychart.org	2026-12	
+8553299754	calls	MetCredit	agencerecouvrement.com	2026-12	c
+8553948843	calls	HealthPartners	healthpartners.com	2026-12	
 8554014463	calls	Amnesty International Canada	amnesty.ca		d
 8554014464	calls	Amnesty International Canada	amnesty.ca		d
+8554015100	calls	MetCredit	agencerecouvrement.com	2026-12	c
 8556236788	calls	Oxfam Canada	oxfam.ca		d
+8556390578	calls	MetCredit	metcredit.com	2026-10	c
+8556390579	calls	MetCredit	agencerecouvrement.com	2026-11	c
+8556778883	calls	HealthPartners	healthpartners.com	2026-12	
+8556848978	calls	MetCredit	metcredit.com	2026-10	c
+8557345070	calls	Town of Mount Royal alerts	ville.mont-royal.qc.ca	2026-12	
 8557561140	calls	University of Toronto	utoronto.ca		
 8557752265	line	Rogers Bank	rogersbank.com		
+8557884626	calls	MetCredit	metcredit.com	2026-10	c
+8558133890	calls	HealthPartners	healthpartners.com	2026-12	
+8558855449	calls	MetCredit	metcredit.com	2026-12	c
 8559694636	calls	CodeRED emergency alerts	parkcountyco.gov		
+8559698962	calls	MetCredit	agencerecouvrement.com	2026-11	c
+8559698963	calls	MetCredit	agencerecouvrement.com	2026-12	c
+8559698964	calls	MetCredit	agencerecouvrement.com	2026-11	c
+8583488685	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8662043941	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8662044302	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8662176111	calls	HealthPartners	healthpartners.com	2026-12	
 8662214063	line	CRA	canada.ca		
 8662223456	line	TD	td.com		
 8662369106	calls	Simplii Financial	simplii.com		f
@@ -376,22 +2103,37 @@
 8662930076	calls	Portfolio Recovery Associates	portfoliorecovery.com		c
 8662958602	calls	Portfolio Recovery Associates	portfoliorecovery.com		c
 8663032822	line	University of Waterloo survey unit	uwaterloo.ca		
+8663222824	calls	Via Benefits	aetf.com	2026-12	
 8663225258	calls	Portfolio Recovery Associates	portfoliorecovery.com		c
 8663350338	line	Desjardins	desjardins.com		
+8663760670	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+8663760916	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+8663760925	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+8663760965	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+8663760999	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+8663761060	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+8663761250	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+8663767834	calls	Automated Collection Services	automatedcollections.com	2026-12	c
 8664195000	calls	CodeRED emergency alerts	parkcountyco.gov		
 8664300311	calls	Portfolio Recovery Associates	portfoliorecovery.com		c
 8664306105	calls	Portfolio Recovery Associates	portfoliorecovery.com		c
 8664367847	line	FortisBC	fortisbc.com		
 8664543120	calls	Portfolio Recovery Associates	portfoliorecovery.com		c
 8664590390	calls	Portfolio Recovery Associates	portfoliorecovery.com		c
+8664639161	calls	MetCredit	agencerecouvrement.com	2026-12	c
+8664706331	calls	MetCredit	agencerecouvrement.com	2026-11	c
 8664780673	calls	Heart & Stroke	heartandstroke.ca		d
 8664780675	calls	UNICEF Canada	unicef.ca		d
 8664849997	calls	Amnesty International Canada	amnesty.ca		d
+8664902248	calls	MetCredit	agencerecouvrement.com	2026-11	c
+8665006005	calls	MetCredit	metcredit.com	2026-12	c
 8665582273	line	TELUS	telus.com		
 8666198150	calls	Greenpeace Canada	greenpeace.org		d
 8666198152	calls	Children's Health Foundation	childhealth.ca		d
 8666250561	line	Scotiabank	scotiabank.com		
+8666641090	calls	HealthPartners	healthpartners.com	2026-12	
 8666656626	line	Island Health	bccdc.ca		
+8666712313	calls	HealthPartners	healthpartners.com	2026-12	
 8666745608	calls	Simplii Financial	simplii.com		f
 8666745609	calls	Simplii Financial	simplii.com		f
 8666745610	calls	Simplii Financial	simplii.com		f
@@ -400,30 +2142,91 @@
 8666745613	calls	Simplii Financial	simplii.com		f
 8666745614	calls	Simplii Financial	simplii.com		f
 8666745616	calls	Simplii Financial	simplii.com		f
+8666928742	calls	HealthPartners	healthpartners.com	2026-12	
+8667319250	calls	HealthPartners	healthpartners.com	2026-12	
 8667478124	calls	Simplii Financial	simplii.com		f
 8667478126	calls	Simplii Financial	simplii.com		f
 8667478127	calls	Simplii Financial	simplii.com		f
 8667478128	calls	Simplii Financial	simplii.com		f
+8667598027	calls	Affinity Credit	affinitycredit.ca	2026-09	c
+8667917767	calls	HealthPartners	healthpartners.com	2026-12	
 8668051267	calls	CNIB Foundation	cnib.ca		d
 8668057947	calls	CNIB Foundation	cnib.ca		d
 8668208441	calls	Amnesty International Canada	amnesty.ca		d
+8668487414	calls	HealthPartners	healthpartners.com	2026-12	
+8668532480	calls	HealthPartners	healthpartners.com	2026-12	
 8668645823	line	CRA	canada.ca		
+8668789016	calls	MetCredit	metcredit.com	2026-11	c
+8668789017	calls	MetCredit	agencerecouvrement.com	2026-12	c
+8668789018	calls	MetCredit	metcredit.com	2026-12	c
+8668789444	calls	MetCredit	metcredit.com	2026-12	c
 8669338387	calls	OptumServe (VA exams)	benefits.va.gov		v
+8669343908	calls	MetCredit	agencerecouvrement.com	2026-12	c
+8669484567	calls	HealthPartners	healthpartners.com	2026-12	
+8669775123	calls	HealthPartners	healthpartners.com	2026-12	
+8669775129	calls	HealthPartners	healthpartners.com	2026-12	
 8669999884	calls	CIBC	cibc.com		f
 8737281416	calls	CAA-Quebec	caaquebec.com		m
 8772055602	calls	CNIB Foundation	cnib.ca		d
 8772289809	calls	CNIB Foundation	cnib.ca		d
+8773206816	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8773477614	calls	Midland Credit Management	midlandcredit.com	2026-12	c
 8773627434	copied	Enbridge Gas	enbridgegas.com		
+8773881050	calls	MetCredit	metcredit.com	2026-11	c
+8774171757	calls	MetCredit	metcredit.com	2026-10	c
+8774171758	calls	MetCredit	agencerecouvrement.com	2026-12	c
+8774171759	calls	MetCredit	metcredit.com	2026-09	c
+8774171761	calls	MetCredit	metcredit.com	2026-12	c
+8774232282	calls	MetCredit	agencerecouvrement.com	2026-12	c
+8774251522	calls	MetCredit	agencerecouvrement.com	2026-12	c
 8774331903	calls	Simplii Financial	simplii.com		f
 8774346804	calls	Simplii Financial	simplii.com		f
+8775199560	calls	MetCredit	agencerecouvrement.com	2026-11	c
 8775406464	calls	WWF-Canada	wwf.ca		d
 8775717111	line	ENMAX	enmax.com		
 8776378387	calls	VES (VA exams)	benefits.va.gov		v
+8776441355	calls	HealthPartners	healthpartners.com	2026-12	
+8776615465	calls	MetCredit	metcredit.com	2026-12	c
+8776778066	calls	MetCredit	agencerecouvrement.com	2026-11	c
+8776778067	calls	MetCredit	agencerecouvrement.com	2026-12	c
+8776778068	calls	MetCredit	metcredit.com	2026-10	c
+8776778162	calls	MetCredit	agencerecouvrement.com	2026-12	c
+8776778163	calls	MetCredit	agencerecouvrement.com	2026-11	c
+8776778164	calls	MetCredit	agencerecouvrement.com	2026-12	c
+8776778165	calls	MetCredit	agencerecouvrement.com	2026-10	c
+8777030753	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+8777030760	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+8777030958	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+8777032005	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+8777033101	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+8777035972	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+8777037668	calls	Automated Collection Services	automatedcollections.com	2026-12	c
+8777766214	calls	MetCredit	agencerecouvrement.com	2026-12	c
+8777881052	calls	MetCredit	metcredit.com	2026-12	c
+8777881053	calls	MetCredit	agencerecouvrement.com	2026-12	c
+8777881054	calls	MetCredit	metcredit.com	2026-12	c
+8777881055	calls	MetCredit	metcredit.com	2026-11	c
+8777881750	calls	MetCredit	agencerecouvrement.com	2026-12	c
+8777881751	calls	MetCredit	metcredit.com	2026-09	c
+8777881752	calls	MetCredit	agencerecouvrement.com	2026-12	c
+8777881753	calls	MetCredit	agencerecouvrement.com	2026-12	c
+8777881754	calls	MetCredit	agencerecouvrement.com	2026-11	c
+8777881755	calls	MetCredit	metcredit.com	2026-12	c
+8777881756	calls	MetCredit	metcredit.com	2026-12	c
+8778190999	calls	MetCredit	metcredit.com	2026-12	c
+8778394782	calls	Pennsylvania DHS	pa.gov	2026-12	
+8779049154	calls	MetCredit	metcredit.com	2026-11	c
 8779362380	calls	Kids Help Phone	khpfoundation.ca		d
 8779463184	line	Freedom Mobile	freedommobile.ca		
 8779499492	line	Statistics Canada	statcan.gc.ca		
 8779854202	calls	National Bank	nbc.ca		
+8779991497	calls	MetCredit	metcredit.com	2026-12	c
+8882062080	calls	Midland Credit Management	midlandcredit.com	2026-12	c
 8882242710	line	FortisBC	fortisbc.com		
+8882261940	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8882269760	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8882273051	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8882279302	calls	Midland Credit Management	midlandcredit.com	2026-12	c
 8882365999	calls	Simplii Financial	simplii.com		f
 8882366029	calls	Simplii Financial	simplii.com		f
 8882366094	calls	Simplii Financial	simplii.com		f
@@ -431,19 +2234,34 @@
 8882366358	calls	Simplii Financial	simplii.com		f
 8882366394	calls	Simplii Financial	simplii.com		f
 8882366398	calls	Simplii Financial	simplii.com		f
+8882391044	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8882392704	calls	Midland Credit Management	midlandcredit.com	2026-12	c
 8882417875	line	Rogers Bank	rogersbank.com		
 8882422100	line	IRCC	canada.ca		
+8882440151	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+8882522022	calls	MetCredit	agencerecouvrement.com	2026-12	c
 8882682222	line	BCAA	bcaa.com		
 8882763744	calls	Simplii Financial	simplii.com		f
+8882881439	calls	HealthPartners	healthpartners.com	2026-12	
 8883101122	copied	Ontario Provincial Police	globalnews.ca	2025-09	
 8883426207	calls	Louisiana Medicaid	ldh.la.gov		
+8883477269	calls	HealthPartners	healthpartners.com	2026-12	
+8883477346	calls	HealthPartners	healthpartners.com	2026-12	
 8883816111	calls	Simplii Financial	simplii.com		f
+8884171760	calls	MetCredit	agencerecouvrement.com	2026-11	c
 8884431813	calls	Amnesty International Canada	amnesty.ca		d
 8884464409	calls	Simplii Financial	simplii.com		f
+8884881051	calls	MetCredit	metcredit.com	2026-12	c
+8884998195	calls	MetCredit	metcredit.com	2026-11	c
+8884998196	calls	MetCredit	metcredit.com	2026-12	c
+8884998197	calls	MetCredit	agencerecouvrement.com	2026-12	c
+8884998203	calls	MetCredit	metcredit.com	2026-10	c
+8884998204	calls	MetCredit	metcredit.com	2026-10	c
 8885050270	calls	Nature Conservancy of Canada	natureconservancy.ca		d
 8885396913	calls	CNIB Foundation	cnib.ca		d
 8885895682	calls	Lakeridge Health Foundation	lhfoundation.ca		d
 8886026742	line	Survey verification	elections.ca		
+8886063876	calls	MetCredit	metcredit.com	2026-11	c
 8886132521	calls	Lakeridge Health Foundation	lhfoundation.ca		d
 8886223076	calls	Lakeridge Health Foundation	lhfoundation.ca		d
 8886249376	line	Manitoba Hydro	hydro.mb.ca		
@@ -454,13 +2272,18 @@
 8887239444	calls	Simplii Financial	simplii.com		f
 8887447123	line	Purolator	purolator.com		
 8887692598	copied	RBC	rbc.com		
+8887977727	calls	MetCredit	metcredit.com	2026-12	c
 8888264374	line	Tangerine	tangerine.ca		
 8888356281	line	National Bank	nbc.ca		
+8888626222	calls	MetCredit	metcredit.com	2026-12	c
 8888638657	line	CRA	canada.ca		
 8888638662	line	CRA	canada.ca		
 8888660866	calls	Simplii Financial	simplii.com		f
 8888722422	line	CIBC	cibc.com		
 8888766262	line	MBNA Canada	mbna.ca		
+8888827179	calls	Avon Maitland school board	avonls.ss20.sharpschool.com	2026-12	n
+8888881563	calls	MetCredit	agencerecouvrement.com	2026-12	c
+8888888137	calls	HealthPartners	healthpartners.com	2026-12	
 8888986564	calls	Lakeridge Health Foundation	lhfoundation.ca		d
 8889204401	fake	Hydro One	hydroone.com	2026-12	
 8889204446	fake	Hydro One	hydroone.com	2026-12	
@@ -468,14 +2291,134 @@
 8889393333	line	Canadian Cancer Society	cancer.ca		
 8889449212	line	Advanis	advanis.net		
 8889675377	line	WorkSafeBC	worksafebc.com		
+8889698961	calls	MetCredit	agencerecouvrement.com	2026-12	c
 8889992321	line	Virgin Plus	virginplus.ca		
+8889998302	calls	MetCredit	metcredit.com	2026-12	c
+9022019342	calls	MetCredit	metcredit.com	2026-10	c
+9022019344	calls	MetCredit	metcredit.com	2026-11	c
+9022019347	calls	MetCredit	metcredit.com	2026-10	c
+9022019349	calls	MetCredit	metcredit.com	2026-10	c
+9022019360	calls	MetCredit	metcredit.com	2026-10	c
+9022019366	calls	MetCredit	agencerecouvrement.com	2026-12	c
+9022019367	calls	MetCredit	metcredit.com	2026-10	c
+9022019368	calls	MetCredit	metcredit.com	2026-12	c
+9022019375	calls	MetCredit	agencerecouvrement.com	2026-12	c
+9022019377	calls	MetCredit	metcredit.com	2026-12	c
 9023328122	calls	Alzheimer Society of Canada	alzheimer.ca		d
+9024000147	calls	MetCredit	agencerecouvrement.com	2026-12	c
+9024000151	calls	MetCredit	agencerecouvrement.com	2026-12	c
+9024000361	calls	MetCredit	agencerecouvrement.com	2026-12	c
+9024000795	calls	MetCredit	agencerecouvrement.com	2026-11	c
+9024000801	calls	MetCredit	agencerecouvrement.com	2026-10	c
+9024000948	calls	MetCredit	metcredit.com	2026-11	c
+9024002354	calls	MetCredit	metcredit.com	2026-12	c
+9024003258	calls	MetCredit	agencerecouvrement.com	2026-12	c
+9024003259	calls	MetCredit	metcredit.com	2026-11	c
+9024003260	calls	MetCredit	agencerecouvrement.com	2026-12	c
+9024003261	calls	MetCredit	agencerecouvrement.com	2026-12	c
+9024003265	calls	MetCredit	metcredit.com	2026-10	c
+9024003268	calls	MetCredit	metcredit.com	2026-10	c
+9024003270	calls	MetCredit	agencerecouvrement.com	2026-11	c
+9024003272	calls	MetCredit	metcredit.com	2026-12	c
+9024014987	calls	MetCredit	metcredit.com	2026-11	c
+9024821297	calls	MetCredit	metcredit.com	2026-11	c
+9024821301	calls	MetCredit	metcredit.com	2026-12	c
+9024821302	calls	MetCredit	metcredit.com	2026-10	c
+9024821303	calls	MetCredit	metcredit.com	2026-11	c
+9024821315	calls	MetCredit	agencerecouvrement.com	2026-11	c
+9024821316	calls	MetCredit	agencerecouvrement.com	2026-12	c
+9024821318	calls	MetCredit	metcredit.com	2026-11	c
+9024821319	calls	MetCredit	metcredit.com	2026-10	c
+9024821867	calls	MetCredit	metcredit.com	2026-10	c
+9024821870	calls	MetCredit	agencerecouvrement.com	2026-11	c
+9024821879	calls	MetCredit	metcredit.com	2026-11	c
+9024821883	calls	MetCredit	agencerecouvrement.com	2026-12	c
+9024821884	calls	MetCredit	agencerecouvrement.com	2026-11	c
+9024821885	calls	MetCredit	agencerecouvrement.com	2026-11	c
+9024821898	calls	MetCredit	metcredit.com	2026-12	c
+9024822171	calls	MetCredit	agencerecouvrement.com	2026-11	c
+9024822173	calls	MetCredit	metcredit.com	2026-10	c
+9024822176	calls	MetCredit	agencerecouvrement.com	2026-12	c
+9024822179	calls	MetCredit	metcredit.com	2026-12	c
+9024822189	calls	MetCredit	metcredit.com	2026-12	c
+9024822190	calls	MetCredit	agencerecouvrement.com	2026-12	c
+9024822196	calls	MetCredit	metcredit.com	2026-10	c
+9024822198	calls	MetCredit	metcredit.com	2026-12	c
+9024823165	calls	MetCredit	metcredit.com	2026-11	c
+9024828368	calls	MetCredit	metcredit.com	2026-10	c
+9024828372	calls	MetCredit	metcredit.com	2026-12	c
+9024828393	calls	MetCredit	metcredit.com	2026-11	c
+9024828651	calls	MetCredit	agencerecouvrement.com	2026-12	c
+9024829145	calls	MetCredit	agencerecouvrement.com	2026-10	c
+9024829169	calls	MetCredit	agencerecouvrement.com	2026-12	c
+9024829178	calls	MetCredit	metcredit.com	2026-11	c
+9024829253	calls	MetCredit	metcredit.com	2026-11	c
+9024829255	calls	MetCredit	metcredit.com	2026-10	c
+9024829257	calls	MetCredit	agencerecouvrement.com	2026-11	c
+9024829266	calls	MetCredit	metcredit.com	2026-11	c
+9024829269	calls	MetCredit	metcredit.com	2026-11	c
+9024829281	calls	MetCredit	metcredit.com	2026-10	c
+9024829283	calls	MetCredit	agencerecouvrement.com	2026-11	c
+9024829289	calls	MetCredit	agencerecouvrement.com	2026-12	c
+9024829300	calls	MetCredit	metcredit.com	2026-10	c
+9024829307	calls	MetCredit	metcredit.com	2026-12	c
+9024829325	calls	MetCredit	metcredit.com	2026-10	c
+9024829349	calls	MetCredit	agencerecouvrement.com	2026-11	c
+9024829352	calls	MetCredit	agencerecouvrement.com	2026-11	c
+9024829354	calls	MetCredit	metcredit.com	2026-11	c
 9024905020	copied	Halifax Regional Police	ctvnews.ca	2026-06	
+9027000053	calls	MetCredit	metcredit.com	2026-12	c
+9027000066	calls	MetCredit	metcredit.com	2026-10	c
+9027000067	calls	MetCredit	metcredit.com	2026-10	c
+9027000072	calls	MetCredit	metcredit.com	2026-12	c
+9027000078	calls	MetCredit	metcredit.com	2026-10	c
+9027013550	calls	MetCredit	agencerecouvrement.com	2026-12	c
+9027013592	calls	MetCredit	metcredit.com	2026-10	c
+9027060848	calls	MetCredit	agencerecouvrement.com	2026-11	c
+9027060849	calls	MetCredit	agencerecouvrement.com	2026-11	c
+9027060850	calls	MetCredit	agencerecouvrement.com	2026-12	c
+9027060851	calls	MetCredit	metcredit.com	2026-12	c
 9028010753	calls	Oxfam Canada	oxfam.ca		d
 9029045854	calls	UNICEF, CARE	unicef.ca		d
+9052332365	calls	MetCredit	metcredit.com	2026-11	c
+9052821759	calls	MetCredit	metcredit.com	2026-12	c
+9052880307	calls	MetCredit	metcredit.com	2026-11	c
+9052881050	calls	MetCredit	metcredit.com	2026-12	c
+9052881051	calls	MetCredit	agencerecouvrement.com	2026-12	c
+9052881052	calls	MetCredit	agencerecouvrement.com	2026-12	c
+9052881053	calls	MetCredit	agencerecouvrement.com	2026-09	c
+9052881054	calls	MetCredit	agencerecouvrement.com	2026-11	c
+9052881055	calls	MetCredit	agencerecouvrement.com	2026-12	c
+9052881750	calls	MetCredit	agencerecouvrement.com	2026-12	c
+9052881751	calls	MetCredit	metcredit.com	2026-12	c
+9052881752	calls	MetCredit	metcredit.com	2026-10	c
+9052881753	calls	MetCredit	agencerecouvrement.com	2026-12	c
+9052881754	calls	MetCredit	metcredit.com	2026-10	c
+9052881755	calls	MetCredit	agencerecouvrement.com	2026-12	c
+9052881756	calls	MetCredit	agencerecouvrement.com	2026-12	c
+9052881757	calls	MetCredit	agencerecouvrement.com	2026-10	c
+9052881758	calls	MetCredit	metcredit.com	2026-12	c
+9052881759	calls	MetCredit	agencerecouvrement.com	2026-10	c
+9052881760	calls	MetCredit	metcredit.com	2026-12	c
+9052881761	calls	MetCredit	metcredit.com	2026-12	c
 9053882511	calls	St. Joseph's Healthcare Hamilton	stjoes.ca		
 9054727025	calls	Oak Valley Health	oakvalleyhealth.ca		
 9055221155	calls	St. Joseph's Healthcare Hamilton	stjoes.ca		
 9055737777	calls	St. Joseph's Healthcare Hamilton	stjoes.ca		
+9055921379	calls	MetCredit	agencerecouvrement.com	2026-12	c
 9056237322	calls	Clarington Public Library	cplma.ca		
+9058190432	calls	MetCredit	agencerecouvrement.com	2026-10	c
+9058198939	calls	MetCredit	agencerecouvrement.com	2026-12	c
+9058199104	calls	MetCredit	agencerecouvrement.com	2026-12	c
+9058233587	calls	MetCredit	metcredit.com	2026-11	c
+9058235367	calls	MetCredit	metcredit.com	2026-12	c
+9058557463	calls	MetCredit	metcredit.com	2026-10	c
+9058581389	calls	MetCredit	agencerecouvrement.com	2026-12	c
+9058589166	calls	MetCredit	metcredit.com	2026-09	c
+9059162023	calls	MetCredit	agencerecouvrement.com	2026-11	c
+9059168204	calls	MetCredit	metcredit.com	2026-11	c
 9162627553	calls	California Connected	covid-19.acgov.org		
+9476668604	calls	Midland Credit Management	midlandcredit.com	2026-12	c
+9528836011	calls	HealthPartners	healthpartners.com	2026-12	
+9529675533	calls	HealthPartners	healthpartners.com	2026-12	
+9529675599	calls	HealthPartners	healthpartners.com	2026-12	

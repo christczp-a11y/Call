@@ -1,6 +1,7 @@
 # Packs who holds a number into the two files the phone looks things up in. No connection needed, nothing is asked.
 #   names.bin  number -> owner: open map, public registers, federal directory, companies' own websites. Names are squeezed with a table of 255 common pieces of up to 8 letters (the idea of FSST, Boncz, Neumann and Leis 2020), so that one name can be read without unpacking the others.
-#   us.bin     which American numbers stand on the open map. No names: they would take 200 MB.
+#   us.bin     which American numbers belong to a business: the open map, the chains' own store finders, the health register. No names: they would take 200 MB.
+#   med.bin    those of them that stand on the health register.
 # Usage: book.py OUT CANADA.tsv TOLLFREE.tsv [WEB.tsv]      lines: number, name, kind, site, page (1 = has a public Facebook page)
 import sys,re,struct,array,time,collections,random
 from multiprocessing import Pool

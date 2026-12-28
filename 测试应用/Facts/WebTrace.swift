@@ -84,11 +84,32 @@ struct WebTrace: Equatable {
         let rule = written(d)
         var from = page.text.startIndex, abroad = false
         while let r = page.text.range(of: rule, options: .regularExpression, range: from..<page.text.endIndex) {
-            if !foreign(page.text[..<r.lowerBound]) { return r }
+            if !foreign(page.text[..<r.lowerBound]), ours(page.text[r], on: page) { return r }
             abroad = true; from = r.upperBound
         }
-        return abroad || page.title.range(of: rule, options: .regularExpression) == nil ? nil : page.text.startIndex..<page.text.startIndex
+        guard !abroad, let r = page.title.range(of: rule, options: .regularExpression), ours(page.title[r], on: page) else { return nil }
+        return page.text.startIndex..<page.text.startIndex
     }
+    /// The same ten digits can be somebody's number in another country: Medellín's area code is 604 as well, and Mexico's free numbers begin with 800.
+    /// A number is one of ours when it has the 1 in front, stands on a site of ours or beside a postcode or ZIP code, or when an English or French page writes it as we do: 555-0100, 555.0100. Measured on 141 files of the public web archive: of the others about every fourth is foreign.
+    private static func ours(_ number: Substring, on page: Page) -> Bool {
+        let p = page.host.split(separator: "."), end = p.last.map(String.init) ?? ""
+        if number.first == "1" || number.first == "+" || ["ca", "us", "gov", "edu", "mil"].contains(end) { return true }
+        if (page.title + "\n" + page.text).range(of: #"\b[ABCEGHJ-NPRSTVXY][0-9][A-Z][ \u00A0-]?[0-9][A-Z][0-9]\b|\b(A[KLRZ]|C[AOT]|D[CE]|FL|GA|HI|I[ADLN]|K[SY]|LA|M[ADEINOST]|N[CDEHJMVY]|O[HKR]|P[AR]|RI|S[CD]|T[NX]|UT|V[AT]|W[AIVY])[,\s]+[0-9]{5}\b"#, options: .regularExpression) != nil { return true }
+        let abroad = end.count == 2 && (!["co", "io", "me", "tv", "cc", "ai", "fm", "to", "ly", "gg", "ws", "vc", "im", "sh"].contains(end) || p.count > 2 && ["com", "gov", "edu", "org", "net"].contains(p[p.count - 2]))
+        guard !abroad, language(page.title + "\n" + page.text) else { return false }
+        return number.range(of: #"[0-9]{3}[.\-\u2010-\u2015][0-9]{4}$"#, options: .regularExpression) != nil || NumberFacts.tollFree.contains(String(number.filter(\.isNumber).prefix(3)))
+    }
+    /// English, French or too short to tell. No for a page in Spanish, Portuguese, German, Italian, Dutch, Indonesian or in letters that are not ours.
+    private static func language(_ text: String) -> Bool {
+        var near = 0, far = 0
+        for w in words(String(text.prefix(6000))) {
+            if home.contains(w) { near += 1 } else if away.contains(w) { far += 1 } else if let c = w.unicodeScalars.first, c.value > 0x24F { far += 1 }
+        }
+        return far < 4 || near >= far
+    }
+    private static let home: Set<String> = ["the", "and", "of", "our", "your", "with", "for", "you", "we", "are", "les", "des", "et", "du", "nous", "vous", "pour", "est", "une", "dans", "sur", "votre", "notre"]
+    private static let away: Set<String> = ["el", "los", "las", "del", "por", "con", "una", "y", "su", "para", "os", "em", "uma", "da", "dos", "seu", "der", "die", "und", "mit", "das", "ist", "von", "auf", "di", "che", "della", "sono", "alla", "het", "een", "voor", "niet", "yang", "untuk", "dengan", "kami", "ini"]
     /// The same ten digits after another country's code are another number: "+49 (0) 431 880-5084", "+7 705 653 4110"
     private static func foreign(_ before: Substring) -> Bool {
         before.suffix(14).range(of: #"(\+|(?<![0-9])00)\s?\(?(?!1(?![0-9]))[1-9][0-9]{0,2}\)?[\s.\-\u2010-\u2015\\/]*(\(0\))?[\s.\-\u2010-\u2015\\/]*$"#, options: .regularExpression) != nil

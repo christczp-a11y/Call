@@ -6,7 +6,8 @@ import Foundation
 /// combos.bin  line type, province or state, holder, city, age of the block (Canada only)
 /// shops.bin   one UInt8 per 1,000 numbers: how many have an owner we know of (map; in Canada also public registers and the federal directory)
 /// centres.tsv hundreds of numbers (first eight digits) where a call centre is known to be, and for whom it rings: made from the numbers organisations say on their own pages they ring people from
-/// us.bin      which American numbers stand on the open map. Not whose they are: 14 million names would take 200 MB
+/// us.bin      which American numbers belong to a business: the open map, the chains' own store finders, the health register. Not whose they are: 15 million names would take 200 MB
+/// med.bin     those of them that stand on the public register of American health providers
 /// Complaints  every complaint of the past 13 months, extended on the phone once a day
 /// World       numbers from outside North America
 struct NumberFacts {
@@ -45,7 +46,7 @@ struct NumberFacts {
         let kind: Kind, name: String, site: String, month: String
         /// What its calls are about, where the page says so: a letter of `about`.
         let topic: String
-        static let about = ["d": ("募捐", "donations"), "s": ("做调查", "a survey"), "c": ("催收欠款", "a debt"), "f": ("银行卡异常提醒", "a card-fraud alert"), "v": ("退伍军人体检", "a VA medical exam"), "m": ("向会员推销", "offers for members"), "n": ("学校通知", "school notices")]
+        static let about: [String: (zh: String, en: String)] = ["d": ("募捐", "donations"), "s": ("做调查", "a survey"), "c": ("催收欠款", "a debt"), "f": ("银行卡异常提醒", "a card-fraud alert"), "v": ("退伍军人体检", "a VA medical exam"), "m": ("向会员推销", "offers for members"), "n": ("学校通知", "school notices")]
     }
 
     /// What a look on the web brought while the phone rang.
@@ -88,8 +89,10 @@ struct NumberFacts {
         if !known.isEmpty { return known.contains { theirs($0.sites) } }
         let ours = officials.values.filter { $0.kind != .fake && WebTrace.telling($0.name) == all }
         if !ours.isEmpty { return ours.contains { theirs([WebTrace.site($0.site)]) } }
-        return name.range(of: #"(?i)\b(rcmp|police|gendarmerie|consulate|consulat|embassy|ambassade|revenue agency|credit union|caisse|banque|(?<!food )(?<!blood )bank)\b"#, options: .regularExpression) == nil ? nil : page.own
+        return name.range(of: Self.posed, options: .regularExpression) == nil ? nil : page.own
     }
+    /// Police, banks and governments in the words of maps and web pages: "US Social Security Office", "United States Postal Service". Not the ones that only sound like it: "FBI Pizza", "Social Security Lawyers".
+    private static let posed = #"(?i)\b(rcmp|police|gendarmerie|consulate|consulat|embassy|ambassade|revenue agency|credit union|caisse|banque|(?<!food )(?<!blood )bank)\b|^(the )?((u\. ?s\.?|us|united states) (government|postal|social security|department of|(district |bankruptcy |tax )?court|marshals?|secret service|citizenship|customs and border|treasury|immigration and)\b|social security(?!.*\b(law\w*|attorneys?|advocates?|advis\w+|solutions|planners?|analysts?|consult\w*|compensation|disability(?!\W+(adjud|determ)))\b)|internal revenue|government of |department of (the )?(treasury|justice|homeland|veterans|national defen[cs]e)|homeland security$|federal bureau of investigation|canada border services)"#
 
     /// Unlisted Canadian numbers that ring: spam, call centre, office, person. 29 % of such calls are unwanted (Hiya, Q4 2024, Canada); six tenths of those come from made-up numbers, four tenths from real call centres (collectors, phone companies, half of the telemarketing in Truecaller's Canadian figures, 2019); and .03 for call centres nobody minds: banks, clinics, surveys (assumed).
     private static let unlisted = (spam: 0.17, centre: 0.15, shop: 0.30, person: 0.38)
@@ -121,7 +124,7 @@ struct NumberFacts {
     /// The share of numbers that stand on the open map of the United States: complained ones 1.4 %, offices of the health register 43 %, people (assumed) 2 % (onmap.py).
     private static let mapped = (spam: 0.0142, shop: 0.429, person: 0.02)
 
-    private let blocks: Data, combos: Data, shops: Data, american: NumberSet, complaints: Complaints, today: Int, home: Set<String>?
+    private let blocks: Data, combos: Data, shops: Data, american: NumberSet, clinics: NumberSet, complaints: Complaints, today: Int, home: Set<String>?
     private let holders: [Substring], cities: [Substring]
     /// `opens`: the day on which an area code that is already announced starts to work; nil when it works today.
     private let areas: [String: (country: String, place: String, opens: Int?)], prefixes: Set<Substring>, officials: [String: Official], centres: [String: (zh: String, en: String)]
@@ -132,20 +135,27 @@ struct NumberFacts {
     let english: Bool
     var asOf: String { model.asof }
 
+    static func officials(_ folder: URL) throws -> [String: Official] {
+        var all: [String: Official] = [:]
+        for l in String(decoding: try Data(contentsOf: folder.appendingPathComponent("official.tsv")), as: UTF8.self).split(separator: "\n") {
+            let f = l.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
+            all[f[0]] = Official(kind: Official.Kind(rawValue: f[1])!, name: f[2], site: f[3], month: f[4], topic: f[5])
+        }
+        return all
+    }
+
     /// `today` = day number the complaint windows count back from; by default today, or the day after the newest data when those are older.
     /// `home` = the provinces this phone is in, see `home(_:)`; nil when that is not known or of no use.
     init(folder: URL, complaints: Complaints, today: Int? = nil, english: Bool = false, home: Set<String>? = nil) throws {
         func data(_ name: String) throws -> Data { try Data(contentsOf: folder.appendingPathComponent(name), options: .alwaysMapped) }
         func lines(_ name: String) throws -> [Substring] { String(decoding: try data(name), as: UTF8.self).split(separator: "\n", omittingEmptySubsequences: false) }
         day = today ?? Complaints.day(Date())
-        blocks = try data("blocks.bin"); combos = try data("combos.bin"); shops = try data("shops.bin"); american = try NumberSet(file: folder.appendingPathComponent("us.bin")); self.home = home; self.complaints = complaints; self.today = today ?? complaints.today()
+        blocks = try data("blocks.bin"); combos = try data("combos.bin"); shops = try data("shops.bin"); american = try NumberSet(file: folder.appendingPathComponent("us.bin")); clinics = try NumberSet(file: folder.appendingPathComponent("med.bin")); self.home = home; self.complaints = complaints; self.today = today ?? complaints.today()
         holders = try lines("holders.txt"); cities = try lines("cities.txt"); prefixes = Set(try lines("prefixes.txt"))
         var a: [String: (country: String, place: String, opens: Int?)] = [:]
         for l in try lines("areas.txt") where !l.isEmpty { let f = l.split(separator: "\t", omittingEmptySubsequences: false); a[String(f[0])] = (String(f[1]), String(f[2]), Int(f[3])) }
         areas = a
-        var o: [String: Official] = [:]
-        for l in try lines("official.tsv") where !l.isEmpty { let f = l.split(separator: "\t", omittingEmptySubsequences: false).map(String.init); o[f[0]] = Official(kind: Official.Kind(rawValue: f[1])!, name: f[2], site: f[3], month: f[4], topic: f[5]) }
-        officials = o
+        officials = try Self.officials(folder)
         var near: [String: (zh: String, en: String)] = [:]
         for l in try lines("centres.tsv") where !l.isEmpty { let f = l.split(separator: "\t", omittingEmptySubsequences: false).map(String.init); near[f[0]] = (f[2], f[1]) }
         centres = near
@@ -219,7 +229,7 @@ struct NumberFacts {
         // `entry` may name the owner, or only say which web page prints the number.
         let listed = entry?.source == .seen ? nil : entry, printer = official == nil && entry?.source == .seen ? entry!.site : nil
         let beside = b == nil || b!.type == "M" || tollFree ? nil : saved       // mobile and toll-free numbers are handed out one by one: neighbours have nothing to do with each other
-        let onMap = region == .us ? american.contains(digits) : nil, printed = printer != nil || listed?.source == .site       // printed: our own index of web pages has the number
+        let onMap = region == .us ? american.contains(digits) : nil, clinic = onMap == true && clinics.contains(digits), printed = printer != nil || listed?.source == .site       // printed: our own index of web pages has the number
         var stores = slot.map { Int(shops[shops.startIndex + $0]) } ?? 0
         if onMap == true || listed.map({ $0.source != .site }) == true { stores = max(stores - 1, 0) }
         let prior = tollFree ? (0.40, 0.60, 0.0) : (0.25, 0.35, 0.40)
@@ -325,6 +335,7 @@ struct NumberFacts {
         let unused = missing && fresh && official == nil, new = missing && !fresh && !holder        // nobody can hold it; or our table is too old to say so
         let pager = b?.type == "P" && !holder && onMap != true      // a block that belongs to a paging company
         let accused = !holder && !missing && !pager && onMap != true && (many || p[0] >= (mine.year > 0 ? Self.sure : Self.alone)) && (mine.year > 0 || beside?.close != true)
+        let onList = clinic ? say("美国医疗机构登记册上有", "On the US health register") : say("公开地图上有这个号码", "On the public map of businesses")
         let headline: String, note: String
         if let official {
             headline = official.kind == .fake ? say("冒充 " + official.name + " 的号码", "Number faking " + official.name) : official.name
@@ -339,7 +350,7 @@ struct NumberFacts {
         else if unused { headline = say("这个号段没人在用", "Number not in use"); note = say("没分给任何电话公司，多半是伪造的", "Not assigned to a carrier; likely faked") }
         else if new { headline = say("查不到这个号段", "Unknown number range"); note = say("也可能是新开的", "It may be a new one") }
         else if pager { headline = say("寻呼机公司的号段", "Pager company's range"); note = say("寻呼机打不出电话，号码可能转给了手机", "Pagers cannot call; it may have moved to a phone") }
-        else if many, !holder { headline = say("这个号码 30 天被投诉 \(mine.month) 次", "\(mine.month) complaints in 30 days"); note = onMap == true ? say("公开地图上有这个号码", "On the public map of businesses") : "" }
+        else if many, !holder { headline = say("这个号码 30 天被投诉 \(mine.month) 次", "\(mine.month) complaints in 30 days"); note = onMap == true ? onList : "" }
         else if let listed {
             headline = listed.name
             switch listed.source {
@@ -353,15 +364,16 @@ struct NumberFacts {
         else if let owner { headline = owner.headline; note = doubted ? doubt : owner.note }
         else if blamed.times >= 3 { headline = say("网上有 \(blamed.times) 次举报", "\(blamed.times) reports online"); note = say("记在 ", "Listed on ") + blamed.host }
         else if accused { headline = say("九成以上像骚扰推销", "Likely spam"); note = "" }
-        else if mine.year > 0 { headline = say("这个号码一年被投诉 \(mine.year) 次", mine.year == 1 ? "Reported once this year" : "Reported \(mine.year) times this year"); note = onMap == true ? say("公开地图上有这个号码", "On the public map of businesses") : say("查不到是谁", "No owner found") }
+        else if mine.year > 0 { headline = say("这个号码一年被投诉 \(mine.year) 次", mine.year == 1 ? "Reported once this year" : "Reported \(mine.year) times this year"); note = onMap == true ? onList : say("查不到是谁", "No owner found") }
         else if top == 1, p[1] >= 0.5 { headline = t[1] < 7 ? say("可能是呼叫中心", "Could be a call centre") : say(Self.share(p[1], t[1]) + "像呼叫中心", "Likely a call centre"); note = "" }
-        else if onMap == true, t[top] < 5 || top == 0 { headline = say("公开地图上有这个号码", "On the public map of businesses"); note = "" }
+        else if clinic { headline = say("美国的诊所或医疗机构", "US clinic or health service"); note = onList }
+        else if onMap == true, t[top] < 5 || top == 0 { headline = onList; note = "" }
         else if p[0] + (region == .ca ? p[1] : 0) >= 0.5 { headline = say("查不到是谁，小心", "Unknown, be careful"); note = "" }
         else if t[top] < 5 || top == 0 { headline = say("查不到是谁", "No owner found"); note = "" }
         else {
             let kinds = [("", ""), ("呼叫中心", "Likely a call centre"), ("店家或公司", "Likely a business"), ("私人电话", "Likely a person")]
             headline = say(Self.share(p[top], t[top]) + "像" + kinds[top].0, kinds[top].1)
-            note = top == 2 && onMap == true ? say("公开地图上有这个号码", "On the public map of businesses") : ""
+            note = top == 2 && onMap == true ? onList : ""
         }
 
         var place = ""
@@ -400,7 +412,7 @@ struct NumberFacts {
             if let official {
                 let y = official.month.prefix(4), m = Int(official.month.dropFirst(5)), when = y.isEmpty ? "" : m == nil ? say("，\(y) 年", ", \(y)") : say("，\(y) 年 \(m!) 月", ", \(official.month)")
                 rows = [Row(label: say("出处", "Source"), value: official.site + when, times: "")]
-                if let topic = Official.about[official.topic] { rows.append(Row(label: say("打来多半为了", "Calls are about"), value: say(topic.0, topic.1), times: "")) }
+                if let topic = Official.about[official.topic] { rows.append(Row(label: say("打来多半为了", "Calls are about"), value: say(topic.zh, topic.en), times: "")) }
                 rows += own + [nearRow, lineRow]
             }
             if !place.isEmpty {
@@ -474,7 +486,7 @@ struct NumberFacts {
         return b
     }
 
-    private static let tollFree: Set<String> = ["800", "888", "877", "866", "855", "844", "833"]
+    static let tollFree: Set<String> = ["800", "888", "877", "866", "855", "844", "833"]
     private static let oneRing: Set<String> = ["268", "284", "473", "664", "649", "767", "809", "829", "849", "876"]
     private static let lines = ["网络电话": "Internet phone", "手机": "Mobile", "固话": "Landline", "手机或固话": "Mobile or landline", "企业线路": "Business line", "固话或网络电话": "Landline or internet", "网络批发号": "Wholesale internet line", "寻呼机": "Pager", "卫星电话": "Satellite phone"]
     /// Area codes that belong to no place, with what the numbering office (nanpa.com) says they are for.

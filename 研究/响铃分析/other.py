@@ -22,7 +22,7 @@ def number(l):
     if not m: return None
     d=re.sub('[^0-9]','',m[0]); return sort(m[0],d) if len(d)>=10 else None
 def read(text):
-    ls=[l.strip(' ') for l in tidy(text).split('\n')]; ls=[l for l in ls if l]; low=[l.lower() for l in ls]
+    ls=[l.strip(' ') for l in tidy(text).split('\n')]; ls=[l for l in ls if l and 'caller id:' not in l.lower()]; low=[l.lower() for l in ls]
     missed=any('missed' in l and 'call' in l or '未接' in l or 'voicemail' in l or '语音留言' in l for l in low); label=next((l for l in ls if LABEL.search(l)),None)
     for l in ls:
         n=number(l)

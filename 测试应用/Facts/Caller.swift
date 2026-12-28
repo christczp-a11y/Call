@@ -35,7 +35,8 @@ enum Caller: Equatable {
     }()
 
     static func read(_ text: String) -> Reading {
-        let lines = clean(text).split(separator: "\n").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }, small = lines.map { $0.lowercased() }
+        // "Caller Facts Caller ID: Vancouver General": a name out of our own list or another app's, not a word from the phone company
+        let lines = clean(text).split(separator: "\n").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty && $0.range(of: "caller id:", options: .caseInsensitive) == nil }, small = lines.map { $0.lowercased() }
         let missed = small.contains { $0.contains("missed") && $0.contains("call") || $0.contains("未接") || $0.contains("voicemail") || $0.contains("语音留言") }
         let label = lines.first { $0.range(of: #"\b(likely|possible|potential|suspected|probable)\s+(spam|fraud|scam)\b|\bscam likely\b|\bspam risk\b"#, options: [.regularExpression, .caseInsensitive]) != nil }
         for l in lines { if let n = number(in: l) { return Reading(caller: n, label: label ?? lines.first { sorts[$0.lowercased()] != nil }, missed: missed) } }

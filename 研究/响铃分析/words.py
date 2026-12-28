@@ -37,19 +37,21 @@ def compose(n,t,name=None,calls=1,today=1,en=0,flag=0,site='',page=False,home=No
     open_=not name and not O and seg=='CA'; p,x,T=mix(f,t,bool(name) and flag!=4 or ok in ('calls','line'),home,bool(name) and flag==4 or seen,open_); b,blank=ten(p); centre=t.get('centre',{}).get('near',{}).get(n[:8]) if open_ else None; R=[]; pager=f['ty']=='P' and not name and not O and not f.get('map'); top=max(range(4),key=lambda i:p[i])
     dead=not live or (seg=='CA' and f['ty'] is None and n[:6] not in t['pfx_all'])
     spam=not (O or name or dead or pager or f.get('map')) and (f['own30']>=3 or p[0]>=(SURE if f['own'] else ALONE)); doubt=bool(name) and not copied and f['own']>0 and p[0]>=.5; many=f['own30']>=3
+    mapped=L('美国医疗机构登记册上有','On the US health register') if f.get('med') else L('公开地图上有这个号码','On the public map of businesses')
     if O: head=L('冒充 '+O[1]+' 的号码','Number faking '+O[1]) if ok=='fake' else O[1]; sub={'fake':L('它公开说，这是骗子的号码',"It says this is a scammer's number"),'never':L('它说从不用这个号码打给人','It says it never calls from this number'),'copied':L('它警告过，骗子在冒用','It warns that scammers spoof it'),'calls':L('它自己说会用这个号码打','It says it calls from this number'),'line':L('官网上的电话，来电可能是冒用','On its website; a caller may be spoofing it')}[ok]
     elif dead: head,sub=L('这个号段没人在用','Number not in use'),L('没分给任何电话公司，多半是伪造的','Not assigned to a carrier; likely faked')
     elif pager: head,sub=L('寻呼机公司的号段',"Pager company's range"),L('寻呼机打不出电话，号码可能转给了手机','Pagers cannot call; it may have moved to a phone')
-    elif many and not name: head,sub=L(f'这个号码 30 天被投诉 {f["own30"]} 次',f'{f["own30"]} complaints in 30 days'),L('公开地图上有这个号码','On the public map of businesses') if f.get('map') else ''
+    elif many and not name: head,sub=L(f'这个号码 30 天被投诉 {f["own30"]} 次',f'{f["own30"]} complaints in 30 days'),mapped if f.get('map') else ''
     elif name: head,sub=name,L(f'30 天被投诉 {f["own30"]} 次，打来的未必是它',f'{f["own30"]} complaints in 30 days; maybe not them') if doubt and many else L('号码是它的，打来的未必是它','Their number, but maybe not their call') if doubt else [L('地图和 Facebook 主页都这样写','On the map and its Facebook page') if page else L('地图资料这样登记','As listed on the map'),L('骗子常冒用这类号码','Scammers often spoof numbers like this'),L('政府名单这样登记','As listed in a public register'),L('政府电话簿这样登记，骗子常冒用','Government line, often faked by scammers'),L('它的网站印着这个号码：','Printed on its website: ')+site][flag]
     elif spam: head,sub=L('九成以上像骚扰推销','Likely spam'),''
-    elif f['own']: head,sub=L(f'这个号码一年被投诉 {f["own"]} 次','Reported once this year' if f['own']==1 else f'Reported {f["own"]} times this year'),L('公开地图上有这个号码','On the public map of businesses') if f.get('map') else L('查不到是谁','No owner found')
+    elif f['own']: head,sub=L(f'这个号码一年被投诉 {f["own"]} 次','Reported once this year' if f['own']==1 else f'Reported {f["own"]} times this year'),mapped if f.get('map') else L('查不到是谁','No owner found')
     elif seg=='CA' and top==1 and p[1]>=.5: head,sub=L('可能是呼叫中心','Could be a call centre') if b[1]<7 else L(('九成以上' if p[1]>=.95 else DIG[b[1]]+'成')+'像呼叫中心','Likely a call centre'),''
-    elif f.get('map') and (b[top]<5 or top==0): head,sub=L('公开地图上有这个号码','On the public map of businesses'),''
+    elif f.get('med'): head,sub=L('美国的诊所或医疗机构','US clinic or health service'),mapped
+    elif f.get('map') and (b[top]<5 or top==0): head,sub=mapped,''
     elif p[0]+(p[1] if seg=='CA' else 0)>=.5: head,sub=L('查不到是谁，小心','Unknown, be careful'),''
     elif seg=='TF': head,sub=L('可能是呼叫中心','Could be a call centre') if b[1]<7 else L(('九成以上' if p[1]>=.95 else DIG[b[1]]+'成')+'像呼叫中心','Likely a call centre'),''
     elif b[top]<5 or top==0: head,sub=L('查不到是谁','No owner found'),''
-    else: head,sub=L(('九成以上' if p[top]>=.95 else DIG[b[top]]+'成')+'像'+['','呼叫中心','店家或公司','私人电话'][top],['','Likely a call centre','Likely a business','Likely a person'][top]),L('公开地图上有这个号码','On the public map of businesses') if top==2 and f.get('map') else ''
+    else: head,sub=L(('九成以上' if p[top]>=.95 else DIG[b[top]]+'成')+'像'+['','呼叫中心','店家或公司','私人电话'][top],['','Likely a call centre','Likely a business','Likely a person'][top]),mapped if top==2 and f.get('map') else ''
     if seg=='CA' and f['prov']: city=(f['city'] or '').split(',')[0]; place=L(P.get(f['prov'],(f['prov'],))[0]+' '+city,f'{city}, {f["prov"]}')
     elif seg=='US' and live: st=f['prov'] or state; place=L('美国'+US.get(st,''),f'{st}, USA')
     else: place=''

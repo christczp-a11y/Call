@@ -1,0 +1,6 @@
+import duckdb,sys,collections,random; sys.path[:0]=['idx']; from tongue import abroad; random.seed(5)
+c=duckdb.connect('idx/idx3.db',read_only=True); c.execute('set threads=2'); W=[l.rstrip('\n').split('\t') for l in open('soc/in_web3b.tsv')]; H={w[3] for w in W if w[3] and not w[3].endswith('.ca')}; print(len(W),'numbers from the web,',len(H),'sites that are not .ca')
+c.execute('create temp table want(h varchar)'); import pyarrow as pa; T=pa.table({'h':sorted(H)}); c.register('t0',T); c.execute('insert into want select h from t0')
+R=c.execute("select h,list(t)[1:12] from (select distinct h,t from a where h in (select h from want)) group by 1").fetchall(); A={h for h,t in R if abroad(h,[x or '' for x in t])}; print(len(A),'speak another language or are of another country')
+TF={'800','888','877','866','855','844','833'}; k=collections.Counter((w[2],'toll-free' if w[0][:3] in TF else 'Canada') for w in W if w[3] in A); a=collections.Counter((w[2],'toll-free' if w[0][:3] in TF else 'Canada') for w in W); print({x:(k[x],a[x]) for x in sorted(a)})
+s=[w for w in W if w[3] in A and w[2]=='4']; print(*[(w[0][:6],w[1],w[3]) for w in random.sample(s,min(50,len(s)))],sep='\n'); print(collections.Counter(w[0][:3] for w in s).most_common(12)); open('idx/abroad_sites.txt','w').write('\n'.join(sorted(A)))

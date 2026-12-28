@@ -16,7 +16,9 @@ enum SelfCheck {
             try ringing()
             try page()
             try personal()
+            abroad()
             try compare()
+            try banner()
             try draw()
             try await update()
             try await look()
@@ -104,6 +106,37 @@ enum SelfCheck {
         let soon = try facts(70), late = try facts(200)
         check("an area code that opens in February: \(soon.card("2733000137")?.headline ?? "")", now.card("2733000137")?.accused == true && soon.card("2733000137")?.accused == false && soon.asks("2733000137"))
         check("old tables accuse nobody: \(late.card("6045550142")?.headline ?? "")", soon.card("6045550142")?.accused == true && late.card("6045550142")?.accused == false && late.card("6045550142")?.showsParts == false)
+    }
+
+    /// The same ten digits in another country are another number: such a page names nobody.
+    private static func abroad() {
+        func name(_ digits: String, _ host: String, _ text: String, _ title: String = "Acme Pumps | Contact") -> String? { WebTrace.read(digits, [WebTrace.Page(host: host, path: "/contact", title: title, text: text)]).name }
+        let spanish = "Líneas de atención en las ciudades: Bogotá (601) 580 2606. Con el soporte de los mejores por una cuenta. Medellín: ", english = "We are the pumps people for you and your home. Call us: "
+        let ours = [name("6045905989", "acmepumps.com", english + "604-590-5989"), name("6045905989", "acmepumps.com", english + "604.590.5989"), name("6045905989", "acmepumps.com", spanish + "+1 604 590 5989"), name("6045905989", "acmepumps.ca", "604 590 5989"),
+                    name("6045905989", "acmepumps.com", "12 Main St, Vancouver, BC V5Z 1M9 (604) 590 5989"), name("8005905989", "acmepumps.com", english + "800 590 5989"), name("8005905989", "acmepumps.com", spanish + "Houston, TX 77001 800-590-5989")]
+        let theirs = [name("6045905989", "acmepumps.com", spanish + "(604) 590 5989"), name("6045905989", "acmepumps.com.co", english + "604-590-5989"), name("2363531234", "acmepumps.com", "Tel +84 236 353 1234"), name("8005905989", "acmepumps.com", spanish + "800 590 5989"),
+                      name("8005905989", "acmepumps.com.mx", english + "(800) 590-5989"), name("8679431234", "acmepumps.com", "Best agency for you in Delhi and the region. Call 8679431234")]
+        check("numbers of ours \(ours.map { $0 ?? "-" }), foreign \(theirs.map { $0 ?? "-" })", ours.allSatisfy { $0 == "Acme Pumps" } && theirs.allSatisfy { $0 == nil })
+    }
+
+    /// The lines for Apple's own call banner: every number once, in rising order, below what the system takes, in the words of the card, and never an accusation.
+    private static func banner() throws {
+        let folder = Library.folder, list = try Complaints(data: Data(contentsOf: folder.appending(path: "complaints.bin"))), names = try NameList(file: folder.appending(path: "names.bin"))
+        let facts = try NumberFacts(folder: folder, complaints: list, today: 2553, english: true, home: ["BC"])
+        for part in BannerLines.Part.allCases {
+            var last: Int64 = 0, count = 0, order = true, accused = 0, some: [(number: String, line: String)] = []
+            try BannerLines(folder: folder, english: true).each(part) { number, line in
+                order = order && number > last && !line.isEmpty
+                last = number; count += 1
+                if line.contains("spam") && line.contains("ikely") { accused += 1 }
+                if count % 97 == 0 { some.append((String(String(number).dropFirst()), line)) }
+            }
+            let wrong = some.filter { s in
+                guard let card = facts.card(for: Caller.read(s.number), names: names, world: { nil }) else { return true }
+                return !s.line.hasSuffix("…") && !s.line.contains(card.headline.replacingOccurrences(of: "Number faking ", with: ""))
+            }
+            check("banner, \(part.rawValue): \(count) lines, \(some.count) compared with the card, \(wrong.count) different \(wrong.prefix(3))", order && accused == 0 && count > 400_000 && count < 1_900_000 && wrong.isEmpty)
+        }
     }
 
     /// The same calls and the same day as in the reference program.
