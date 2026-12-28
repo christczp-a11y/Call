@@ -95,8 +95,11 @@ enum Caller: Equatable {
 
 extension NumberFacts {
     /// Every ring gets a card. Nil only for a name, because a name is not a number that could be analysed.
-    func card(for reading: Caller.Reading, names: NameList?, world: () -> World?, now: Date = Date(), calls: Int = 1, today: Int = 1, online: Online? = nil) -> Card? {
-        guard var card = unmarked(reading, names, world, now, calls, today, online) else { return nil }
+    /// `near`: a saved number close by. `mark`: what the owner of the phone said about this caller.
+    func card(for reading: Caller.Reading, names: NameList?, world: () -> World?, now: Date = Date(), calls: Int = 1, today: Int = 1, online: Online? = nil, near: Saved.Near? = nil, mark: Mark? = nil) -> Card? {
+        guard var card = unmarked(reading, names, world, now, calls, today, online, near) else { return nil }
+        if let mark { card = card.marked(mark, english) }
+        if card.marked { return card }
         guard let label = reading.label, card.parts.count != 1 else { return card }
         // It names the trade: that goes before what the number alone suggests, not before the owner's name.
         if let sort = Caller.sorts[label.lowercased()] {
@@ -105,9 +108,15 @@ extension NumberFacts {
             card.headline = english ? "Carrier: " + sort.en : "电话公司说是" + sort.zh
             return card
         }
-        // The phone company calls it spam and the number alone does not say so: the phone company goes first. It sees how many calls leave a number; a phone does not.
-        guard card.spam < 0.5 || !card.note.isEmpty else { return card }
+        // The phone company calls it spam and our own card does not say so: the phone company goes first. It sees how many calls leave a number; a phone does not.
+        guard !card.accused || !card.note.isEmpty else { return card }
         let fraud = label.range(of: "fraud|scam", options: [.regularExpression, .caseInsensitive]) != nil
+        card.careful = true
+        // A known owner keeps the first line: phone companies mark honest firms too. Not police, banks and the like: there a marked call is most likely somebody showing their number.
+        if card.named, !card.copied {
+            card.note = english ? "Carrier: likely \(fraud ? "fraud" : "spam"); maybe not them" : "电话公司标了\(fraud ? "诈骗" : "骚扰")，打来的未必是它"
+            return card
+        }
         switch reading.caller {
         case .hidden, .missing, .name: card.note = card.headline
         case .number, .abroad, .odd: card.note = (english ? "By the number alone: " : "光看号码：") + card.headline
@@ -116,7 +125,7 @@ extension NumberFacts {
         return card
     }
 
-    private func unmarked(_ reading: Caller.Reading, _ names: NameList?, _ world: () -> World?, _ now: Date, _ calls: Int, _ today: Int, _ online: Online?) -> Card? {
+    private func unmarked(_ reading: Caller.Reading, _ names: NameList?, _ world: () -> World?, _ now: Date, _ calls: Int, _ today: Int, _ online: Online?, _ near: Saved.Near?) -> Card? {
         func say(_ zh: String, _ en: String) -> String { english ? en : zh }
         let mark = reading.label.map { Row(label: say("电话公司标记", "Phone company says"), value: $0, times: "") }
         func plain(_ headline: String, _ note: String, _ number: String, _ rows: [(String, String)], blank: String) -> Card {
@@ -124,7 +133,7 @@ extension NumberFacts {
         }
         switch reading.caller {
         case .number(let d):
-            return card(d, listed: names?.entry(for: d), label: mark, calls: calls, today: today, online: online)
+            return card(d, listed: names?.entry(for: d), label: mark, calls: calls, today: today, online: online, near: near)
         case .abroad(let text):
             guard let f = world()?.look(text, now: now, english: english) else { return nil }
             return plain(f.headline, f.note, text, f.rows, blank: f.foot)

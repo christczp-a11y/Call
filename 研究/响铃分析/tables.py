@@ -1,8 +1,12 @@
 # The look-up tables a phone would carry, as of one day.
-import sys,json,re,csv,time,holders; from mold import *
+import sys,json,re,csv,time,datetime,holders; from mold import *
+def opens(r):       # an area code that is assigned but opens later: the day, as 2027-02-27
+    return datetime.datetime.strptime(r['IN_SERVICE_DT'],'%d-%b-%Y').date().isoformat() if r['IN_SERVICE']=='N' and r['ASSIGNED']=='Yes' and r['IN_SERVICE_DT'] and r['COUNTRY'] else ''
 def tables(asof,model):
     c=duckdb.connect('num.db',read_only=True); c.execute("attach 'nb.db' as nb (read_only)"); X=lambda s:c.execute(s).fetchall(); t={}
     t['blk']={k:('P' if holders.pager(co) else ty,co,city,prov,y,ct) for k,ty,co,city,prov,y,ct in X("select k,ty,co,city,prov,year(da),ctry from b8")}
+    for p,co,ex,prov,da in X("select k,co,ex,prov,da from cn where st='Assigned'"):      # handed out and about to be switched on: in use within months, so never "not in use"
+        for i in range(10): t['blk'].setdefault(p+str(i),(holders.kind(co),co,ex,prov,int(da[:4]) if da else None,'CA'))
     t['h30']=dict(X(f"select k,count(distinct n) from comp where d>=date '{asof}'-30 and d<date '{asof}' group by 1")); t['h365']=dict(X(f"select k,count(distinct n) from comp where d>=date '{asof}'-365 and d<date '{asof}' group by 1"))
     t['w30']=dict(X(f"select n[1:6],count(distinct n) from comp where d>=date '{asof}'-30 and d<date '{asof}' group by 1"))
     t['own']={n:(a,b,str(d)) for n,a,b,d in X(f"select n,count(*) filter(where d>=date '{asof}'-30),count(*),max(d) from v where d>=date '{asof}'-365 and d<date '{asof}' group by 1")}
@@ -20,5 +24,5 @@ def tables(asof,model):
     t['rec']=rec; t['recab']=(ra,rb,re_)
     import os; t['centre']=json.load(open('pack/centres.json')) if os.path.exists('pack/centres.json') else {}
     npa={}
-    for r in csv.DictReader(open('nanpa/cc/npa_report.csv').read().split('\n',1)[1].splitlines()): npa[r['NPA_ID']]=(r['COUNTRY'],r['LOCATION'],r['IN_SERVICE'],r['TIME_ZONE'],r['ASSIGNABLE'])
+    for r in csv.DictReader(open('nanpa/cc/npa_report.csv').read().split('\n',1)[1].splitlines()): npa[r['NPA_ID']]=(r['COUNTRY'],r['LOCATION'],r['IN_SERVICE'],r['TIME_ZONE'],r['ASSIGNABLE'],opens(r))
     t['npa']=npa; return t

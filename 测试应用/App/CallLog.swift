@@ -19,6 +19,8 @@ struct CallLog: Codable, Equatable {
         var way: Way?
         /// Whether the phone was still ringing when the system let the action run.
         var live: Bool?
+        /// What the card came to. Nil when it only repeated what the owner of the phone had said before.
+        var said: NumberFacts.Card.Said?
     }
     enum Way: Codable, Equatable {
         /// On the app's own page, so many seconds after the notice.
@@ -51,8 +53,8 @@ struct CallLog: Codable, Equatable {
         return ring
     }
 
-    mutating func took(_ seconds: Double, _ ring: Ring, _ look: Look? = nil) {
-        if let i = rings.lastIndex(where: { $0.at == ring.at }) { rings[i].took = seconds; rings[i].look = look }
+    mutating func took(_ seconds: Double, _ ring: Ring, _ look: Look? = nil, _ said: NumberFacts.Card.Said? = nil) {
+        if let i = rings.lastIndex(where: { $0.at == ring.at }) { rings[i].took = seconds; rings[i].look = look; rings[i].said = said }
     }
 
     /// Keeps what became of the card of the last call.

@@ -9,7 +9,7 @@ env='ProcessInfo.processInfo.environment'
 write('CardView.swift',read('CardView.swift'))
 write('Lookup.swift',swap(read('Lookup.swift'),'WebTrace.service',f'({env}["SERVICE"].flatMap {{ URL(string: $0) }} ?? WebTrace.service)'))
 write('Library.swift',swap(swap(read('Library.swift'),'Bundle.main.url(forResource: "Data", withExtension: nil)!',f'URL(fileURLWithPath: {env}["PACK"]!)'),'options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication]','options: [.atomic]'))
-write('CallLog.swift',re.sub(r', \.completeFileProtection\w*','',read('CallLog.swift')))
+for f in ('CallLog.swift','Marks.swift'): write(f,re.sub(r', \.completeFileProtection\w*','',read(f)))
 s=read('ShowCallerIntent.swift'); write('Ringing.swift','import UIKit\n'+s[s.index('/// From the text of a notification to a card.'):])
 s=read('RingPage.swift'); write('RingPage.swift','import SwiftUI\n'+s[s.index('/// The card on a page of its own'):])
 s=read('CallerTestApp.swift'); write('Home.swift','import SwiftUI\n'+s[s.index('@MainActor\nfinal class HomeModel'):])
@@ -22,4 +22,12 @@ extension URL {{
 /// Needs a phone that rings. Here it is only a switch.
 @MainActor enum SelfClosing {{ static var on = false }}
 @MainActor enum RingPage {{ static var on = true }}
+/// Needs a phone with contacts. Here three public offices are saved.
+enum SavedNumbers {{
+    nonisolated(unsafe) static var on = {env}["CONTACTS"] != nil
+    static func load() -> Saved? {{ on ? Saved(names: ["6048754111": "Vancouver General", "6046469999": "Burnaby RCMP", "8339778287": "Statistics Canada"]) : nil }}
+    static func switchOn() async -> Bool {{ on = true; return true }}
+    static func switchOff() {{ on = false }}
+    static func refresh() async {{}}
+}}
 ''')

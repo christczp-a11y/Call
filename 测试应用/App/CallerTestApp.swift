@@ -11,6 +11,7 @@ struct CallerTestApp: App {
             .onChange(of: phase) { _, now in if now == .background { Self.planUpdate(); RingPage.shared.close() } else { RingPage.shared.tidy() } }
             .backgroundTask(.appRefresh(Self.updateTask)) {
                 await Self.planUpdate()
+                await SavedNumbers.refresh()
                 _ = try? await Updater.shared.run()
             }
     }
@@ -30,7 +31,13 @@ final class HomeModel: ObservableObject {
     @Published var selfClosing = SelfClosing.on { didSet { SelfClosing.on = selfClosing } }
     @Published var opens = RingPage.on { didSet { RingPage.on = opens } }
     @Published var online = Lookup.on { didSet { Lookup.on = online; work() } }
+    @Published private(set) var contacts = SavedNumbers.on
+    /// The owner said no when the system asked.
+    @Published private(set) var refused = false
     @Published private(set) var card: NumberFacts.Card?
+    /// The typed number has rung this phone: its owner can say what kind of call it was.
+    @Published private(set) var heard: String?
+    @Published private(set) var score = Marks().score
     @Published private(set) var map: UIImage?
     @Published private(set) var rings: [CallLog.Ring] = []
     @Published private(set) var list: (count: Int, until: Date)?
@@ -48,13 +55,31 @@ final class HomeModel: ObservableObject {
             list = (complaints.count, complaints.published)
         } catch { problem = "\(error)" }
         rings = CallLog.load().rings.reversed()
+        score = Marks.load().score
         work()
+    }
+
+    func switchContacts() {
+        Task {
+            if contacts { SavedNumbers.switchOff(); refused = false } else { refused = await !SavedNumbers.switchOn() }
+            contacts = SavedNumbers.on
+            reload()
+        }
+    }
+
+    /// Contacts change while the app is away.
+    func refreshContacts() async {
+        guard contacts else { return }
+        await SavedNumbers.refresh()
+        reload()
     }
 
     private func work() {
         looking?.cancel()
         map = nil
         let text = typed.trimmingCharacters(in: .whitespacesAndNewlines), reading = Caller.read(text)
+        let key = reading.caller.key
+        heard = key != nil && rings.contains { $0.key == key } ? key : nil
         guard let analyst, !text.isEmpty else { card = nil; return }
         guard online, let digits = analyst.question(reading) else { card = analyst.card(reading); return }
         if let looked, looked.digits == digits {
@@ -115,6 +140,7 @@ struct HomeView: View {
                     .accessibilityIdentifier("number")
                 if let card = model.card {
                     CardView(card: card, english: model.english, header: say("来电成分表", "Caller Facts"), map: model.map)
+                    if let key = model.heard { JudgeView(key: key, english: model.english) { model.reload() }.id(key) }
                     Button(say("清空", "Clear")) { model.typed = ""; typing = false }.font(.system(size: 16, weight: .bold))
                 } else {
                     samples
@@ -141,7 +167,7 @@ struct HomeView: View {
             await model.update(force: false)
         }
         .onChange(of: phase) { _, now in
-            if now == .active { model.reload(); Task { await model.update(force: false) } }
+            if now == .active { model.reload(); Task { await model.refreshContacts(); await model.update(force: false) } }
         }
     }
 
@@ -178,6 +204,12 @@ struct HomeView: View {
             ForEach(model.rings.prefix(30)) { r in
                 let number = r.key == nil ? "" : Caller.clean(r.text).components(separatedBy: "\n")[0]
                 row(model.headline(r), r.at.formatted(.dateTime.month(.defaultDigits).day().hour().minute()), number + looked(r)) { if !number.isEmpty { model.typed = number } }
+            }
+            let s = model.score
+            if s.normal + s.spam > 0 {
+                Text(say("你判过 \(s.normal + s.spam) 个。\(s.normal) 个正常的，被写成骚扰的有 \(s.accused) 个。\(s.spam) 个骚扰的，提醒过的有 \(s.warned) 个。", "You marked \(s.normal + s.spam). Of \(s.normal) normal, the card called \(s.accused) spam. Of \(s.spam) spam, it warned about \(s.warned).")).font(.system(size: 15)).padding(.vertical, 10)
+            } else if !model.rings.isEmpty {
+                Text(say("点开一个，告诉它是正常还是骚扰。标过正常的，以后不会再写成骚扰。", "Tap a call and mark it normal or spam. A number marked normal is never called spam again.")).font(.system(size: 15)).padding(.vertical, 10)
             }
             if !model.rings.isEmpty {
                 Button(say("清除这些记录", "Clear this list")) { model.clearCalls() }.font(.system(size: 15, weight: .semibold)).underline().padding(.top, 10)
@@ -219,6 +251,9 @@ struct HomeView: View {
             row(say("响铃时上网查主人", "Look up the owner online"), model.online ? say("开", "On") : say("关", "Off")) { model.online.toggle() }
                 .accessibilityIdentifier("online")
             Text(say("手机里认不出的号码，会发给搜索服务 Parallel 和苹果地图，只发号码。最多等 2.5 秒。", "If this phone does not know a number, it asks the search service Parallel and Apple Maps. Only the number is sent. The card waits 2.5 seconds at most.")).font(.system(size: 15)).padding(.vertical, 10)
+            row(say("跟通讯录比号码", "Compare with my contacts"), model.contacts ? say("开", "On") : say("关", "Off")) { model.switchContacts() }
+                .accessibilityIdentifier("contacts")
+            Text(model.refused ? say("手机没给权限。到「设置」里的「App」找到 Caller Facts，打开「通讯录」。", "Not allowed yet. Open Settings, Apps, Caller Facts, Contacts.") : say("陌生号码紧挨着你存过的号码时，卡片会写出来：常常是同一个单位的另一条线。只在手机里比，不外传。", "Tells you when an unknown number is next to one you have saved: often another line of the same office. Compared on this phone only.")).font(.system(size: 15)).padding(.vertical, 10)
             row(say("40 秒后自己收起", "Close after 40 seconds"), model.selfClosing ? say("开", "On") : say("关", "Off")) { model.selfClosing.toggle() }
                 .accessibilityIdentifier("selfClosing")
             Text(say("打开后不用点 Done。还在试：万一来电时不弹卡片，关掉它就好。", "No need to tap Done. Experimental: if cards stop showing up, turn this off.")).font(.system(size: 15)).padding(.vertical, 10)

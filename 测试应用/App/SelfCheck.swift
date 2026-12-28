@@ -15,6 +15,7 @@ enum SelfCheck {
         do {
             try ringing()
             try page()
+            try personal()
             try compare()
             try draw()
             try await update()
@@ -79,13 +80,39 @@ enum SelfCheck {
         }
     }
 
+    /// What the owner of the phone says goes first; a saved number close by is named; and tables that have grown old accuse nobody.
+    private static func personal() throws {
+        Language.english = false
+        defer { Language.english = true }
+        let start = Date(timeIntervalSince1970: 1_798_600_000), text = "(236) 709-0043", key = "+12367090043"
+        func ring(_ after: Double, _ label: String = "") throws -> NumberFacts.Card? { try Ringing.show(text + label, at: start.addingTimeInterval(after))?.card }
+        let before = try ring(0)
+        Marks.set(.normal, key)
+        check("a marked number is not sent to the web again", try Analyst(english: true).question(Caller.read(text)) == nil)
+        let normal = try ring(100), labelled = try ring(200, "\nLikely Spam"), score = Marks.load().score
+        check("marked normal: \(before?.headline ?? "") → \(normal?.headline ?? "")", before?.accused == true && normal?.headline == "你标过：正常" && normal?.accused == false && normal?.showsParts == false && labelled?.headline == "你标过：正常")
+        check("the exam on this phone: \(score)", score == (1, 1, 0, 0))
+        Marks.set(.spam, key)
+        let spam = try ring(300)
+        Marks.set(nil, key)
+        let again = try ring(400)
+        check("marked spam, and taken back: \(spam?.headline ?? "")", spam?.headline == "你标过：骚扰" && spam?.accused == true && again?.headline == before?.headline && Marks.load().all.isEmpty)
+        let list = try Complaints(data: Data(contentsOf: Library.folder.appending(path: "complaints.bin")))
+        func facts(_ later: Int) throws -> NumberFacts { try NumberFacts(folder: Library.folder, complaints: list, today: 2553 + later, home: ["BC"]) }
+        let now = try facts(0), saved = Saved(names: ["6048754111": "Vancouver General"]), other = "6048754188", near = now.card(other, near: saved.near(other)), alone = now.card(other)
+        check("next to a saved number: \(near?.rows.first?.value ?? "")", near?.rows.first?.label == "紧挨你存的号码" && near?.rows.first?.value == "Vancouver General" && near!.shop > alone!.shop && near!.spam <= alone!.spam && saved.near("6048754111") == nil)
+        let soon = try facts(70), late = try facts(200)
+        check("an area code that opens in February: \(soon.card("2733000137")?.headline ?? "")", now.card("2733000137")?.accused == true && soon.card("2733000137")?.accused == false && soon.asks("2733000137"))
+        check("old tables accuse nobody: \(late.card("6045550142")?.headline ?? "")", soon.card("6045550142")?.accused == true && late.card("6045550142")?.accused == false && late.card("6045550142")?.showsParts == false)
+    }
+
     /// The same calls and the same day as in the reference program.
     private static func compare() throws {
         let list = try Complaints(data: Data(contentsOf: Library.folder.appending(path: "complaints.bin"))), now = Date(timeIntervalSince1970: 1_798_481_100)
         let names = try NameList(file: Library.folder.appending(path: "names.bin")), world = try World(folder: Library.folder.appending(path: "world"))
         let facts = try [false, true].map { try NumberFacts(folder: Library.folder, complaints: list, today: 2553, english: $0, home: NumberFacts.home(TimeZone(identifier: $0 ? "America/Toronto" : "America/Vancouver")!)) }
         let lines = try String(contentsOf: documents.appending(path: "cases.tsv"), encoding: .utf8).split(separator: "\n")
-        var wrong = 0, clocks = 0, tallest = (CGFloat(0), "")
+        var wrong = 0, clocks = 0, unfair = 0, tallest = (CGFloat(0), "")
         for l in lines {
             let f = l.split(separator: "\t", omittingEmptySubsequences: false).map(String.init), r = Caller.read(f[3].replacingOccurrences(of: "\\n", with: "\n")), kind: String
             switch r.caller {
@@ -99,6 +126,7 @@ enum SelfCheck {
             var out = "\(kind)|\(r.label ?? "")|\(r.missed ? 1 : 0)|"
             if let c = facts[Int(f[0])!].card(for: r, names: names, world: { world }, now: now, calls: Int(f[1])!, today: Int(f[2])!) {
                 out += ([c.headline, c.note, c.number, c.parts.map { "\($0.name)\($0.tenths)" }.joined(separator: ","), c.blank] + c.rows.map { "\($0.label)/\($0.value)/\($0.times)" }).joined(separator: "|")
+                if c.named, c.accused, c.parts.first?.kind != .fake { unfair += 1 }
                 let height = UIHostingController(rootView: SystemCard(card: c, english: f[0] == "1")).sizeThatFits(in: CGSize(width: 411, height: 2000)).height
                 if height > tallest.0 { tallest = (height, "\(c.headline), \(c.note)") }
             } else { out += "none" }
@@ -108,6 +136,7 @@ enum SelfCheck {
             if wrong <= 5 { log += "APP \(out)\nREF \(f[4])\n" }
         }
         check("\(lines.count) cards equal to the reference program, \(wrong) different, \(clocks) with another clock", wrong == 0 && clocks < 5 && lines.count > 500)
+        check("no number with a known owner is called spam", unfair == 0)
         check("the tallest of these cards is \(tallest.0) points: \(tallest.1)", tallest.0 > 60 && tallest.0 <= SystemCard.room)
     }
 

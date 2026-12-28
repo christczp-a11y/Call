@@ -26,7 +26,7 @@ enum Library {
 
 /// Turns the text of a notification, or a typed number, into a card. Works without a connection; `online` is what a look on the web has brought, if there was one.
 final class Analyst {
-    private let facts: NumberFacts, names: NameList?
+    private let facts: NumberFacts, names: NameList?, saved: Saved?, marks: Marks
     /// Numbers from outside North America; opened only when one rings.
     private lazy var world = try? World(folder: Library.folder.appending(path: "world"))
 
@@ -34,16 +34,22 @@ final class Analyst {
     init(english: Bool, home: Set<String>? = NumberFacts.home(), book: Bool = true) throws {
         facts = try NumberFacts(folder: Library.folder, complaints: Library.complaints(), english: english, home: home)
         names = book ? try? NameList(file: Library.folder.appending(path: "names.bin")) : nil
+        saved = SavedNumbers.load()
+        marks = Marks.load()
     }
 
     /// The number to ask the web about. Nil where that would be pointless: the owner's name is known, nobody can hold the number, or there is none.
     func question(_ reading: Caller.Reading) -> String? {
         guard case .number(let digits) = reading.caller, !reading.missed, (names?.entry(for: digits)?.source ?? .seen) == .seen, facts.asks(digits) else { return nil }
+        // What the owner of the phone has said stands anyway, so nobody else needs to hear of this number again.
+        if let key = reading.caller.key, marks.all[key] != nil { return nil }
         return digits
     }
 
     func card(_ reading: Caller.Reading, now: Date = .now, calls: Int = 1, today: Int = 1, online: NumberFacts.Online? = nil) -> NumberFacts.Card {
-        if let card = facts.card(for: reading, names: names, world: { world }, now: now, calls: calls, today: today, online: online) { return card }
+        var near: Saved.Near?
+        if case .number(let digits) = reading.caller { near = saved?.near(digits) }
+        if let card = facts.card(for: reading, names: names, world: { world }, now: now, calls: calls, today: today, online: online, near: near, mark: reading.caller.key.flatMap { marks.all[$0]?.mark }) { return card }
         // Only a name came: somebody in the contacts. There is no number to analyse, and the card says no more than that.
         return NumberFacts.Card(headline: facts.english ? "In your contacts" : "通讯录里的人", note: facts.english ? "The phone showed a name, not a number" : "手机显示的是名字，不是号码",
                                 number: "", parts: [], rows: [], spam: 0, centre: 0, shop: 0, person: 0, showsParts: false)

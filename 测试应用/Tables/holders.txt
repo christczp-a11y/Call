@@ -284,6 +284,7 @@
 固话或网络电话	Business Automation	~1	~1	0.865724	0.553489	0
 固话	Butler Tel Co	~1	~1	0.865724	0.553489	0
 固话	Butler-bremer Mutual	~1	~1	0.865724	0.553489	0
+固话或网络电话	Bandwidth Comm Canada	~1	~1	0.865724	0.553489	0
 企业线路	Beanfield	~1	~1	0.865724	0.553489	5.4434
 固话	Bell	~1	~1	0.872118	0.553489	0.6665
 固话	Bell	/1.5-3	~1	0.853146	0.553489	0.6665
@@ -1479,6 +1480,7 @@
 固话	Oxford West Telephone	~1	~1	0.865724	0.553489	0
 固话	Ozark Telephone	~1	~1	0.865724	0.553489	0
 固话	Bell	~1	~1	0.865724	0.553489	0.6665
+手机	OpenMobile	~1	~1	0.841808	0.261594	0
 固话	AT&T	~1	/1.5-3	0.865724	0.323227	0
 固话	AT&T	~1	~1	0.865724	0.553489	0
 固话或网络电话	Pacific Data Systems -	~1	~1	0.865724	0.553489	0
@@ -2033,6 +2035,8 @@
 固话	Telephone Drummond	~1	~1	0.865724	0.553489	0.6665
 固话	Telephone Guevremont	~1	~1	0.872118	0.553489	0.6665
 固话	Telephone Milot	~1	~1	0.872118	0.553489	0.6665
+固话或网络电话	Telnyx Canada Limited	~1	~1	0.865724	0.553489	0
+固话或网络电话	The Internet Centre	~1	~1	0.865724	0.553489	0
 固话	Thunder Bay Telephone	~1	~1	0.865724	0.553489	0.6665
 固话	Tuckersmith Comm Co-op	~1	~1	0.865724	0.553489	0.6665
 企业线路	TPx	~1	~1	0.865724	0.517266	0

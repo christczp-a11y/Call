@@ -30,12 +30,14 @@ def read(text):
     if any(l in HIDDEN for l in low): return ('hidden','',label,missed)
     if any(l in MISSING for l in low): return ('missing','',label,missed)
     return ('name',ls[0] if ls else '',label,missed)
-def first(d,kind,label,en=0):      # The phone company calls it spam and the number alone does not say so: the phone company goes first. It sees how many calls leave a number; a phone does not.
+def first(d,kind,label,en=0):      # The phone company calls it spam and our own card does not say so: the phone company goes first. It sees how many calls leave a number; a phone does not.
     if not d or not label or len(d.get('parts',[]))==1: return d
     if label.lower() in SORT:      # it names the trade: goes before what the number alone suggests, not before the owner's name
         z,e=SORTS[SORT[label.lower()]]; return d if d.get('named') else dict(d,head='Carrier: '+e if en else '电话公司说是'+z,sub=('By the number alone: ' if en else '光看号码：')+d['head'])
-    if d.get('pp',[0])[0]>=.5 and not d['sub']: return d
+    if d.get('accused') and not d['sub']: return d
     fraud=re.search('fraud|scam',label,re.I); own=d['head']
+    if d.get('named') and not d.get('lent'):      # a known owner keeps the first line: phone companies mark honest firms too. Not police, banks and the like: there a marked call is most likely somebody showing their number
+        return dict(d,sub='Carrier: likely '+('fraud' if fraud else 'spam')+'; maybe not them' if en else '电话公司标了'+('诈骗' if fraud else '骚扰')+'，打来的未必是它')
     return dict(d,head=('Carrier: likely '+('fraud' if fraud else 'spam')) if en else '电话公司说可能是'+('诈骗' if fraud else '骚扰'),sub=own if kind in ('hidden','missing','name') else ('By the number alone: ' if en else '光看号码：')+own)
 def called(calls,today,L): return [[L('打给你','Called you'),L(f'今天第 {today} 次',f'{today} times today') if today>1 else L(f'第 {calls} 次',f'{calls} times'),'']] if calls>1 else []
 def other(kind,text,label,now,calls=1,today=1,en=0): return first(plain(kind,text,label,now,calls,today,en),kind,label,en)      # not for kind 'number'

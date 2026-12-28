@@ -76,7 +76,7 @@ struct SampleCallIntent: AppIntent {
 
 /// From the text of a notification to a card.
 enum Ringing {
-    struct Shown { let title: String, card: NumberFacts.Card, english: Bool; var map: UIImage? = nil }
+    struct Shown { let title: String, card: NumberFacts.Card, english: Bool; var map: UIImage? = nil, key: String? = nil }
 
     /// What the web says about the caller. Nil where our own tables know the owner, or there is nothing to ask.
     @MainActor
@@ -109,9 +109,9 @@ enum Ringing {
             let row = NumberFacts.Row(label: english ? "Similar numbers called" : "同号段打过你", value: english ? "\(others) other number\(others == 1 ? "" : "s")" : "另外 \(others) 个号码", times: "")
             card.rows.insert(row, at: reading.label == nil ? 0 : 1)
         }
-        if ring.took == nil, !waiting { log.took((ContinuousClock.now - start) / .seconds(1) + (looked?.seconds ?? 0), ring, looked?.online.look) }
+        if ring.took == nil, !waiting { log.took((ContinuousClock.now - start) / .seconds(1) + (looked?.seconds ?? 0), ring, looked?.online.look, card.marked ? nil : card.said) }
         let name = reading.missed ? (english ? "Missed call" : "刚才没接的电话") : (english ? "Caller Facts" : "来电成分表")
-        return Shown(title: card.number.isEmpty ? name : name + (english ? " · " : "　") + card.number, card: card, english: english, map: looked?.map)
+        return Shown(title: card.number.isEmpty ? name : name + (english ? " · " : "　") + card.number, card: card, english: english, map: looked?.map, key: ring.key)
     }
 }
 

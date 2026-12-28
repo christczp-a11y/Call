@@ -30,3 +30,17 @@ extension URL {
     public static var documentsDirectory: URL { URL(fileURLWithPath: "/") }
 }
 @MainActor @propertyWrapper public struct ObservedObject<T: ObservableObject> { public init(wrappedValue: T) { self.wrappedValue = wrappedValue }; public var wrappedValue: T }
+
+public enum CNEntityType: Sendable { case contacts }
+public protocol CNKeyDescriptor {}
+extension String: CNKeyDescriptor {}
+public let CNContactGivenNameKey = "givenName", CNContactFamilyNameKey = "familyName", CNContactOrganizationNameKey = "organizationName", CNContactPhoneNumbersKey = "phoneNumbers"
+public struct CNPhoneNumber: Sendable { public let stringValue = "" }
+public struct CNLabeledValue<V> { public let value: V }
+public final class CNContact { public let givenName = "", familyName = "", organizationName = "", phoneNumbers: [CNLabeledValue<CNPhoneNumber>] = [] }
+public final class CNContactFetchRequest { public init(keysToFetch: [CNKeyDescriptor]) {} }
+public final class CNContactStore {
+    public init() {}
+    public func requestAccess(for t: CNEntityType) async throws -> Bool { true }
+    public func enumerateContacts(with r: CNContactFetchRequest, usingBlock: (CNContact, UnsafeMutablePointer<ObjCBool>) -> Void) throws {}
+}

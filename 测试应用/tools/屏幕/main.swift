@@ -4,7 +4,7 @@ import SwiftUI
 ///   check            the app's own check, unchanged: compares 1,600 cards with the reference program, measures them, draws the sample cards
 ///   ring TEXT…       a call with this number rings: draws the system's card for each, in English when ENGLISH is set
 ///   page TEXT…       the same on a phone in use: the app's own page, with the banner of the call drawn on top
-///   home STEP…       opens the app, in English; a step is type=NUMBER, press=WORD, wait=SECONDS or picture=NAME
+///   home STEP…       opens the app, in English; a step is call=TEXT (somebody rings), type=NUMBER, press=WORD, wait=SECONDS or picture=NAME
 @main struct Run {
     static let folder = URL.documentsDirectory.appending(path: "cards")
     @MainActor static func save(_ i: UIImage?, _ name: String) throws {
@@ -42,6 +42,7 @@ import SwiftUI
             for step in a.dropFirst() {
                 let f = step.split(separator: "=", maxSplits: 1).map(String.init), what = f[1]
                 switch f[0] {
+                case "call": _ = try Ringing.show(what)
                 case "type": screen.type(what)
                 case "press": try screen.press(what)
                 case "wait": try await Task.sleep(for: .seconds(Double(what)!))

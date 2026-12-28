@@ -109,7 +109,7 @@ final class TextNode: Node {
         if let k = kept[key] { return k }
         var scale: CGFloat = 1, laid: Laid?
         while laid == nil {
-            let lines = wrap(width, font * scale), room = p.h.map { max(1, Int(($0 + 0.5) / (font * scale * Letters.line))) } ?? .max, most = min(limit ?? .max, room)
+            let lines = wrap(width, font * scale), room = p.h.map { $0.isFinite ? max(1, Int(($0 + 0.5) / (font * scale * Letters.line))) : .max } ?? .max, most = min(limit ?? .max, room)
             if lines.count <= most { laid = Laid(lines: lines, scale: scale, whole: true) }
             else if scale - 0.01 >= least - 0.0001 { scale -= 0.01 }
             else {                      // does not fit even at the smallest size: the end is replaced by dots
@@ -291,7 +291,7 @@ public struct Color: Sendable {
     private static func b(_ x: Double) -> Int { Int((x * 255).rounded()) }
     public init(white: Double) { css = "rgb(\(Self.b(white)),\(Self.b(white)),\(Self.b(white)))" }
     public init(red: Double, green: Double, blue: Double) { css = "rgb(\(Self.b(red)),\(Self.b(green)),\(Self.b(blue)))" }
-    public static let black = Color(white: 0), white = Color(white: 1)
+    public static let black = Color(white: 0), white = Color(white: 1), clear = Color(css: "none")
 }
 public struct Font: Sendable {
     public enum Weight: Int, Sendable { case regular = 400, medium = 500, semibold = 600, bold = 700, heavy = 800, black = 900 }
@@ -466,6 +466,7 @@ extension View {
     public func preferredColorScheme(_ s: ColorScheme?) -> some View { self }
     public func accessibilityElement(children: AccessibilityChildBehavior) -> some View { self }
     public func accessibilityIdentifier(_ s: String) -> some View { self }
+    public func id<T: Hashable>(_ x: T) -> some View { self }
     public func contentShape<S: Shape>(_ s: S) -> some View { self }
     public func buttonStyle(_ s: PlainStyle) -> some View { self }
     public func disabled(_ x: Bool) -> some View { self }
@@ -491,6 +492,13 @@ public protocol ObservableObject: AnyObject {}
     public var projectedValue: Fields { Fields(o: wrappedValue) }
 }
 @MainActor @propertyWrapper public struct Environment<T> { public let wrappedValue: T; public init(_ k: KeyPath<EnvironmentValues, T>) { wrappedValue = EnvironmentValues()[keyPath: k] } }
+@MainActor @propertyWrapper public struct State<T> {      // the whole page is made anew after every touch, so it need not last longer than one drawing
+    final class Box { var v: T; init(_ v: T) { self.v = v } }
+    let box: Box
+    public init(initialValue: T) { box = Box(initialValue) }
+    public init(wrappedValue: T) { box = Box(wrappedValue) }
+    public var wrappedValue: T { get { box.v } nonmutating set { box.v = newValue } }
+}
 @MainActor @propertyWrapper public struct FocusState<T> {
     final class Box { var v: T; init(_ v: T) { self.v = v } }
     let box: Box

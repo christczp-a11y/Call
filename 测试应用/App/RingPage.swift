@@ -106,6 +106,8 @@ struct RingView: View {
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain).accessibilityIdentifier("close")
+            // After the call the phone comes back to this page: the moment at which the answer is known.
+            if let key = shown.key { JudgeView(key: key, english: shown.english).padding(.top, 10) }
             Spacer(minLength: 0)
         }
         .foregroundStyle(.black)

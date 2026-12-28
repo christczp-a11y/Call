@@ -1,5 +1,5 @@
 # Packs the tables into small files a phone can open instantly.
-import struct,array,json,os,sys,time; from tables import tables; import holders,duckdb; from words import P,US,FULL; from mold import age
+import struct,array,json,os,sys,time,datetime; from tables import tables; import holders,duckdb; from words import P,US,FULL; from mold import age
 t0=time.time(); asof=sys.argv[1]; t=tables(asof,'fin_{}.json'); out='pack'; os.makedirs(out,exist_ok=True)
 def slot(k): return ((int(k[0])-2)*100+int(k[1:3]))*8000+(int(k[3])-2)*1000+int(k[4:7])        # one slot per 1,000 numbers
 N=800*8000; ok=lambda k: k[0]>'1' and k[3]>'1'
@@ -24,8 +24,8 @@ ks=sorted(set(t['h365'])|set(re_)); u=lambda v:min(65535,int(v))
 open(out+'/heat.bin','wb').write(b''.join(struct.pack('<IHHHH',int(k),u(t['h30'].get(k,0)),u(t['h365'].get(k,0)),*map(u,re_.get(k,(0,0)))) for k in ks))
 open(out+'/own.bin','wb').write(b''.join(struct.pack('<QHH',int(n),u(v[0]),u(v[1])) for n,v in sorted(t['own'].items())))
 with open(out+'/areas.txt','w') as f:
-    for n,(ct,loc,sv,tz,_) in sorted(t['npa'].items()):
-        if sv=='Y': f.write(f"{n}\t{ct}\t{FULL.get(loc,'') if ct=='CANADA' else {'CNMI':'MP'}.get(loc,loc if len(loc)==2 else '')}\n")
+    for n,(ct,loc,sv,tz,_,day) in sorted(t['npa'].items()):
+        if sv=='Y' or day: f.write(f"{n}\t{ct}\t{FULL.get(loc,'') if ct=='CANADA' else {'CNMI':'MP'}.get(loc,loc if len(loc)==2 else '')}\t{(datetime.date.fromisoformat(day)-datetime.date(2020,1,1)).days if day else ''}\n")      # last column: opens on this day, counted from 2020-01-01
 open(out+'/prefixes.txt','w').write('\n'.join(sorted(t['pfx_all'])))      # Canadian prefixes that exist
 json.dump({'asof':asof,'seg':{s:{'b':{g:M[s][g]['b'] for g in ('biz','ppl') if g in M[s]},'w':{g:M[s][g]['w'] for g in ('biz','ppl') if g in M[s]},'times':M[s]['times']} for s in M},'rec':{'|'.join(k):round(v,6) for k,v in ra.items()},'busy':t['centre']['busy']},open(out+'/model.json','w'),ensure_ascii=False)
 if len(sys.argv)>2:

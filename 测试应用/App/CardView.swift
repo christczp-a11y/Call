@@ -108,6 +108,7 @@ struct CardView: View {
             case .centre: Half().fill(.black).clipShape(shape).overlay { shape.strokeBorder(.black, lineWidth: thin ? 1.1 : 1.6) }
             case .shop: Stripes(gap: thin ? 3.2 : 5.6).stroke(.black, lineWidth: thin ? 1.1 : 1.7).clipShape(shape).overlay { shape.strokeBorder(.black, lineWidth: thin ? 1.1 : 1.6) }
             case .person: shape.strokeBorder(.black, lineWidth: thin ? 1.1 : 1.6)
+            case .unsure: shape.fill(Color(white: 0.78)).overlay { shape.strokeBorder(.black, lineWidth: thin ? 1.1 : 1.6) }
             case nil: shape.strokeBorder(Color(white: 0.55), style: StrokeStyle(lineWidth: 1, dash: [2.5, 2.5]))
             }
         }

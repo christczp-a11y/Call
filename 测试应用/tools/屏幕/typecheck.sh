@@ -4,5 +4,5 @@
 set -e; here=$(cd "$(dirname "$0")" && pwd); app=$here/../../App; cd "$1"; rm -rf check; mkdir check
 "$SWIFTC" -swift-version 5 -emit-module -module-name AppIntents "$here/typecheck/AppIntents.swift" -I . -parse-as-library -o check/AppIntents.swiftmodule
 "$SWIFTC" -swift-version 5 -emit-module -module-name Rest "$here/typecheck/Rest.swift" -I . -parse-as-library -o check/Rest.swiftmodule
-for f in "$app"/*.swift; do { echo "import Rest"; grep -vE '^import (CallKit|OSLog|BackgroundTasks|UserNotifications)$' "$f"; } > "check/$(basename "$f")"; done
+for f in "$app"/*.swift; do { echo "import Rest"; grep -vE '^import (CallKit|OSLog|BackgroundTasks|UserNotifications|Contacts)$' "$f"; } > "check/$(basename "$f")"; done
 "$SWIFTC" -typecheck -swift-version 5 -parse-as-library check/*.swift "$here"/../../Facts/*.swift -I . -I check && echo "every file reads well"
